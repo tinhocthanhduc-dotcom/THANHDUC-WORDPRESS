@@ -1,0 +1,1 @@
+Temporary branch anchor for Step 3B clean header. Safe to remove after merge.
