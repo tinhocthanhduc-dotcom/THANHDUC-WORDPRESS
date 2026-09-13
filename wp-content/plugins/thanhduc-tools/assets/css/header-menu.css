@@ -1,0 +1,112 @@
+/* Thanh Duc - Step 1B menu improvements */
+
+@media (min-width: 850px) {
+    /* Long dropdowns are converted to multi-column panels by header-menu.js. */
+    .header-main .tdt-nav-long > .nav-dropdown,
+    .header-main .tdt-nav-long > .sub-menu {
+        min-width: 520px;
+        max-width: min(900px, calc(100vw - 48px));
+        padding: 12px;
+        column-gap: 10px;
+    }
+
+    .header-main .tdt-nav-cols-2 > .nav-dropdown,
+    .header-main .tdt-nav-cols-2 > .sub-menu {
+        column-count: 2;
+    }
+
+    .header-main .tdt-nav-cols-3 > .nav-dropdown,
+    .header-main .tdt-nav-cols-3 > .sub-menu {
+        min-width: 700px;
+        column-count: 3;
+    }
+
+    .header-main .tdt-nav-cols-4 > .nav-dropdown,
+    .header-main .tdt-nav-cols-4 > .sub-menu {
+        min-width: 860px;
+        column-count: 4;
+    }
+
+    .header-main .tdt-nav-long > .nav-dropdown > li,
+    .header-main .tdt-nav-long > .sub-menu > li {
+        display: inline-block;
+        width: 100%;
+        margin: 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .header-main .tdt-nav-long > .nav-dropdown > li > a,
+    .header-main .tdt-nav-long > .sub-menu > li > a {
+        display: flex;
+        align-items: center;
+        min-height: 38px;
+        border-bottom: 0;
+        padding: 8px 10px;
+        line-height: 1.3;
+    }
+
+    /* Avoid forcing a second horizontal flyout inside an already wide panel. */
+    .header-main .tdt-nav-long > .nav-dropdown > li > .sub-menu,
+    .header-main .tdt-nav-long > .sub-menu > li > .sub-menu {
+        position: static;
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        box-shadow: none;
+        border: 0;
+        min-width: 0;
+        margin: 0 0 6px;
+        padding: 0 0 0 10px;
+        background: transparent;
+    }
+
+    .header-main .tdt-nav-long > .nav-dropdown > li > .sub-menu > li > a,
+    .header-main .tdt-nav-long > .sub-menu > li > .sub-menu > li > a {
+        min-height: 32px;
+        padding: 6px 8px;
+        color: var(--tdt-header-muted, #667085);
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .header-main .tdt-nav-long > .nav-dropdown > li > .sub-menu > li > a:hover,
+    .header-main .tdt-nav-long > .sub-menu > li > .sub-menu > li > a:hover {
+        color: var(--tdt-header-accent, #1f7a3f);
+        background: #f7faf8;
+        border-radius: 6px;
+    }
+}
+
+@media (min-width: 850px) and (max-width: 1180px) {
+    .header-main .tdt-nav-cols-3 > .nav-dropdown,
+    .header-main .tdt-nav-cols-3 > .sub-menu,
+    .header-main .tdt-nav-cols-4 > .nav-dropdown,
+    .header-main .tdt-nav-cols-4 > .sub-menu {
+        min-width: 620px;
+        column-count: 2;
+    }
+}
+
+@media (max-width: 849px) {
+    /* Make long mobile menus easier to scan without changing menu data. */
+    .sidebar-menu .nav-sidebar > li {
+        border-bottom: 1px solid #eef1f4;
+    }
+
+    .sidebar-menu .nav-sidebar > li:last-child {
+        border-bottom: 0;
+    }
+
+    .sidebar-menu .nav-sidebar .toggle {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .sidebar-menu .nav-sidebar ul.sub-menu,
+    .sidebar-menu .nav-sidebar ul.children {
+        padding-left: 12px;
+        border-left: 2px solid #eef3ef;
+        margin-left: 12px;
+    }
+}
