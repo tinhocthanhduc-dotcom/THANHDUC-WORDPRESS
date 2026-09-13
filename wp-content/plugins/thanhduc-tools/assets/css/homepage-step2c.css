@@ -1,0 +1,227 @@
+/* Thanh Duc homepage Step 2C: polish hero quick actions + remove header separator */
+
+/* Remove the remaining legacy horizontal separator around the desktop header/menu. */
+.header-main,
+.header-main .header-inner,
+.header-main .container,
+.header-bottom,
+.header-bottom .header-inner,
+.header-bottom .container,
+.header-bottom .flex-row,
+#wide-nav,
+#header .header-wrapper {
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+}
+
+.header-main,
+.header-main .header-inner,
+.header-bottom,
+#wide-nav {
+    box-shadow: none !important;
+}
+
+.header-main .header-inner::before,
+.header-main .header-inner::after,
+.header-bottom::before,
+.header-bottom::after,
+#wide-nav::before,
+#wide-nav::after {
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Balance the hero row: slider and quick-action column should feel like one unit. */
+body.home .tdt-home-hero-row {
+    align-items: stretch;
+    margin-bottom: 10px;
+}
+
+body.home .tdt-home-hero-slider,
+body.home .tdt-home-hero-actions {
+    display: flex;
+}
+
+body.home .tdt-home-hero-slider > .col-inner,
+body.home .tdt-home-hero-actions > .col-inner {
+    width: 100%;
+}
+
+body.home .tdt-home-hero-actions > .col-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 12px;
+    border: 1px solid #e8eaee;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #fff 0%, #fff7f7 58%, #f7f9ff 100%);
+    box-shadow: 0 6px 22px rgba(16, 24, 40, 0.07);
+}
+
+body.home .tdt-home-hero-actions > .col-inner::before {
+    content: "CHỌN NHANH THEO NHU CẦU";
+    display: block;
+    margin: 0 0 10px;
+    color: #1f2937;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .03em;
+    line-height: 1.2;
+}
+
+body.home .tdt-home-quick-grid {
+    flex: 1 1 auto;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
+    min-height: 0 !important;
+}
+
+body.home .tdt-home-quick-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    padding: 16px 14px 14px;
+    border: 1px solid #eceff3;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #1f2937;
+    box-shadow: 0 4px 14px rgba(16, 24, 40, 0.05);
+    overflow: hidden;
+}
+
+body.home .tdt-home-quick-card::before {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #ef3339, #c9151c);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    line-height: 1;
+    box-shadow: 0 5px 12px rgba(227, 27, 35, 0.22);
+}
+
+body.home .tdt-home-quick-card:nth-child(1)::before { content: "MỰC"; }
+body.home .tdt-home-quick-card:nth-child(2)::before { content: "MÁY"; }
+body.home .tdt-home-quick-card:nth-child(3)::before { content: "CŨ"; }
+body.home .tdt-home-quick-card:nth-child(4)::before { content: "KT"; }
+
+body.home .tdt-home-quick-card::after {
+    content: "›";
+    position: absolute;
+    top: 12px;
+    right: 13px;
+    color: #d71920;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+body.home .tdt-home-quick-card strong {
+    margin: 0 24px 6px 0;
+    color: #1f2937;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+body.home .tdt-home-quick-card span {
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+body.home .tdt-home-quick-card:hover,
+body.home .tdt-home-quick-card:focus {
+    border-color: #e31b23;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(16, 24, 40, 0.10);
+    transform: translateY(-2px);
+}
+
+@media (min-width: 850px) {
+    body.home .tdt-home-hero-row > .col {
+        padding-bottom: 8px;
+    }
+
+    body.home .tdt-home-hero-slider > .col-inner,
+    body.home .tdt-home-hero-actions > .col-inner {
+        height: 100%;
+    }
+}
+
+@media (min-width: 850px) and (max-width: 1180px) {
+    body.home .tdt-home-hero-actions > .col-inner {
+        padding: 10px;
+    }
+
+    body.home .tdt-home-hero-actions > .col-inner::before {
+        margin-bottom: 8px;
+        font-size: 12px;
+    }
+
+    body.home .tdt-home-quick-card {
+        padding: 13px 11px 11px;
+    }
+
+    body.home .tdt-home-quick-card::before {
+        width: 38px;
+        height: 38px;
+        margin-bottom: 9px;
+        border-radius: 10px;
+        font-size: 9px;
+    }
+
+    body.home .tdt-home-quick-card strong {
+        font-size: 13px;
+    }
+
+    body.home .tdt-home-quick-card span {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 849px) {
+    body.home .tdt-home-hero-actions > .col-inner {
+        margin-top: 8px;
+        padding: 10px;
+    }
+
+    body.home .tdt-home-hero-actions > .col-inner::before {
+        margin-bottom: 8px;
+        font-size: 12px;
+    }
+
+    body.home .tdt-home-quick-card {
+        min-height: 104px;
+        padding: 12px 10px;
+    }
+
+    body.home .tdt-home-quick-card::before {
+        width: 34px;
+        height: 34px;
+        margin-bottom: 8px;
+        border-radius: 9px;
+        font-size: 8px;
+    }
+
+    body.home .tdt-home-quick-card strong {
+        margin-bottom: 4px;
+        font-size: 12px;
+    }
+
+    body.home .tdt-home-quick-card span {
+        font-size: 10px;
+    }
+}
