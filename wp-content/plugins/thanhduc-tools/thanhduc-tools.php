@@ -21,6 +21,7 @@ $thanhduc_tools_modules = [
     'includes/header-ui.php',
     'includes/header-menu.php',
     'includes/homepage-step2b.php',
+    'includes/homepage-step4d.php',
 ];
 
 /**
