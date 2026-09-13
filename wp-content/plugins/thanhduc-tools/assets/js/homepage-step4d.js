@@ -39,7 +39,7 @@
         var head = document.createElement('div');
         head.className = 'tdt-home-shortcuts__head';
         head.innerHTML = '<h2 class="tdt-home-shortcuts__title">DANH MỤC NỔI BẬT</h2>' +
-            '<span class="tdt-home-shortcuts__sub">Chọn nhanh đúng nhu cầu in ấn và dịch vụ</span>';
+            '<span class="tdt-home-shortcuts__sub">Chọn nhanh nhóm sản phẩm và dịch vụ phù hợp</span>';
 
         var grid = document.createElement('div');
         grid.className = 'tdt-home-shortcuts__grid';
