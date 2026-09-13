@@ -18,6 +18,8 @@ add_action('wp_enqueue_scripts', function () {
     $step3_js_path = THANHDUC_TOOLS_DIR . 'assets/js/header-search.js';
     $step4a_css_path = THANHDUC_TOOLS_DIR . 'assets/css/header-step4a.css';
     $step4a_js_path = THANHDUC_TOOLS_DIR . 'assets/js/header-step4a.js';
+    $step4b_css_path = THANHDUC_TOOLS_DIR . 'assets/css/homepage-step4b.css';
+    $step4b_js_path = THANHDUC_TOOLS_DIR . 'assets/js/homepage-step4b.js';
 
     wp_enqueue_style(
         'thanhduc-header-ui',
@@ -78,6 +80,25 @@ add_action('wp_enqueue_scripts', function () {
             THANHDUC_TOOLS_URL . 'assets/js/header-step4a.js',
             ['thanhduc-header-search'],
             (string) filemtime($step4a_js_path),
+            true
+        );
+    }
+
+    if (is_front_page() && file_exists($step4b_css_path)) {
+        wp_enqueue_style(
+            'thanhduc-homepage-step4b',
+            THANHDUC_TOOLS_URL . 'assets/css/homepage-step4b.css',
+            ['thanhduc-homepage-step2c'],
+            (string) filemtime($step4b_css_path)
+        );
+    }
+
+    if (is_front_page() && file_exists($step4b_js_path)) {
+        wp_enqueue_script(
+            'thanhduc-homepage-step4b',
+            THANHDUC_TOOLS_URL . 'assets/js/homepage-step4b.js',
+            [],
+            (string) filemtime($step4b_js_path),
             true
         );
     }
