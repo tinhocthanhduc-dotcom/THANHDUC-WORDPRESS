@@ -1,0 +1,642 @@
+/* Step 5A: modern Thanh Duc footer */
+#footer.footer-wrapper {
+    background: #0b2545 !important;
+    color: #fff;
+}
+
+/* Keep legacy footer content/data intact but remove it from presentation. */
+#footer .footer-widgets,
+#footer .absolute-footer {
+    display: none !important;
+}
+
+.tdt-site-footer,
+.tdt-site-footer * {
+    box-sizing: border-box;
+}
+
+.tdt-site-footer {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 0 0, rgba(43, 93, 150, .22), transparent 35%),
+        linear-gradient(135deg, #0f2f57 0%, #0a2342 55%, #071b35 100%);
+    color: #eef4fb;
+}
+
+.tdt-site-footer::before,
+.tdt-site-footer::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    opacity: .18;
+    transform: rotate(-35deg);
+    background: #2f6aa8;
+}
+
+.tdt-site-footer::before {
+    width: 260px;
+    height: 70px;
+    left: -80px;
+    top: 28px;
+}
+
+.tdt-site-footer::after {
+    width: 320px;
+    height: 82px;
+    right: -120px;
+    top: 210px;
+}
+
+.tdt-site-footer__inner,
+.tdt-site-footer__bottom-inner {
+    width: min(1200px, calc(100vw - 30px));
+    margin-inline: auto;
+}
+
+.tdt-site-footer__inner {
+    position: relative;
+    z-index: 1;
+    padding: 44px 0 30px;
+}
+
+.tdt-site-footer__top {
+    display: grid;
+    grid-template-columns: 1.35fr .8fr .8fr 1.05fr;
+    gap: 34px;
+    align-items: start;
+}
+
+.tdt-site-footer__brand {
+    min-width: 0;
+    padding-right: 24px;
+    border-right: 1px solid rgba(255, 255, 255, .16);
+}
+
+.tdt-site-footer__logo {
+    display: inline-flex;
+    align-items: center;
+    max-width: 310px;
+    min-height: 82px;
+    margin-bottom: 20px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,.14);
+    text-decoration: none;
+}
+
+.tdt-site-footer__logo img {
+    display: block;
+    max-width: 100%;
+    width: auto;
+    max-height: 74px;
+    object-fit: contain;
+}
+
+.tdt-site-footer__logo strong {
+    color: #d71920;
+    font-size: 24px;
+    letter-spacing: .04em;
+}
+
+.tdt-site-footer h2,
+.tdt-site-footer h3,
+.tdt-site-footer p,
+.tdt-site-footer ul {
+    margin-top: 0;
+}
+
+.tdt-site-footer__brand h2 {
+    position: relative;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.tdt-site-footer__brand h2::after,
+.tdt-site-footer__column h3::after,
+.tdt-site-footer__contact > h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 42px;
+    height: 3px;
+    border-radius: 999px;
+    background: #ef233c;
+}
+
+.tdt-site-footer__info {
+    display: grid;
+    gap: 13px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tdt-site-footer__info li,
+.tdt-site-footer__service-area {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    color: #dce7f3;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.tdt-site-footer__info a {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.tdt-site-footer__info a:hover {
+    color: #ff6778;
+}
+
+.tdt-site-footer__info-icon {
+    flex: 0 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ff3149;
+}
+
+.tdt-site-footer__info-icon svg,
+.tdt-site-footer__contact-icon svg,
+.tdt-site-footer__social-icon svg,
+.tdt-site-footer__column a > svg,
+.tdt-site-footer__call > svg,
+.tdt-site-footer__zalo > svg,
+.tdt-site-footer__map-copy a svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tdt-site-footer__slogan {
+    margin-top: 22px;
+    color: #fff;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.25;
+    transform: rotate(-2deg);
+}
+
+.tdt-site-footer__column h3,
+.tdt-site-footer__contact > h3 {
+    position: relative;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.tdt-site-footer__column ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tdt-site-footer__column li + li {
+    border-top: 1px solid rgba(255,255,255,.11);
+}
+
+.tdt-site-footer__column a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 48px;
+    color: #edf4fb;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color .18s ease, padding-left .18s ease;
+}
+
+.tdt-site-footer__column a:hover {
+    color: #ff5b70;
+    padding-left: 4px;
+}
+
+.tdt-site-footer__column a > svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+}
+
+.tdt-site-footer__contact {
+    min-width: 0;
+}
+
+.tdt-site-footer__call,
+.tdt-site-footer__zalo {
+    display: grid;
+    grid-template-columns: 50px 1fr 22px;
+    align-items: center;
+    gap: 12px;
+    min-height: 76px;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.tdt-site-footer__call {
+    background: linear-gradient(135deg, #ef233c, #d71935);
+    color: #fff;
+    box-shadow: 0 10px 22px rgba(215, 25, 53, .24);
+}
+
+.tdt-site-footer__zalo {
+    background: #fff;
+    color: #0d4da1;
+}
+
+.tdt-site-footer__call:hover,
+.tdt-site-footer__zalo:hover {
+    transform: translateY(-2px);
+}
+
+.tdt-site-footer__contact-icon {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(255,255,255,.12);
+}
+
+.tdt-site-footer__zalo .tdt-site-footer__contact-icon {
+    background: #eef6ff;
+}
+
+.tdt-site-footer__call small,
+.tdt-site-footer__service-area small {
+    display: block;
+}
+
+.tdt-site-footer__call small {
+    margin-bottom: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: .92;
+}
+
+.tdt-site-footer__call strong {
+    display: block;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.tdt-site-footer__zalo strong {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.tdt-site-footer__call > svg,
+.tdt-site-footer__zalo > svg {
+    width: 18px;
+    height: 18px;
+}
+
+.tdt-site-footer__service-area {
+    margin-top: 16px;
+}
+
+.tdt-site-footer__service-area strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.tdt-site-footer__service-area small {
+    color: #b7c7d8;
+    font-size: 11px;
+}
+
+.tdt-site-footer__lower {
+    display: grid;
+    grid-template-columns: 1.12fr .88fr;
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.tdt-site-footer__map-card,
+.tdt-site-footer__social-card {
+    overflow: hidden;
+    min-width: 0;
+    border-radius: 14px;
+    background: #fff;
+    color: #17365f;
+    box-shadow: 0 10px 26px rgba(0,0,0,.16);
+}
+
+.tdt-site-footer__map-card {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    min-height: 190px;
+}
+
+.tdt-site-footer__map {
+    min-height: 190px;
+}
+
+.tdt-site-footer__map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 190px;
+    border: 0;
+}
+
+.tdt-site-footer__map-copy,
+.tdt-site-footer__social-card {
+    padding: 24px;
+}
+
+.tdt-site-footer__map-copy h3,
+.tdt-site-footer__social-card h3 {
+    margin-bottom: 10px;
+    color: #17365f;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.tdt-site-footer__map-copy p,
+.tdt-site-footer__social-card p {
+    margin-bottom: 16px;
+    color: #58708d;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.tdt-site-footer__map-copy a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 9px;
+    background: #edf5ff;
+    color: #1557a8;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.tdt-site-footer__map-copy a svg {
+    width: 16px;
+    height: 16px;
+}
+
+.tdt-site-footer__social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 12px;
+}
+
+.tdt-site-footer__social-grid > a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 74px;
+    padding: 12px;
+    border: 1px solid #dfe8f2;
+    border-radius: 10px;
+    background: #fff;
+    color: #17365f;
+    text-decoration: none;
+    transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.tdt-site-footer__social-grid > a:hover {
+    transform: translateY(-2px);
+    border-color: #a9c4e1;
+    box-shadow: 0 8px 18px rgba(23,54,95,.09);
+}
+
+.tdt-site-footer__social-icon {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+}
+
+.tdt-site-footer__social-icon--fb {
+    background: #1877f2;
+}
+
+.tdt-site-footer__social-icon--zalo {
+    background: #0b7cff;
+}
+
+.tdt-site-footer__social-grid strong,
+.tdt-site-footer__social-grid small {
+    display: block;
+}
+
+.tdt-site-footer__social-grid strong {
+    color: #17365f;
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.tdt-site-footer__social-grid small {
+    margin-top: 3px;
+    color: #7c8da1;
+    font-size: 10.5px;
+    line-height: 1.3;
+}
+
+.tdt-site-footer__bottom {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(255,255,255,.14);
+    background: rgba(4, 20, 39, .38);
+}
+
+.tdt-site-footer__bottom-inner {
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    color: #c5d2e1;
+    font-size: 12px;
+}
+
+.tdt-site-footer__bottom nav {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.tdt-site-footer__bottom nav a {
+    position: relative;
+    padding: 0 15px;
+    color: #dce7f3;
+    text-decoration: none;
+}
+
+.tdt-site-footer__bottom nav a + a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 1px;
+    height: 14px;
+    background: rgba(255,255,255,.36);
+    transform: translateY(-50%);
+}
+
+.tdt-site-footer__bottom nav a:hover {
+    color: #fff;
+}
+
+@media (max-width: 1024px) {
+    .tdt-site-footer__top {
+        grid-template-columns: 1.25fr .75fr .75fr;
+    }
+
+    .tdt-site-footer__contact {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    .tdt-site-footer__contact > h3 {
+        grid-column: 1 / -1;
+        margin-bottom: 2px;
+    }
+
+    .tdt-site-footer__call,
+    .tdt-site-footer__zalo,
+    .tdt-site-footer__service-area {
+        margin: 0;
+        min-height: 78px;
+    }
+
+    .tdt-site-footer__service-area {
+        padding: 12px 14px;
+        border: 1px solid rgba(255,255,255,.14);
+        border-radius: 12px;
+        background: rgba(255,255,255,.04);
+    }
+}
+
+@media (max-width: 849px) {
+    .tdt-site-footer__inner,
+    .tdt-site-footer__bottom-inner {
+        width: min(100%, calc(100vw - 24px));
+    }
+
+    .tdt-site-footer__inner {
+        padding: 30px 0 22px;
+    }
+
+    .tdt-site-footer__top {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 18px;
+    }
+
+    .tdt-site-footer__brand {
+        grid-column: 1 / -1;
+        padding-right: 0;
+        padding-bottom: 22px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255,255,255,.14);
+    }
+
+    .tdt-site-footer__contact {
+        grid-template-columns: 1fr;
+    }
+
+    .tdt-site-footer__lower {
+        grid-template-columns: 1fr;
+        margin-top: 22px;
+    }
+
+    .tdt-site-footer__map-card {
+        grid-template-columns: 1fr;
+    }
+
+    .tdt-site-footer__map {
+        min-height: 210px;
+    }
+
+    .tdt-site-footer__map iframe {
+        min-height: 210px;
+    }
+
+    .tdt-site-footer__social-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tdt-site-footer__bottom-inner {
+        min-height: auto;
+        padding: 18px 0;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tdt-site-footer__bottom nav {
+        flex-wrap: wrap;
+        margin-left: -10px;
+    }
+
+    .tdt-site-footer__bottom nav a {
+        padding: 0 10px;
+    }
+}
+
+@media (max-width: 520px) {
+    .tdt-site-footer__top {
+        grid-template-columns: 1fr;
+    }
+
+    .tdt-site-footer__column {
+        padding-bottom: 4px;
+    }
+
+    .tdt-site-footer__logo {
+        max-width: 260px;
+    }
+
+    .tdt-site-footer__brand h2 {
+        font-size: 15px;
+    }
+
+    .tdt-site-footer__slogan {
+        font-size: 17px;
+    }
+
+    .tdt-site-footer__map-copy,
+    .tdt-site-footer__social-card {
+        padding: 18px;
+    }
+}
