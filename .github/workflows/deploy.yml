@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "wp-content/plugins/thanhduc-tools/**"
+      - "wp-content/plugins/sweb-connector/**"
       - ".github/workflows/deploy.yml"
 
 jobs:
@@ -16,7 +17,7 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Deploy plugin to WordPress
+      - name: Deploy Thanh Duc Tools
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -26,3 +27,14 @@ jobs:
           protocol: ftp
           local-dir: ./wp-content/plugins/thanhduc-tools/
           server-dir: plugins/thanhduc-tools/
+
+      - name: Deploy Sweb Connector
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ secrets.FTP_PORT }}
+          protocol: ftp
+          local-dir: ./wp-content/plugins/sweb-connector/
+          server-dir: plugins/sweb-connector/
