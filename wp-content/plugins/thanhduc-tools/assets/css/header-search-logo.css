@@ -1,0 +1,165 @@
+/* Thanh Duc header search + logo refresh. Scoped to desktop header to avoid touching homepage/banner. */
+
+/* Replace the old icon-only header logo with the supplied Thanh Duc horizontal logo asset. */
+#masthead #logo {
+    width: 148px;
+    min-width: 148px;
+    margin-right: 12px;
+}
+
+#masthead #logo > a {
+    display: block;
+    width: 148px;
+    height: 66px;
+    background: url("../images/logo-thanhduc-header.webp") left center / contain no-repeat;
+}
+
+#masthead #logo > a > img,
+#masthead #logo .header-logo-sticky,
+#masthead #logo .header-logo-dark {
+    display: none !important;
+}
+
+/* Search block inspired by the reference: large rounded search + lightweight keyword row. */
+#masthead .header-search-form {
+    width: 390px;
+    min-width: 350px;
+    margin: 0 10px 0 0;
+}
+
+#masthead .header-search-form-wrapper,
+#masthead .tdt-search-enhanced {
+    width: 100%;
+    overflow: visible !important;
+}
+
+#masthead .tdt-search-enhanced {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#masthead .tdt-search-enhanced .searchform {
+    width: 100%;
+    margin: 0;
+    border: 1px solid #e0e3e7;
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+#masthead .tdt-search-enhanced .searchform .flex-row {
+    width: 100%;
+}
+
+#masthead .tdt-search-enhanced input.search-field,
+#masthead .tdt-search-enhanced input[type="search"],
+#masthead .tdt-search-enhanced input[type="text"][name="s"] {
+    height: 42px;
+    min-height: 42px;
+    padding: 0 13px;
+    border: 0 !important;
+    background: #fff;
+    color: #344054;
+    font-size: 14px;
+    box-shadow: none !important;
+}
+
+#masthead .tdt-search-enhanced input::placeholder {
+    color: #8a8f98;
+    opacity: 1;
+}
+
+#masthead .tdt-search-enhanced button[type="submit"],
+#masthead .tdt-search-enhanced .ux-search-submit {
+    min-width: 46px;
+    height: 42px;
+    margin: 0;
+    border: 0;
+    border-radius: 0 9px 9px 0;
+    background: #e31b23;
+    color: #fff;
+}
+
+#masthead .tdt-search-suggestions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 17px;
+    padding: 0 2px;
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+#masthead .tdt-search-suggestions a {
+    flex: 0 0 auto;
+    color: #6f7782;
+    font-size: 11.5px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: color .15s ease;
+}
+
+#masthead .tdt-search-suggestions a:hover,
+#masthead .tdt-search-suggestions a:focus {
+    color: #d71920;
+}
+
+/* Give the extra keyword row enough vertical room without changing the menu below. */
+#masthead.header-main .header-inner {
+    min-height: 82px;
+}
+
+@media (min-width: 850px) and (max-width: 1180px) {
+    #masthead #logo {
+        width: 126px;
+        min-width: 126px;
+        margin-right: 8px;
+    }
+
+    #masthead #logo > a {
+        width: 126px;
+        height: 58px;
+    }
+
+    #masthead .header-search-form {
+        width: 330px;
+        min-width: 300px;
+        margin-right: 6px;
+    }
+
+    #masthead .tdt-search-suggestions {
+        gap: 8px;
+    }
+
+    #masthead .tdt-search-suggestions a {
+        font-size: 10.5px;
+    }
+
+    #masthead .tdt-search-suggestions a:nth-child(n+6) {
+        display: none;
+    }
+}
+
+@media (max-width: 849px) {
+    #masthead #logo {
+        width: 122px;
+        min-width: 122px;
+        margin: 0 auto;
+    }
+
+    #masthead #logo > a {
+        width: 122px;
+        height: 50px;
+        background-position: center;
+    }
+
+    /* Flatsome mobile header does not need the keyword row. */
+    #masthead .tdt-search-suggestions {
+        display: none !important;
+    }
+}
