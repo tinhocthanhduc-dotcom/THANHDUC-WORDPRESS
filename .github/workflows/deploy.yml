@@ -10,7 +10,6 @@ on:
 
 jobs:
   deploy:
-    name: Deploy thanhduc-tools
     runs-on: ubuntu-latest
 
     steps:
@@ -25,6 +24,5 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           port: ${{ secrets.FTP_PORT }}
           protocol: ftp
-
           local-dir: ./wp-content/plugins/thanhduc-tools/
           server-dir: plugins/thanhduc-tools/
