@@ -1,0 +1,77 @@
+/* Step 4C.1: enforce true 12/12 homepage banner inside the site content container. */
+body.home .tdt-home-hero-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 12px auto 10px !important;
+    padding: 0 !important;
+}
+
+/* Banner takes the entire 12-column row. */
+body.home .tdt-home-hero-row > .tdt-home-hero-slider,
+body.home .tdt-home-hero-slider {
+    display: block !important;
+    flex: 0 0 100% !important;
+    flex-basis: 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
+}
+
+body.home .tdt-home-hero-slider > .col-inner,
+body.home .tdt-home-hero-slider .slider-wrapper,
+body.home .tdt-home-hero-slider .flickity-viewport,
+body.home .tdt-home-hero-slider .slider,
+body.home .tdt-home-hero-slider .banner,
+body.home .tdt-home-hero-slider .banner-inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* No reserved right column / quick actions. */
+body.home .tdt-home-hero-actions,
+body.home .tdt-home-quick-grid {
+    display: none !important;
+    width: 0 !important;
+    max-width: 0 !important;
+    flex-basis: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Keep existing artwork untouched and let it fill the full 12/12 width. */
+body.home .tdt-home-hero-slider .slider-wrapper {
+    overflow: hidden !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    box-shadow: 0 7px 24px rgba(16, 24, 40, .07) !important;
+}
+
+body.home .tdt-home-hero-slider .slider-wrapper::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* Benefits remain directly under the banner and use the same content width. */
+body.home .tdt-benefits-strip {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto 20px !important;
+    padding: 0 !important;
+}
+
+@media (max-width: 849px) {
+    body.home .tdt-home-hero-row {
+        margin-top: 8px !important;
+        margin-bottom: 8px !important;
+    }
+
+    body.home .tdt-home-hero-slider .slider-wrapper {
+        border-radius: 10px !important;
+    }
+}
