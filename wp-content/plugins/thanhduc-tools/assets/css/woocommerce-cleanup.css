@@ -1,0 +1,116 @@
+/* Thanh Duc WooCommerce front-end cleanup. */
+
+/* Product-category description read-more. */
+.tax-product_cat .woocommerce-result-count,
+.tax-product_cat .woocommerce-ordering,
+.tax-product_cat .woocommerce-ordering select {
+    display: none;
+}
+
+.tax-product_cat.woocommerce .shop-container .term-description {
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 20px;
+    padding-bottom: 25px;
+}
+
+.chowordpress_readmore_taxonomy_flatsome {
+    text-align: center;
+    cursor: pointer;
+    position: absolute;
+    z-index: 10;
+    bottom: 0;
+    width: 100%;
+    background: #fff;
+}
+
+.chowordpress_readmore_taxonomy_flatsome::before {
+    height: 55px;
+    margin-top: -45px;
+    content: "";
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #fff 100%);
+    display: block;
+}
+
+.chowordpress_readmore_taxonomy_flatsome a {
+    color: #318a00;
+    display: block;
+}
+
+.chowordpress_readmore_taxonomy_flatsome a::after {
+    content: "";
+    width: 0;
+    border-top: 6px solid #318a00;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    display: inline-block;
+    vertical-align: middle;
+    margin: -2px 0 0 5px;
+}
+
+.chowordpress_readmore_taxonomy_flatsome_less::before {
+    display: none;
+}
+
+.chowordpress_readmore_taxonomy_flatsome_less a::after {
+    border-top: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 6px solid #318a00;
+}
+
+/* Horizontal WooCommerce category pills. */
+ul.custom-horizontal-cats {
+    display: block !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap !important;
+    text-align: center !important;
+    padding: 0 0 10px !important;
+    margin: 0 0 25px !important;
+    border: 0 !important;
+    list-style: none !important;
+    width: 100%;
+}
+
+ul.custom-horizontal-cats::-webkit-scrollbar {
+    height: 4px;
+}
+
+ul.custom-horizontal-cats::-webkit-scrollbar-thumb {
+    background: #e0d4e3;
+    border-radius: 4px;
+}
+
+ul.custom-horizontal-cats::-webkit-scrollbar-thumb:hover {
+    background: #c39bd3;
+}
+
+ul.custom-horizontal-cats li {
+    display: inline-block !important;
+    margin: 0 5px !important;
+    padding: 0 !important;
+}
+
+ul.custom-horizontal-cats li a {
+    display: inline-block !important;
+    padding: 8px 20px !important;
+    background-color: #f8f9fa !important;
+    border: 1px solid #eaeaea !important;
+    border-radius: 50px !important;
+    font-size: 14px !important;
+    color: #555 !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+    text-transform: capitalize;
+    text-decoration: none !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02) !important;
+}
+
+ul.custom-horizontal-cats li a:hover,
+ul.custom-horizontal-cats li.active-cat a {
+    background-color: #f4ecf7 !important;
+    border-color: #c39bd3 !important;
+    color: #6c3483 !important;
+    box-shadow: 0 3px 8px rgba(108, 52, 131, 0.1) !important;
+}
