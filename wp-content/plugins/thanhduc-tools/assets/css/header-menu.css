@@ -46,35 +46,10 @@
         line-height: 1.3;
     }
 
-    /* Avoid forcing a second horizontal flyout inside an already wide panel. */
+    /* Keep Flatsome nested flyouts intact; Step 1B only reorganizes first-level items. */
     .header-main .tdt-nav-long > .nav-dropdown > li > .sub-menu,
     .header-main .tdt-nav-long > .sub-menu > li > .sub-menu {
-        position: static;
-        visibility: visible;
-        opacity: 1;
-        transform: none;
-        box-shadow: none;
-        border: 0;
-        min-width: 0;
-        margin: 0 0 6px;
-        padding: 0 0 0 10px;
-        background: transparent;
-    }
-
-    .header-main .tdt-nav-long > .nav-dropdown > li > .sub-menu > li > a,
-    .header-main .tdt-nav-long > .sub-menu > li > .sub-menu > li > a {
-        min-height: 32px;
-        padding: 6px 8px;
-        color: var(--tdt-header-muted, #667085);
-        font-size: 13px;
-        font-weight: 500;
-    }
-
-    .header-main .tdt-nav-long > .nav-dropdown > li > .sub-menu > li > a:hover,
-    .header-main .tdt-nav-long > .sub-menu > li > .sub-menu > li > a:hover {
-        color: var(--tdt-header-accent, #1f7a3f);
-        background: #f7faf8;
-        border-radius: 6px;
+        column-count: initial;
     }
 }
 
