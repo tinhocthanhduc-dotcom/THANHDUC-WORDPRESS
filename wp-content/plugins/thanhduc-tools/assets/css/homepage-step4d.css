@@ -27,11 +27,12 @@ body.home .tdt-home-shortcuts__title {
 
 body.home .tdt-home-shortcuts__sub {
     display: block;
-    max-width: 360px;
+    max-width: none;
     color: #667085;
     font-size: 13px;
     line-height: 1.4;
     text-align: right;
+    white-space: nowrap;
 }
 
 body.home .tdt-home-shortcuts__grid {
@@ -135,9 +136,10 @@ body.home .tdt-home-shortcut__desc {
     }
 
     body.home .tdt-home-shortcuts__sub {
-        max-width: none;
+        max-width: 100%;
         font-size: 11.5px;
         text-align: left;
+        white-space: normal;
     }
 
     body.home .tdt-home-shortcuts__grid {
