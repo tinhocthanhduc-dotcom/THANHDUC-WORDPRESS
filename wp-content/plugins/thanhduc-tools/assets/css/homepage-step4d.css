@@ -1,10 +1,62 @@
-/* Step 4D.2: homepage category/service shortcuts without heading */
+/* Step 4D.3: homepage category/service shortcuts + final hero width correction */
 body.home .tdt-benefits-strip {
     margin-bottom: 14px !important;
 }
 
+/* Keep hero and shortcuts on the exact same viewport-based content width. */
+body.home .tdt-home-hero-row,
 body.home .tdt-home-shortcuts {
-    width: min(1200px, calc(100vw - 30px));
+    width: min(1200px, calc(100vw - 30px)) !important;
+    max-width: none !important;
+}
+
+body.home .tdt-home-hero-row {
+    margin: 12px auto 10px !important;
+    padding: 0 !important;
+    position: relative !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+}
+
+/* The Flatsome slider is built from ux_image/img wrappers, not only banner wrappers.
+ * Force every visual layer and the actual image to fill the full 12/12 hero width. */
+body.home .tdt-home-hero-slider,
+body.home .tdt-home-hero-slider > .col-inner,
+body.home .tdt-home-hero-slider .slider-wrapper,
+body.home .tdt-home-hero-slider .slider,
+body.home .tdt-home-hero-slider .flickity-viewport,
+body.home .tdt-home-hero-slider .flickity-slider,
+body.home .tdt-home-hero-slider .flickity-slider > *,
+body.home .tdt-home-hero-slider .ux-image,
+body.home .tdt-home-hero-slider .img,
+body.home .tdt-home-hero-slider .img-inner,
+body.home .tdt-home-hero-slider picture,
+body.home .tdt-home-hero-slider img {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+body.home .tdt-home-hero-slider,
+body.home .tdt-home-hero-slider .flickity-slider > * {
+    flex: 0 0 100% !important;
+    flex-basis: 100% !important;
+}
+
+body.home .tdt-home-hero-slider .img-inner,
+body.home .tdt-home-hero-slider picture {
+    display: block !important;
+}
+
+body.home .tdt-home-hero-slider img {
+    display: block !important;
+    height: auto !important;
+    object-fit: contain !important;
+}
+
+body.home .tdt-home-shortcuts {
     margin: 0 auto 12px;
     padding: 0;
 }
@@ -103,8 +155,16 @@ body.home .tdt-home-shortcut__desc {
         margin-bottom: 12px !important;
     }
 
+    body.home .tdt-home-hero-row,
     body.home .tdt-home-shortcuts {
-        width: calc(100vw - 20px);
+        width: calc(100vw - 20px) !important;
+    }
+
+    body.home .tdt-home-hero-row {
+        margin: 8px auto 8px !important;
+    }
+
+    body.home .tdt-home-shortcuts {
         margin: 0 auto 10px;
     }
 
