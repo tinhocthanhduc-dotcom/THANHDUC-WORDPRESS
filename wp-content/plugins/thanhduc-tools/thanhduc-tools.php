@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Thanh Duc Tools
  * Description: Custom functions for thanhduc.vn
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Thanh Duc
  */
 
