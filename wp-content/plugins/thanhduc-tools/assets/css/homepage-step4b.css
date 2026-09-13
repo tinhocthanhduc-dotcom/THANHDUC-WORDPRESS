@@ -198,17 +198,8 @@ body.home .tdt-benefit__desc {
     line-height: 1.35 !important;
 }
 
-@media (min-width: 850px) {
-    body.home .tdt-home-hero-slider {
-        flex-basis: 68% !important;
-        max-width: 68% !important;
-    }
-
-    body.home .tdt-home-hero-actions {
-        flex-basis: 32% !important;
-        max-width: 32% !important;
-    }
-}
+/* Legacy desktop 68/32 hero split removed in Step 4D.5.
+ * Homepage hero is now structurally span=12 in UX Builder. */
 
 @media (min-width: 850px) and (max-width: 1180px) {
     body.home .tdt-home-hero-actions > .col-inner {

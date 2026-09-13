@@ -1,19 +1,27 @@
-/* Step 4D.4: shortcuts + structurally clean 12/12 hero */
+/* Step 4D.5: shortcuts + true 12/12 hero breakout */
 body.home .tdt-benefits-strip {
     margin-bottom: 14px !important;
 }
 
-/* Hero is now a real span=12 UX Builder column. Keep it in normal flow and let
- * the parent content container define the same width used by homepage products. */
+/* Flatsome's parent .row/.container is capped at 1080px. The homepage product
+ * area and shortcut grid use a 1200px viewport-based width, so the real span=12
+ * hero must break out of that parent cap to use the same visual container. */
 body.home .tdt-home-hero-row {
-    width: 100% !important;
-    max-width: 1200px !important;
+    width: min(1200px, calc(100vw - 30px)) !important;
+    max-width: none !important;
     margin: 12px auto 10px !important;
     padding: 0 !important;
     position: relative !important;
-    left: auto !important;
+    left: 50% !important;
     right: auto !important;
-    transform: none !important;
+    transform: translateX(-50%) !important;
+}
+
+/* Remove the default Flatsome 15px column gutters so the banner artwork aligns
+ * exactly with the shortcut grid and the homepage product section below. */
+body.home .tdt-home-hero-row > .col {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
 }
 
 body.home .tdt-home-hero-slider,
@@ -35,10 +43,13 @@ body.home .tdt-home-hero-slider img {
     margin-right: 0 !important;
 }
 
+/* Neutralize the old Step 4B desktop 68/32 split. The database is now a true
+ * span=12 hero, so both the column and each Flickity cell must stay at 100%. */
 body.home .tdt-home-hero-slider,
 body.home .tdt-home-hero-slider .flickity-slider > * {
     flex: 0 0 100% !important;
     flex-basis: 100% !important;
+    max-width: 100% !important;
 }
 
 body.home .tdt-home-hero-slider .img-inner,
