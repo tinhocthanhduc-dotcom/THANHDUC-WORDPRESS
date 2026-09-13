@@ -1,12 +1,15 @@
-/* Step 4C.2: true 12/12 homepage hero banner; quick-actions removed. */
+/* Step 4C.3: true 12/12 homepage hero banner matched to main product width. */
 body.home .tdt-home-hero-row {
     display: flex !important;
     flex-wrap: nowrap !important;
-    width: 100% !important;
-    max-width: 100% !important;
+    width: min(1200px, calc(100vw - 30px)) !important;
+    max-width: none !important;
     margin: 12px auto 10px !important;
     padding: 0 !important;
     align-items: stretch !important;
+    position: relative !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
 }
 
 /* Banner owns the whole 12-column row. */
@@ -22,8 +25,7 @@ body.home .tdt-home-hero-slider {
     margin: 0 !important;
 }
 
-/* Flatsome/Flickity can retain the old cell width even after the outer column is
-   expanded. Force every slider layer and every slide cell to use the full row. */
+/* Flatsome/Flickity can retain old cell widths even after the outer column grows. */
 body.home .tdt-home-hero-slider > .col-inner,
 body.home .tdt-home-hero-slider .slider-wrapper,
 body.home .tdt-home-hero-slider .flickity-viewport,
@@ -43,14 +45,12 @@ body.home .tdt-home-hero-slider .bg {
     margin-right: 0 !important;
 }
 
-/* Avoid an old inline flex-basis/column width from leaving a white 4/12 gap. */
 body.home .tdt-home-hero-slider .slider > .banner,
 body.home .tdt-home-hero-slider .flickity-slider > .banner {
     flex: 0 0 100% !important;
     flex-basis: 100% !important;
 }
 
-/* Background/image layers must also cover the whole cell. */
 body.home .tdt-home-hero-slider .banner-bg,
 body.home .tdt-home-hero-slider .fill,
 body.home .tdt-home-hero-slider .bg,
@@ -77,7 +77,7 @@ body.home .tdt-home-quick-grid {
     margin: 0 !important;
 }
 
-/* Keep the current banner artwork unchanged. */
+/* Keep current banner artwork untouched. */
 body.home .tdt-home-hero-slider .slider-wrapper {
     overflow: hidden !important;
     border-radius: 14px !important;
@@ -90,12 +90,15 @@ body.home .tdt-home-hero-slider .slider-wrapper::before {
     content: none !important;
 }
 
-/* Benefit strip follows immediately and uses the same full content width. */
+/* Match benefit strip to the same 1200px content width as the product area. */
 body.home .tdt-benefits-strip {
-    width: 100% !important;
-    max-width: 100% !important;
+    width: min(1200px, calc(100vw - 30px)) !important;
+    max-width: none !important;
     margin: 0 auto 20px !important;
     padding: 0 !important;
+    position: relative !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
 }
 
 body.home .tdt-benefits-strip__inner {
@@ -104,6 +107,11 @@ body.home .tdt-benefits-strip__inner {
 }
 
 @media (max-width: 849px) {
+    body.home .tdt-home-hero-row,
+    body.home .tdt-benefits-strip {
+        width: calc(100vw - 20px) !important;
+    }
+
     body.home .tdt-home-hero-row {
         margin-top: 8px !important;
         margin-bottom: 8px !important;
