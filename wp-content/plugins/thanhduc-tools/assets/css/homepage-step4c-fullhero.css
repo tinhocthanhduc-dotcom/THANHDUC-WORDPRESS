@@ -1,1 +1,89 @@
-x
+/* Step 4C: full-width homepage hero, quick-actions removed */
+body.home .tdt-home-hero-row {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: 16px !important;
+    margin-bottom: 10px !important;
+    align-items: stretch !important;
+}
+
+body.home .tdt-home-hero-slider {
+    display: block !important;
+    flex: 0 0 100% !important;
+    flex-basis: 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+body.home .tdt-home-hero-slider > .col-inner,
+body.home .tdt-home-hero-slider .slider-wrapper,
+body.home .tdt-home-hero-slider .flickity-viewport,
+body.home .tdt-home-hero-slider .slider {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Remove the old right-side quick actions completely. Category/service shortcuts
+   will be rebuilt below the benefit strip in the next homepage phase. */
+body.home .tdt-home-hero-actions,
+body.home .tdt-home-quick-grid {
+    display: none !important;
+}
+
+/* Keep the current banner artwork untouched. */
+body.home .tdt-home-hero-slider .slider-wrapper {
+    margin: 0 !important;
+    overflow: hidden !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    box-shadow: 0 7px 24px rgba(16, 24, 40, .07) !important;
+}
+
+body.home .tdt-home-hero-slider .slider-wrapper::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* Pull the benefit strip directly under the full-width hero. */
+body.home .tdt-benefits-strip {
+    width: 100% !important;
+    max-width: 1080px !important;
+    margin: 0 auto 20px !important;
+    padding: 0 15px !important;
+}
+
+body.home .tdt-benefits-strip__inner {
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+}
+
+@media (min-width: 1200px) {
+    body.home .tdt-home-hero-row,
+    body.home .tdt-benefits-strip {
+        max-width: 1080px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+}
+
+@media (max-width: 849px) {
+    body.home .tdt-home-hero-row {
+        margin-top: 8px !important;
+        margin-bottom: 8px !important;
+    }
+
+    body.home .tdt-home-hero-slider {
+        flex-basis: 100% !important;
+        max-width: 100% !important;
+    }
+
+    body.home .tdt-home-hero-slider .slider-wrapper {
+        border-radius: 10px !important;
+        box-shadow: 0 4px 16px rgba(16, 24, 40, .06) !important;
+    }
+
+    body.home .tdt-benefits-strip {
+        margin-bottom: 14px !important;
+    }
+}
