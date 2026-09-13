@@ -49,32 +49,40 @@
         return item;
     }
 
+    function getFooterAnchor() {
+        return document.querySelector('footer#footer, #footer.footer-wrapper, .footer-wrapper');
+    }
+
     function insertBenefits() {
-        if (document.querySelector('.tdt-benefits-strip')) return;
+        var footer = getFooterAnchor();
+        if (!footer) return;
 
-        var hero = document.querySelector('body.home .tdt-home-hero-row');
-        if (!hero) return;
+        var strip = document.querySelector('.tdt-benefits-strip');
+        if (!strip) {
+            strip = document.createElement('section');
+            strip.className = 'tdt-benefits-strip';
+            strip.setAttribute('aria-label', 'Lợi ích mua hàng tại Thành Đức');
 
-        var strip = document.createElement('section');
-        strip.className = 'tdt-benefits-strip';
-        strip.setAttribute('aria-label', 'Lợi ích mua hàng tại Thành Đức');
+            var inner = document.createElement('div');
+            inner.className = 'tdt-benefits-strip__inner';
 
-        var inner = document.createElement('div');
-        inner.className = 'tdt-benefits-strip__inner';
+            var items = [
+                ['↗', 'GIAO HÀNG NHANH', 'Nội thành TP.HCM hỗ trợ nhanh'],
+                ['✓', 'BẢO HÀNH RÕ RÀNG', 'Chính sách minh bạch, dễ kiểm tra'],
+                ['⚙', 'KỸ THUẬT CHUYÊN NGHIỆP', 'Tư vấn đúng model, đúng nhu cầu'],
+                ['₫', 'GIÁ TỐT, ỔN ĐỊNH', 'Phù hợp văn phòng và doanh nghiệp']
+            ];
 
-        var items = [
-            ['↗', 'GIAO HÀNG NHANH', 'Nội thành TP.HCM hỗ trợ nhanh'],
-            ['✓', 'BẢO HÀNH RÕ RÀNG', 'Chính sách minh bạch, dễ kiểm tra'],
-            ['⚙', 'KỸ THUẬT CHUYÊN NGHIỆP', 'Tư vấn đúng model, đúng nhu cầu'],
-            ['₫', 'GIÁ TỐT, ỔN ĐỊNH', 'Phù hợp văn phòng và doanh nghiệp']
-        ];
+            items.forEach(function (item) {
+                inner.appendChild(createBenefit(item[0], item[1], item[2]));
+            });
 
-        items.forEach(function (item) {
-            inner.appendChild(createBenefit(item[0], item[1], item[2]));
-        });
+            strip.appendChild(inner);
+        }
 
-        strip.appendChild(inner);
-        hero.insertAdjacentElement('afterend', strip);
+        if (strip.nextElementSibling !== footer) {
+            footer.insertAdjacentElement('beforebegin', strip);
+        }
     }
 
     function run() {
@@ -91,4 +99,5 @@
 
     window.setTimeout(run, 400);
     window.setTimeout(run, 1000);
+    window.setTimeout(run, 1800);
 }());
