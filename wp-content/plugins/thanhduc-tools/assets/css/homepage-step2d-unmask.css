@@ -1,0 +1,5 @@
+/* Step 2D follow-up: keep the legacy banner artwork intact. */
+body.home .tdt-home-hero-slider .slider-wrapper::before {
+    content: none !important;
+    display: none !important;
+}
