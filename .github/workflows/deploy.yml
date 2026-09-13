@@ -38,11 +38,3 @@ jobs:
           protocol: ftp
           local-dir: ./wp-content/plugins/sweb-connector/
           server-dir: plugins/sweb-connector/
-
-      - name: Audit public homepage structure
-        run: |
-          echo "===== HOMEPAGE CONFIG AUDIT START ====="
-          curl --fail --silent --show-error --max-time 30 \
-            https://thanhduc.vn/wp-content/plugins/thanhduc-tools/home-config-probe.php
-          echo
-          echo "===== HOMEPAGE CONFIG AUDIT END ====="
