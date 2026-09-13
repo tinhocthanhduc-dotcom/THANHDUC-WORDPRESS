@@ -109,8 +109,7 @@
     box-shadow: var(--tdt-header-shadow);
 }
 
-/* Homepage hero Step 2B: use the legacy banner as one part of a useful top area,
-   instead of shrinking it into a floating image with empty space on both sides. */
+/* Homepage hero Step 2B */
 body.home .tdt-home-hero-row {
     margin-bottom: 8px;
 }
@@ -122,16 +121,34 @@ body.home .tdt-home-hero-row .slider-wrapper {
 }
 
 .tdt-home-quick-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
     gap: 10px;
+    width: 100%;
+    align-items: stretch;
+}
+
+/* Flatsome/WordPress can run wpautop over raw HTML inside UX Builder and wrap
+   these links in a <p>. Flatten that wrapper so all four cards remain direct
+   grid items instead of stacking in one narrow column. */
+.tdt-home-quick-grid > p {
+    display: contents !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.tdt-home-quick-grid br {
+    display: none !important;
 }
 
 .tdt-home-quick-card {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    min-width: 0;
     min-height: 148px;
+    height: 100%;
     padding: 18px 16px;
     border: 1px solid #e8eaee;
     border-radius: 10px;
@@ -166,11 +183,15 @@ body.home .tdt-home-hero-row .slider-wrapper {
 
 @media (min-width: 850px) {
     body.home .tdt-home-hero-row > .col {
-        padding-bottom: 12px;
+        padding-bottom: 8px;
+    }
+
+    body.home .tdt-home-hero-actions .col-inner {
+        width: 100%;
     }
 
     body.home .tdt-home-hero-row .tdt-home-quick-grid {
-        min-height: 316px;
+        min-height: 0;
     }
 }
 
