@@ -18,3 +18,4 @@ define('THANHDUC_TOOLS_URL', plugin_dir_url(__FILE__));
 require_once THANHDUC_TOOLS_DIR . 'includes/schema-safe-fixes.php';
 require_once THANHDUC_TOOLS_DIR . 'includes/frontend-assets.php';
 require_once THANHDUC_TOOLS_DIR . 'includes/header-ui.php';
+require_once THANHDUC_TOOLS_DIR . 'includes/header-menu.php';
