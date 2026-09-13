@@ -13,6 +13,7 @@ if (!defined('ABSPATH')) {
 add_action('wp_enqueue_scripts', function () {
     $css_path = THANHDUC_TOOLS_DIR . 'assets/css/header-ui.css';
     $step2c_path = THANHDUC_TOOLS_DIR . 'assets/css/homepage-step2c.css';
+    $step2d_unmask_path = THANHDUC_TOOLS_DIR . 'assets/css/homepage-step2d-unmask.css';
 
     wp_enqueue_style(
         'thanhduc-header-ui',
@@ -27,6 +28,15 @@ add_action('wp_enqueue_scripts', function () {
             THANHDUC_TOOLS_URL . 'assets/css/homepage-step2c.css',
             ['thanhduc-header-ui'],
             (string) filemtime($step2c_path)
+        );
+    }
+
+    if (file_exists($step2d_unmask_path)) {
+        wp_enqueue_style(
+            'thanhduc-homepage-step2d-unmask',
+            THANHDUC_TOOLS_URL . 'assets/css/homepage-step2d-unmask.css',
+            ['thanhduc-homepage-step2c'],
+            (string) filemtime($step2d_unmask_path)
         );
     }
 }, 40);
