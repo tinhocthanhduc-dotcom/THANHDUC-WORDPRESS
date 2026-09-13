@@ -11,7 +11,7 @@
 
 .header-main {
     background: var(--tdt-header-bg);
-    border-bottom: 1px solid var(--tdt-header-border);
+    border-bottom: 0;
 }
 
 .header-main .header-inner {
@@ -95,6 +95,18 @@
 .header-wrapper .stuck,
 .header-main.stuck {
     box-shadow: var(--tdt-header-shadow);
+}
+
+/* Homepage Step 2A: keep the hero prominent without letting legacy banners
+   dominate the first viewport after the page was changed to 12/12 full width. */
+@media (min-width: 850px) {
+    body.home #main .col-inner > .slider-wrapper:first-child {
+        width: 88%;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 14px;
+    }
 }
 
 @media (min-width: 850px) and (max-width: 1180px) {
