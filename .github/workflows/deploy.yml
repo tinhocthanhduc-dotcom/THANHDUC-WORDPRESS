@@ -1,0 +1,30 @@
+name: Deploy Thanh Duc WordPress
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "wp-content/plugins/thanhduc-tools/**"
+      - ".github/workflows/deploy.yml"
+
+jobs:
+  deploy:
+    name: Deploy thanhduc-tools
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Deploy plugin to WordPress
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ secrets.FTP_PORT }}
+          protocol: ftp
+
+          local-dir: ./wp-content/plugins/thanhduc-tools/
+          server-dir: plugins/thanhduc-tools/
