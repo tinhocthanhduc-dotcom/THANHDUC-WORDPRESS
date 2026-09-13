@@ -1,0 +1,150 @@
+THANHDUC.VN HOMEPAGE BACKUP BEFORE STEP 2
+Backup date: 2026-09-13
+Source: live WordPress runtime audit
+Front page ID: 4
+Title: Thành Đức
+Slug: lap-dat-camera-gia-re-tai-da-nang
+Status: publish
+Template: page-blank.php
+Modified GMT before backup: 2026-08-08 03:47:57
+Theme: child sieutocviet / parent flatsome
+show_on_front: page
+page_for_posts: 15
+
+=== RAW POST_CONTENT START ===
+[row]
+
+[col span="3" span__sm="12" visibility="hide-for-medium"]
+
+[ux_sidebar]
+
+[ux_slider timer="4000"]
+
+[ux_image id="1831"]
+
+
+[/ux_slider]
+[ux_text font_size="1.6" line_height="1.7" text_align="center" text_color="rgb(238, 4, 0)"]
+
+<strong>TIN TỨC- SỰ KIỆN</strong>
+[/ux_text]
+[blog_posts style="normal" type="row" col_spacing="small" columns="1" cat="26" orderby="ID" title_size="large" show_date="text" excerpt_length="13" image_height="50%" image_width="38" image_radius="22" image_size="original"]
+
+
+[/col]
+[col span="9" span__sm="12"]
+
+[row_inner]
+
+[col_inner span__sm="12" divider="0" align="center"]
+
+[ux_slider timer="2000"]
+
+[ux_image id="11316"]
+
+[ux_image id="11318" link="https://thanhduc.vn/muc-hp/"]
+
+[ux_image id="11319" link="https://thanhduc.vn/muc-in-epson/"]
+
+[ux_image id="11320" link="https://thanhduc.vn/muc-in-brother/"]
+
+[ux_image id="11324" link="https://thanhduc.vn/may-in-cu/"]
+
+[ux_image id="11317" link="https://thanhduc.vn/may-in-canon/"]
+
+
+[/ux_slider]
+
+[/col_inner]
+
+[/row_inner]
+[row_inner]
+
+[col_inner span__sm="12"]
+
+[title text="MỰC IN CHÍNH HÃNG" color="rgb(247, 0, 0)" icon="icon-menu" link_text="xem thêm" link="https://thanhduc.vn/muc-chinh-hang/"]
+
+[ux_products type="row" cat="283"]
+
+[title text="MỰC IN TƯƠNG THÍCH GIÁ RẺ" color="rgb(255, 0, 0)" icon="icon-menu" link_text="XEM THÊM" link="https://thanhduc.vn/muc-gia-re/"]
+
+[ux_products type="row" cat="789"]
+
+[title text="MỰC IN TƯƠNG THÍCH" color="rgb(247, 0, 0)" icon="icon-menu" link_text="xem thêm" link="https://thanhduc.vn/muc-in/"]
+
+[ux_products type="row" col_spacing="xsmall" show_quick_view="0" equalize_box="true" cat="806" orderby="title"]
+
+[ux_image id="10106" link="https://thanhduc.vn/thiet-bi-an-ninh/"]
+
+[row_inner_1]
+
+[col_inner_1 span__sm="12"]
+
+
+[/col_inner_1]
+
+[/row_inner_1]
+[title text="Máy in" color="rgb(247, 0, 0)" icon="icon-menu" link_text="xem thêm" link="https://thanhduc.vn/may-in/"]
+
+[row_inner_1 label="Ô tự động nam" style="small" class="catelogy"]
+
+[col_inner_1 span__sm="12"]
+
+[ux_products style="normal" type="row" col_spacing="xsmall" depth="1" depth_hover="1" show_quick_view="0" equalize_box="true" cat="250" image_height="75%"]
+
+
+[/col_inner_1]
+
+[/row_inner_1]
+[row_inner_1 label="Ô tự động nam" style="small" class="catelogy"]
+
+[col_inner_1 span__sm="12"]
+
+[title text="máy in cũ" color="rgb(247, 0, 0)" icon="icon-menu" link_text="xem thêm" link="https://thanhduc.vn/may-a3/"]
+
+[ux_products style="normal" type="row" col_spacing="xsmall" depth="1" depth_hover="1" show_quick_view="0" equalize_box="true" cat="260" image_height="75%"]
+
+[ux_image id="10107" link="https://thanhduc.vn/thiet-bi-an-ninh/"]
+
+
+[/col_inner_1]
+[col_inner_1 span__sm="12"]
+
+[title text="VẬT TƯ PHOTOCOPY" color="rgb(247, 0, 0)" icon="icon-menu" link_text="xem thêm" link="https://thanhduc.vn/vat-tu-photocopy/"]
+
+[ux_products style="normal" type="row" col_spacing="xsmall" depth="1" depth_hover="1" show_cat="0" equalize_box="true" cat="760" image_height="100%"]
+
+[title text="THIẾT BỊ TIN HỌC" color="rgb(247, 0, 0)" icon="icon-menu" link_text="xem thêm" link="https://thanhduc.vn/thiet-bi-tin-hoc/"]
+
+[ux_products style="normal" type="row" col_spacing="xsmall" depth="1" depth_hover="1" show_cat="0" equalize_box="true" cat="454" image_height="100%"]
+
+[title text="MÁY SCAN" color="rgb(247, 0, 0)" link_text="Xem thêm" link="https://thanhduc.vn/may-scan/"]
+
+[ux_products type="row" cat="831" products="4"]
+
+
+[/col_inner_1]
+
+[/row_inner_1]
+
+[/col_inner]
+
+[/row_inner]
+
+[/col]
+
+[/row]
+=== RAW POST_CONTENT END ===
+
+=== IMPORTANT RUNTIME CONFIG ===
+Primary menu location: Main-menu, menu_id=16
+Primary mobile menu location: same Main-menu, menu_id=16
+Sidebar used by homepage: sidebar-main
+sidebar-main widget list: text-5
+Published UX blocks observed: Footer, Hidemenu, danhmuc, Bảo hành, Header-block, Menu, filter
+
+RESTORE METHOD:
+1. Open WordPress Page ID 4 (Thành Đức).
+2. Replace page content with the exact RAW POST_CONTENT above.
+3. Keep template page-blank.php.
+4. Do not change page slug, menu assignments, or sidebar assignments unless intentionally restoring those separately.
