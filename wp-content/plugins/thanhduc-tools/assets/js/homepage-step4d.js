@@ -29,8 +29,8 @@
         if (!document.body.classList.contains('home')) return;
         if (document.querySelector('.tdt-home-shortcuts')) return;
 
-        var benefits = document.querySelector('.tdt-benefits-strip');
-        if (!benefits) return;
+        var hero = document.querySelector('.tdt-home-hero-row');
+        if (!hero) return;
 
         var section = document.createElement('section');
         section.className = 'tdt-home-shortcuts';
@@ -56,7 +56,7 @@
         items.forEach(function (item) { grid.appendChild(card(item)); });
         section.appendChild(head);
         section.appendChild(grid);
-        benefits.insertAdjacentElement('afterend', section);
+        hero.insertAdjacentElement('afterend', section);
     }
 
     if (document.readyState === 'loading') {
