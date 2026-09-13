@@ -1,0 +1,287 @@
+/* Thanh Duc header UI - Step 1 */
+
+:root {
+    --tdt-ui-border: #e7e7e7;
+    --tdt-ui-text: #222;
+    --tdt-ui-muted: #666;
+    --tdt-ui-primary: #1f7a37;
+    --tdt-ui-primary-dark: #185f2b;
+    --tdt-ui-surface: #fff;
+    --tdt-ui-soft: #f7f8f8;
+}
+
+/* Desktop header refinement */
+@media (min-width: 850px) {
+    #header .header-main .header-inner {
+        min-height: 72px;
+        gap: 18px;
+    }
+
+    #header #logo img {
+        max-height: 54px;
+        width: auto;
+    }
+
+    #header .searchform .search-field,
+    #header input[type="search"] {
+        min-height: 44px;
+        border-radius: 8px 0 0 8px;
+        border-color: #d8d8d8;
+        box-shadow: none;
+        font-size: 14px;
+    }
+
+    #header .searchform .button,
+    #header .searchform button {
+        min-height: 44px;
+        border-radius: 0 8px 8px 0;
+    }
+
+    #header .header-nav > li > a {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0;
+    }
+
+    /* Replace the oversized legacy desktop menu with the curated quick navigation. */
+    #wide-nav {
+        display: none !important;
+    }
+}
+
+.tdt-primary-nav {
+    display: none;
+    background: var(--tdt-ui-surface);
+    border-top: 1px solid var(--tdt-ui-border);
+    border-bottom: 1px solid var(--tdt-ui-border);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+    position: relative;
+    z-index: 20;
+}
+
+@media (min-width: 850px) {
+    .tdt-primary-nav {
+        display: block;
+    }
+}
+
+.tdt-primary-nav__inner {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.tdt-primary-nav__inner::-webkit-scrollbar {
+    display: none;
+}
+
+.tdt-primary-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 17px;
+    color: var(--tdt-ui-text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color .18s ease, border-color .18s ease, background-color .18s ease;
+}
+
+.tdt-primary-nav__link:hover,
+.tdt-primary-nav__link:focus-visible {
+    color: var(--tdt-ui-primary);
+    border-bottom-color: var(--tdt-ui-primary);
+    background: #fbfdfb;
+}
+
+/* Mobile header */
+.tdt-mobile-search,
+.tdt-mobile-actions {
+    display: none;
+}
+
+@media (max-width: 849px) {
+    body {
+        padding-bottom: 66px;
+    }
+
+    #header .header-main .header-inner {
+        min-height: 58px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    #header #logo {
+        margin: 0 8px;
+    }
+
+    #header #logo img {
+        max-height: 42px;
+        width: auto;
+    }
+
+    #header .mobile-nav > li > a,
+    #header .mobile-nav > li > button {
+        min-width: 42px;
+        min-height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .tdt-mobile-search {
+        display: block;
+        padding: 8px 12px 10px;
+        background: var(--tdt-ui-surface);
+        border-top: 1px solid #f1f1f1;
+        border-bottom: 1px solid var(--tdt-ui-border);
+    }
+
+    .tdt-mobile-search__form {
+        display: flex;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .tdt-mobile-search__input {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 42px;
+        margin: 0 !important;
+        padding: 0 12px;
+        border: 1px solid #d9d9d9;
+        border-right: 0;
+        border-radius: 8px 0 0 8px;
+        background: #fff;
+        box-shadow: none !important;
+        font-size: 14px;
+    }
+
+    .tdt-mobile-search__input:focus {
+        border-color: var(--tdt-ui-primary);
+        outline: 0;
+    }
+
+    .tdt-mobile-search__submit {
+        flex: 0 0 58px;
+        height: 42px;
+        margin: 0 !important;
+        padding: 0 10px;
+        border: 1px solid var(--tdt-ui-primary);
+        border-radius: 0 8px 8px 0;
+        background: var(--tdt-ui-primary);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1;
+        text-transform: none;
+    }
+
+    .tdt-mobile-search__submit:hover,
+    .tdt-mobile-search__submit:focus-visible {
+        background: var(--tdt-ui-primary-dark);
+        border-color: var(--tdt-ui-primary-dark);
+    }
+
+    .tdt-mobile-actions {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 9999;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        min-height: 62px;
+        padding-bottom: env(safe-area-inset-bottom);
+        background: rgba(255, 255, 255, .98);
+        border-top: 1px solid #ddd;
+        box-shadow: 0 -5px 18px rgba(0, 0, 0, .08);
+        backdrop-filter: blur(8px);
+    }
+
+    .tdt-mobile-actions__item {
+        appearance: none;
+        -webkit-appearance: none;
+        border: 0;
+        border-right: 1px solid #efefef;
+        border-radius: 0;
+        background: transparent;
+        color: var(--tdt-ui-text);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-width: 0;
+        min-height: 62px;
+        margin: 0;
+        padding: 6px 3px;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.1;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .tdt-mobile-actions__item:last-child {
+        border-right: 0;
+    }
+
+    .tdt-mobile-actions__item:hover,
+    .tdt-mobile-actions__item:focus-visible {
+        color: var(--tdt-ui-primary);
+        background: #f8fbf8;
+    }
+
+    .tdt-mobile-actions__item--primary {
+        background: var(--tdt-ui-primary);
+        color: #fff;
+    }
+
+    .tdt-mobile-actions__item--primary:hover,
+    .tdt-mobile-actions__item--primary:focus-visible {
+        color: #fff;
+        background: var(--tdt-ui-primary-dark);
+    }
+
+    .tdt-mobile-actions__icon {
+        height: 21px;
+        min-width: 21px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        line-height: 1;
+        font-weight: 700;
+    }
+
+    .tdt-mobile-actions__icon--zalo {
+        border: 1.5px solid currentColor;
+        border-radius: 7px;
+        font-size: 12px;
+    }
+
+    /* Avoid covering common Flatsome mobile back-to-top controls. */
+    .back-to-top {
+        bottom: 74px !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .tdt-mobile-actions__item {
+        font-size: 10px;
+    }
+
+    .tdt-mobile-search__input {
+        font-size: 13px;
+    }
+}
