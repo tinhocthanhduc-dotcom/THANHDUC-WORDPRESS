@@ -1,6 +1,19 @@
-/* Thanh Duc homepage Step 2C: polish hero quick actions + remove header separator */
+/* Thanh Duc homepage Step 2C/2D: hero quick actions + header cleanup */
 
-/* Remove the remaining legacy horizontal separator around the desktop header/menu. */
+/* Flatsome prints this element when Header > Divider is enabled. This is the
+   actual horizontal line visible between the main header and desktop menu. */
+#masthead .top-divider,
+.header-main .top-divider,
+.header-main > .container > .top-divider {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Remove other legacy separators/shadows around the desktop header/menu. */
 .header-main,
 .header-main .header-inner,
 .header-main .container,
@@ -47,6 +60,28 @@ body.home .tdt-home-hero-actions > .col-inner {
     width: 100%;
 }
 
+/* Legacy hero banners already contain the Thanh Duc logo in their artwork.
+   Keep the real site logo in the header and mask the duplicated embedded logo
+   in the shared white upper-left area of these old banners. */
+body.home .tdt-home-hero-slider .slider-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+body.home .tdt-home-hero-slider .slider-wrapper::before {
+    content: "";
+    position: absolute;
+    z-index: 20;
+    top: 0;
+    left: 0;
+    width: 15.5%;
+    height: 30%;
+    min-width: 104px;
+    min-height: 92px;
+    background: #fff;
+    pointer-events: none;
+}
+
 body.home .tdt-home-hero-actions > .col-inner {
     display: flex;
     flex-direction: column;
@@ -76,6 +111,16 @@ body.home .tdt-home-quick-grid {
     grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
     gap: 10px;
     min-height: 0 !important;
+}
+
+body.home .tdt-home-quick-grid > p {
+    display: contents !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body.home .tdt-home-quick-grid br {
+    display: none !important;
 }
 
 body.home .tdt-home-quick-card {
@@ -112,10 +157,11 @@ body.home .tdt-home-quick-card::before {
     box-shadow: 0 5px 12px rgba(227, 27, 35, 0.22);
 }
 
-body.home .tdt-home-quick-card:nth-child(1)::before { content: "MỰC"; }
-body.home .tdt-home-quick-card:nth-child(2)::before { content: "MÁY"; }
-body.home .tdt-home-quick-card:nth-child(3)::before { content: "CŨ"; }
-body.home .tdt-home-quick-card:nth-child(4)::before { content: "KT"; }
+/* Use destination instead of nth-child because wpautop may add wrappers. */
+body.home .tdt-home-quick-card[href*="/muc-in/"]::before { content: "MỰC"; }
+body.home .tdt-home-quick-card[href*="/may-in/"]::before { content: "MÁY"; }
+body.home .tdt-home-quick-card[href*="/may-in-cu/"]::before { content: "CŨ"; }
+body.home .tdt-home-quick-card[href^="tel:"]::before { content: "KT"; }
 
 body.home .tdt-home-quick-card::after {
     content: "›";
@@ -193,6 +239,13 @@ body.home .tdt-home-quick-card:focus {
 }
 
 @media (max-width: 849px) {
+    body.home .tdt-home-hero-slider .slider-wrapper::before {
+        width: 16%;
+        height: 29%;
+        min-width: 68px;
+        min-height: 58px;
+    }
+
     body.home .tdt-home-hero-actions > .col-inner {
         margin-top: 8px;
         padding: 10px;
