@@ -1,37 +1,25 @@
 (function () {
     'use strict';
 
-    function text(el, value) {
-        if (el) el.textContent = value;
-    }
+    function loadStep4CStyle() {
+        if (document.getElementById('tdt-homepage-step4c-fullhero')) return;
 
-    function enhanceQuickActions() {
-        var hero = document.querySelector('body.home .tdt-home-hero-row');
-        if (!hero) return;
+        var current = document.currentScript;
+        if (!current) {
+            var scripts = document.querySelectorAll('script[src*="homepage-step4b.js"]');
+            current = scripts.length ? scripts[scripts.length - 1] : null;
+        }
+        if (!current || !current.src) return;
 
-        var cards = hero.querySelectorAll('.tdt-home-quick-card');
-        if (!cards.length) return;
-
-        cards.forEach(function (card) {
-            var href = (card.getAttribute('href') || '').toLowerCase();
-            var title = card.querySelector('strong');
-            var desc = card.querySelector('span');
-
-            if (href.indexOf('/muc-in/') !== -1) {
-                text(title, 'TÌM MỰC THEO MÃ');
-                text(desc, 'HP, Canon, Brother, Epson');
-            } else if (href.indexOf('/may-in-cu/') !== -1) {
-                text(title, 'MÁY IN CŨ BẢO HÀNH');
-                text(desc, 'Đã kiểm tra, giao lắp rõ ràng');
-            } else if (href.indexOf('/may-in/') !== -1) {
-                text(title, 'MÁY IN VĂN PHÒNG');
-                text(desc, 'Laser, Wi-Fi, in 2 mặt');
-            } else if (href.indexOf('tel:') === 0) {
-                card.setAttribute('href', '/dich-vu-nap-muc-may-in/');
-                text(title, 'NẠP MỰC – SỬA CHỮA');
-                text(desc, 'Hỗ trợ nhanh tại TP.HCM');
-            }
-        });
+        var href = current.src.split('?')[0].replace(
+            '/assets/js/homepage-step4b.js',
+            '/assets/css/homepage-step4c-fullhero.css'
+        );
+        var link = document.createElement('link');
+        link.id = 'tdt-homepage-step4c-fullhero';
+        link.rel = 'stylesheet';
+        link.href = href + '?v=20260913-step4c';
+        document.head.appendChild(link);
     }
 
     function createBenefit(icon, title, desc) {
@@ -91,7 +79,7 @@
 
     function run() {
         if (!document.body.classList.contains('home')) return;
-        enhanceQuickActions();
+        loadStep4CStyle();
         insertBenefits();
     }
 
