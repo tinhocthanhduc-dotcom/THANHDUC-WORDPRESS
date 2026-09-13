@@ -1,39 +1,53 @@
-/* Step 4C: full-width homepage hero, quick-actions removed */
+/* Step 4C.1: true 12/12 homepage hero banner; quick-actions removed. */
 body.home .tdt-home-hero-row {
     display: flex !important;
+    flex-wrap: nowrap !important;
     width: 100% !important;
     max-width: 100% !important;
-    margin-top: 16px !important;
-    margin-bottom: 10px !important;
+    margin: 12px auto 10px !important;
+    padding: 0 !important;
     align-items: stretch !important;
 }
 
+/* Banner owns the whole 12-column row. */
+body.home .tdt-home-hero-row > .tdt-home-hero-slider,
 body.home .tdt-home-hero-slider {
     display: block !important;
     flex: 0 0 100% !important;
     flex-basis: 100% !important;
     width: 100% !important;
     max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
 }
 
 body.home .tdt-home-hero-slider > .col-inner,
 body.home .tdt-home-hero-slider .slider-wrapper,
 body.home .tdt-home-hero-slider .flickity-viewport,
-body.home .tdt-home-hero-slider .slider {
+body.home .tdt-home-hero-slider .slider,
+body.home .tdt-home-hero-slider .banner,
+body.home .tdt-home-hero-slider .banner-inner {
     width: 100% !important;
     max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
 }
 
-/* Remove the old right-side quick actions completely. Category/service shortcuts
-   will be rebuilt below the benefit strip in the next homepage phase. */
+/* Remove the former 4/12 actions column and any space it reserved. */
 body.home .tdt-home-hero-actions,
 body.home .tdt-home-quick-grid {
     display: none !important;
+    width: 0 !important;
+    max-width: 0 !important;
+    flex: 0 0 0 !important;
+    flex-basis: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
 }
 
-/* Keep the current banner artwork untouched. */
+/* Keep the current banner artwork unchanged. */
 body.home .tdt-home-hero-slider .slider-wrapper {
-    margin: 0 !important;
     overflow: hidden !important;
     border-radius: 14px !important;
     background: #fff !important;
@@ -45,26 +59,17 @@ body.home .tdt-home-hero-slider .slider-wrapper::before {
     content: none !important;
 }
 
-/* Pull the benefit strip directly under the full-width hero. */
+/* Benefit strip follows immediately and uses the same full content width. */
 body.home .tdt-benefits-strip {
     width: 100% !important;
-    max-width: 1080px !important;
+    max-width: 100% !important;
     margin: 0 auto 20px !important;
-    padding: 0 15px !important;
+    padding: 0 !important;
 }
 
 body.home .tdt-benefits-strip__inner {
     padding-top: 14px !important;
     padding-bottom: 14px !important;
-}
-
-@media (min-width: 1200px) {
-    body.home .tdt-home-hero-row,
-    body.home .tdt-benefits-strip {
-        max-width: 1080px !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-    }
 }
 
 @media (max-width: 849px) {
