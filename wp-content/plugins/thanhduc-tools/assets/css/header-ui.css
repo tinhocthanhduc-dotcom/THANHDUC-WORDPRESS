@@ -14,6 +14,18 @@
     border-bottom: 0;
 }
 
+.header-bottom,
+.header-bottom .header-inner,
+.header-bottom .flex-row,
+#wide-nav {
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+}
+
+.header-bottom {
+    box-shadow: none !important;
+}
+
 .header-main .header-inner {
     min-height: 76px;
     gap: 18px;
@@ -97,15 +109,68 @@
     box-shadow: var(--tdt-header-shadow);
 }
 
-/* Homepage Step 2A: keep the hero prominent without letting legacy banners
-   dominate the first viewport after the page was changed to 12/12 full width. */
+/* Homepage hero Step 2B: use the legacy banner as one part of a useful top area,
+   instead of shrinking it into a floating image with empty space on both sides. */
+body.home .tdt-home-hero-row {
+    margin-bottom: 8px;
+}
+
+body.home .tdt-home-hero-row .slider-wrapper {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+.tdt-home-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.tdt-home-quick-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 148px;
+    padding: 18px 16px;
+    border: 1px solid #e8eaee;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--tdt-header-text);
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(16, 24, 40, 0.05);
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+.tdt-home-quick-card:hover,
+.tdt-home-quick-card:focus {
+    color: var(--tdt-header-text);
+    border-color: #e31b23;
+    box-shadow: 0 8px 22px rgba(16, 24, 40, 0.09);
+    transform: translateY(-2px);
+}
+
+.tdt-home-quick-card strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #d71920;
+    font-size: 15px;
+    line-height: 1.25;
+}
+
+.tdt-home-quick-card span {
+    color: #667085;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
 @media (min-width: 850px) {
-    body.home #main .col-inner > .slider-wrapper:first-child {
-        width: 88%;
-        max-width: 900px;
-        margin-left: auto;
-        margin-right: auto;
-        margin-bottom: 14px;
+    body.home .tdt-home-hero-row > .col {
+        padding-bottom: 12px;
+    }
+
+    body.home .tdt-home-hero-row .tdt-home-quick-grid {
+        min-height: 316px;
     }
 }
 
@@ -122,6 +187,11 @@
 
     #logo img {
         max-height: 52px;
+    }
+
+    .tdt-home-quick-card {
+        min-height: 132px;
+        padding: 14px 12px;
     }
 }
 
@@ -174,6 +244,25 @@
         line-height: 1.35;
         padding-top: 10px;
         padding-bottom: 10px;
+    }
+
+    .tdt-home-quick-grid {
+        margin-top: 8px;
+        gap: 8px;
+    }
+
+    .tdt-home-quick-card {
+        min-height: 88px;
+        padding: 12px 10px;
+    }
+
+    .tdt-home-quick-card strong {
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+
+    .tdt-home-quick-card span {
+        font-size: 11px;
     }
 
     .tdt-mobile-quickbar {
