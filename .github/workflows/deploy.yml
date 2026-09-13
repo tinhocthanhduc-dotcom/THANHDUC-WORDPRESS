@@ -39,12 +39,8 @@ jobs:
           local-dir: ./wp-content/plugins/sweb-connector/
           server-dir: plugins/sweb-connector/
 
-      - name: Activate Step 2A and verify
+      - name: Warm PHP after Step 2A cleanup
         run: |
-          curl --fail --silent --show-error --max-time 30 "https://thanhduc.vn/?tdt_step2a_warmup=1" > /dev/null
+          curl --fail --silent --show-error --max-time 30 "https://thanhduc.vn/?tdt_step2a_cleanup=1" > /dev/null
           sleep 2
-          curl --fail --silent --show-error --max-time 30 "https://thanhduc.vn/?tdt_step2a_warmup=2" > /dev/null
-          sleep 2
-          echo "===== STEP 2A STATUS ====="
-          curl --fail --silent --show-error --max-time 30 "https://thanhduc.vn/wp-json/thanhduc-tools/v1/homepage-step2a-status"
-          echo
+          curl --fail --silent --show-error --max-time 30 "https://thanhduc.vn/?tdt_step2a_cleanup=2" > /dev/null
