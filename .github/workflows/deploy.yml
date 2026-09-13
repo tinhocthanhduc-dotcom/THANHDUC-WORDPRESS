@@ -38,9 +38,3 @@ jobs:
           protocol: ftp
           local-dir: ./wp-content/plugins/sweb-connector/
           server-dir: plugins/sweb-connector/
-
-      - name: Warm PHP after Step 2A cleanup
-        run: |
-          curl --fail --silent --show-error --max-time 30 "https://thanhduc.vn/?tdt_step2a_cleanup=1" > /dev/null
-          sleep 2
-          curl --fail --silent --show-error --max-time 30 "https://thanhduc.vn/?tdt_step2a_cleanup=2" > /dev/null
