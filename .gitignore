@@ -1,15 +1,9 @@
-# Wordpress - ignore core, configuration, examples, uploads and logs.
-# https://github.com/github/gitignore/blob/main/WordPress.gitignore
+# THANHDUC-WORDPRESS
+# Keep all website code that can affect behavior, but never commit production secrets,
+# database dumps, media uploads, caches, backups, logs, or generated temporary files.
 
-# Core
-#
-# Note: if you want to stage/commit WP core files
-# you can delete this whole section/until Configuration.
+# WordPress core (managed separately; not needed for site-specific audit)
 /wp-admin/
-/wp-content/index.php
-/wp-content/languages
-/wp-content/plugins/index.php
-/wp-content/themes/index.php
 /wp-includes/
 /index.php
 /license.txt
@@ -17,32 +11,63 @@
 /wp-*.php
 /xmlrpc.php
 
-# Configuration
-wp-config.php
+# Secrets / environment
+/wp-config.php
+/.env
+/.env.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
 
-# Example themes
+# Media / generated data
+/wp-content/uploads/
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-content/languages/
+/wp-content/wflogs/
+/wp-content/litespeed/
+/wp-content/ai1wm-backups/
+/wp-content/updraft/
+/wp-content/wpvividbackups/
+/wp-content/backups/
+/wp-content/backup*/
+
+# Database / archives / exports that may contain sensitive data
+*.sql
+*.sql.gz
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# Logs / temporary files
+*.log
+*.tmp
+*.temp
+*.swp
+.DS_Store
+Thumbs.db
+
+# Root server-specific files: keep out of Git until reviewed/redacted
+/.htaccess
+/.user.ini
+/php.ini
+
+# WordPress placeholder files
+/wp-content/index.php
+/wp-content/plugins/index.php
+/wp-content/themes/index.php
+
+# Default/example themes and plugins are not needed for audit
 /wp-content/themes/twenty*/
-
-# Example plugin
 /wp-content/plugins/hello.php
 
-# Uploads
-/wp-content/uploads/
-
-# Log files
-*.log
-
-# htaccess
-/.htaccess
-
-# All plugins
-#
-# Note: If you wish to whitelist plugins,
-# uncomment the next line
-#/wp-content/plugins
-
-# All themes
-#
-# Note: If you wish to whitelist themes,
-# uncomment the next line
-#/wp-content/themes
+# IMPORTANT:
+# Do NOT ignore /wp-content/plugins or /wp-content/themes.
+# We intentionally keep installed plugin/theme code in the dev branch for audit.
+# mu-plugins and WordPress drop-ins (advanced-cache.php, object-cache.php, db.php, etc.)
+# should also be committed if present, after checking for embedded secrets.
