@@ -1,0 +1,313 @@
+/* Step 4A - clean retail header matching approved mockup. */
+
+:root {
+    --tdt-red: #e31b23;
+    --tdt-red-dark: #c9151c;
+    --tdt-ink: #172033;
+    --tdt-muted: #667085;
+    --tdt-line: #e7e9ee;
+    --tdt-soft: #f7f8fa;
+}
+
+@media (min-width: 850px) {
+    /* Row 1: logo | search | hotline | cart */
+    #masthead .header-main {
+        background: #fff !important;
+        box-shadow: none !important;
+    }
+
+    #masthead .header-main .header-inner {
+        min-height: 84px !important;
+        height: 84px !important;
+        gap: 22px !important;
+        align-items: center !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    /* Brand logo: readable but not oversized. */
+    #masthead #logo,
+    #masthead .logo {
+        width: 205px !important;
+        min-width: 205px !important;
+        margin-right: 8px !important;
+    }
+
+    #masthead #logo > a,
+    #masthead .logo > a {
+        width: 205px !important;
+        height: 68px !important;
+        background-size: contain !important;
+        background-position: left center !important;
+        background-repeat: no-repeat !important;
+    }
+
+    #masthead .logo img {
+        width: 205px !important;
+        height: 68px !important;
+        object-fit: contain !important;
+        object-position: left center !important;
+    }
+
+    /* Search becomes the dominant action. */
+    #masthead .tdt-search-enhanced {
+        position: relative !important;
+        flex: 1 1 520px !important;
+        width: auto !important;
+        max-width: 640px !important;
+        min-width: 360px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        z-index: 50 !important;
+    }
+
+    #masthead .tdt-search-enhanced form,
+    #masthead .tdt-search-enhanced .searchform,
+    #masthead .tdt-search-enhanced .searchform-wrapper {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    #masthead .tdt-search-enhanced input[type="search"],
+    #masthead .tdt-search-enhanced input.search-field,
+    #masthead .tdt-search-enhanced input[name="s"] {
+        height: 46px !important;
+        min-height: 46px !important;
+        padding: 0 16px !important;
+        border: 1px solid #d9dde5 !important;
+        border-right: 0 !important;
+        border-radius: 11px 0 0 11px !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        color: #2f3542 !important;
+        font-size: 14px !important;
+    }
+
+    #masthead .tdt-search-enhanced input:focus {
+        border-color: #ef9da1 !important;
+        box-shadow: 0 0 0 3px rgba(227, 27, 35, .08) !important;
+    }
+
+    #masthead .tdt-search-enhanced button[type="submit"],
+    #masthead .tdt-search-enhanced .ux-search-submit,
+    #masthead .tdt-search-enhanced .search-submit {
+        width: 54px !important;
+        min-width: 54px !important;
+        height: 46px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 11px 11px 0 !important;
+        background: var(--tdt-red) !important;
+        color: #fff !important;
+        box-shadow: none !important;
+    }
+
+    #masthead .tdt-search-enhanced button[type="submit"]:hover,
+    #masthead .tdt-search-enhanced .ux-search-submit:hover,
+    #masthead .tdt-search-enhanced .search-submit:hover {
+        background: var(--tdt-red-dark) !important;
+    }
+
+    /* Suggestions are contextual, never a permanent extra row. */
+    #masthead .tdt-search-suggestions {
+        display: none !important;
+        position: absolute !important;
+        top: calc(100% + 7px) !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        padding: 10px !important;
+        gap: 7px !important;
+        flex-wrap: wrap !important;
+        white-space: normal !important;
+        background: #fff !important;
+        border: 1px solid var(--tdt-line) !important;
+        border-radius: 11px !important;
+        box-shadow: 0 14px 34px rgba(16, 24, 40, .15) !important;
+        z-index: 99999 !important;
+    }
+
+    #masthead .tdt-search-enhanced:focus-within .tdt-search-suggestions {
+        display: flex !important;
+    }
+
+    #masthead .tdt-search-suggestions a {
+        display: inline-flex !important;
+        align-items: center !important;
+        min-height: 30px !important;
+        padding: 5px 10px !important;
+        border-radius: 999px !important;
+        background: #f4f5f7 !important;
+        color: #596273 !important;
+        font-size: 12px !important;
+        line-height: 1 !important;
+        text-decoration: none !important;
+    }
+
+    #masthead .tdt-search-suggestions a:hover,
+    #masthead .tdt-search-suggestions a:focus {
+        background: #fff0f1 !important;
+        color: var(--tdt-red) !important;
+    }
+
+    /* Hide only the exact technical-support list item tagged by Step 4A JS. */
+    #masthead li.tdt-step4a-tech-support {
+        display: none !important;
+    }
+
+    /* Hotline: compact, sales-focused block. */
+    #masthead li.tdt-step4a-hotline {
+        flex: 0 0 auto !important;
+        margin-left: 2px !important;
+        padding: 0 4px !important;
+    }
+
+    #masthead li.tdt-step4a-hotline,
+    #masthead li.tdt-step4a-hotline * {
+        line-height: 1.2 !important;
+    }
+
+    #masthead li.tdt-step4a-hotline a {
+        color: var(--tdt-ink) !important;
+    }
+
+    #masthead li.tdt-step4a-hotline strong,
+    #masthead li.tdt-step4a-hotline b,
+    #masthead li.tdt-step4a-hotline .uppercase {
+        color: var(--tdt-muted) !important;
+        font-size: 11px !important;
+        letter-spacing: .2px !important;
+    }
+
+    /* Cart: simple bordered action instead of red block. */
+    #masthead .cart-item > a,
+    #masthead li.cart-item > a {
+        min-height: 46px !important;
+        padding: 0 13px !important;
+        border: 1px solid #dfe3ea !important;
+        border-radius: 10px !important;
+        background: #fff !important;
+        color: var(--tdt-ink) !important;
+        box-shadow: none !important;
+    }
+
+    #masthead .cart-item > a:hover,
+    #masthead li.cart-item > a:hover {
+        border-color: #f0a2a6 !important;
+        color: var(--tdt-red) !important;
+        background: #fff !important;
+    }
+
+    /* Row 2: navigation only. */
+    #wide-nav,
+    #masthead .header-bottom {
+        min-height: 46px !important;
+        height: 46px !important;
+        background: #fff !important;
+        border-top: 1px solid #f0f1f3 !important;
+        border-bottom: 1px solid #eceef2 !important;
+        box-shadow: 0 4px 12px rgba(16, 24, 40, .035) !important;
+    }
+
+    #wide-nav .header-bottom-nav,
+    #masthead .header-bottom .nav {
+        justify-content: center !important;
+        align-items: center !important;
+        min-height: 46px !important;
+    }
+
+    #wide-nav .nav > li,
+    #masthead .header-bottom .nav > li {
+        margin: 0 7px !important;
+    }
+
+    #wide-nav .nav > li > a,
+    #masthead .header-bottom .nav > li > a {
+        position: relative !important;
+        min-height: 46px !important;
+        padding: 0 12px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        color: #222b3a !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0 !important;
+        line-height: 46px !important;
+    }
+
+    #wide-nav .nav > li > a:hover,
+    #wide-nav .nav > li.active > a,
+    #wide-nav .nav > li.current-menu-item > a,
+    #masthead .header-bottom .nav > li > a:hover {
+        color: var(--tdt-red) !important;
+    }
+
+    #wide-nav .nav > li.current-menu-item > a::after,
+    #wide-nav .nav > li.active > a::after {
+        content: "";
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 0;
+        height: 3px;
+        border-radius: 3px 3px 0 0;
+        background: var(--tdt-red);
+    }
+
+    /* Remove the legacy separator that kept reappearing in the old header. */
+    #masthead .top-divider,
+    #masthead .header-main::before,
+    #masthead .header-main::after,
+    #wide-nav::before,
+    #wide-nav::after,
+    #masthead .header-bottom::before,
+    #masthead .header-bottom::after {
+        display: none !important;
+        content: none !important;
+        border: 0 !important;
+    }
+}
+
+@media (min-width: 850px) and (max-width: 1180px) {
+    #masthead .header-main .header-inner {
+        gap: 12px !important;
+    }
+
+    #masthead #logo,
+    #masthead .logo {
+        width: 165px !important;
+        min-width: 165px !important;
+    }
+
+    #masthead #logo > a,
+    #masthead .logo > a,
+    #masthead .logo img {
+        width: 165px !important;
+        height: 60px !important;
+    }
+
+    #masthead .tdt-search-enhanced {
+        min-width: 300px !important;
+        max-width: 500px !important;
+    }
+
+    #wide-nav .nav > li,
+    #masthead .header-bottom .nav > li {
+        margin: 0 3px !important;
+    }
+
+    #wide-nav .nav > li > a,
+    #masthead .header-bottom .nav > li > a {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        font-size: 13px !important;
+    }
+}
+
+/* Keep the existing mobile header/quickbar behaviour unchanged in Step 4A. */
+@media (max-width: 849px) {
+    #masthead .tdt-search-suggestions {
+        display: none !important;
+    }
+}
