@@ -138,3 +138,29 @@ UX;
     clean_post_cache($page_id);
 }
 add_action('init', 'thanhduc_tools_homepage_step2a_once', 99);
+
+function thanhduc_tools_homepage_step2a_status() {
+    $page = get_post(4);
+    $raw = $page instanceof WP_Post ? (string) $page->post_content : '';
+
+    return rest_ensure_response([
+        'ok' => true,
+        'done' => (bool) get_option('tdt_homepage_step2a_done'),
+        'modified_gmt' => $page instanceof WP_Post ? (string) $page->post_modified_gmt : null,
+        'full_width' => strpos($raw, '[col span="12" span__sm="12"]') !== false,
+        'has_home_sidebar' => strpos($raw, '[ux_sidebar]') !== false,
+        'has_security_banner_10106' => strpos($raw, 'id="10106"') !== false,
+        'has_security_banner_10107' => strpos($raw, 'id="10107"') !== false,
+        'news_columns_3' => strpos($raw, 'columns="3" cat="26"') !== false,
+        'content_sha1' => sha1($raw),
+    ]);
+}
+
+function thanhduc_tools_homepage_step2a_routes() {
+    register_rest_route('thanhduc-tools/v1', '/homepage-step2a-status', [
+        'methods' => 'GET',
+        'permission_callback' => '__return_true',
+        'callback' => 'thanhduc_tools_homepage_step2a_status',
+    ]);
+}
+add_action('rest_api_init', 'thanhduc_tools_homepage_step2a_routes');
