@@ -36,10 +36,6 @@
         section.className = 'tdt-home-shortcuts';
         section.setAttribute('aria-label', 'Danh mục nổi bật');
 
-        var head = document.createElement('div');
-        head.className = 'tdt-home-shortcuts__head';
-        head.innerHTML = '<h2 class="tdt-home-shortcuts__title">DANH MỤC NỔI BẬT</h2>';
-
         var grid = document.createElement('div');
         grid.className = 'tdt-home-shortcuts__grid';
 
@@ -53,7 +49,6 @@
         ];
 
         items.forEach(function (item) { grid.appendChild(card(item)); });
-        section.appendChild(head);
         section.appendChild(grid);
         hero.insertAdjacentElement('afterend', section);
     }
