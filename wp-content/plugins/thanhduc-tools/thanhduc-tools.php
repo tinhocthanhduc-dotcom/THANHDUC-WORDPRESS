@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Thanh Duc Tools
  * Description: Custom functions and compatibility fixes for thanhduc.vn
- * Version: 1.2.1
+ * Version: 1.2.2
  * Author: Thanh Duc
  */
 
@@ -10,13 +10,43 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('THANHDUC_TOOLS_VERSION', '1.2.1');
+define('THANHDUC_TOOLS_VERSION', '1.2.2');
 define('THANHDUC_TOOLS_FILE', __FILE__);
 define('THANHDUC_TOOLS_DIR', plugin_dir_path(__FILE__));
 define('THANHDUC_TOOLS_URL', plugin_dir_url(__FILE__));
 
-require_once THANHDUC_TOOLS_DIR . 'includes/schema-safe-fixes.php';
-require_once THANHDUC_TOOLS_DIR . 'includes/frontend-assets.php';
-require_once THANHDUC_TOOLS_DIR . 'includes/header-ui.php';
-require_once THANHDUC_TOOLS_DIR . 'includes/header-menu.php';
-require_once THANHDUC_TOOLS_DIR . 'includes/runtime-diagnostic.php';
+$thanhduc_tools_modules = [
+    'includes/schema-safe-fixes.php',
+    'includes/frontend-assets.php',
+    'includes/header-ui.php',
+    'includes/header-menu.php',
+    'includes/runtime-diagnostic.php',
+];
+
+/**
+ * This host currently runs OPcache with validate_timestamps=0.
+ * FTP deployments replace files on disk, but PHP can otherwise keep executing
+ * stale bytecode indefinitely. Invalidate only this small custom plugin so each
+ * request can pick up the latest deployed PHP without resetting server-wide OPcache.
+ *
+ * The main plugin file invalidates itself for the next request; module files are
+ * invalidated immediately before require_once below.
+ */
+if (
+    function_exists('opcache_invalidate') &&
+    filter_var(ini_get('opcache.enable'), FILTER_VALIDATE_BOOLEAN) &&
+    (string) ini_get('opcache.validate_timestamps') === '0'
+) {
+    @opcache_invalidate(__FILE__, true);
+
+    foreach ($thanhduc_tools_modules as $relative_path) {
+        $module_path = THANHDUC_TOOLS_DIR . $relative_path;
+        if (is_file($module_path)) {
+            @opcache_invalidate($module_path, true);
+        }
+    }
+}
+
+foreach ($thanhduc_tools_modules as $relative_path) {
+    require_once THANHDUC_TOOLS_DIR . $relative_path;
+}
