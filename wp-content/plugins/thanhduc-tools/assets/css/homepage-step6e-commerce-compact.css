@@ -1,0 +1,59 @@
+/* Step 6E: compact homepage commerce body.
+ * - Merge the duplicate compatible-toner presentation into one section.
+ * - Keep only four representative products per normal homepage category.
+ * - Tighten vertical rhythm while preserving each category's “Xem thêm” path.
+ */
+
+body.home .tdt-home-commerce-hidden,
+body.home .tdt-home-product-hidden {
+    display: none !important;
+}
+
+/* The homepage should feel like a catalogue overview, not the full shop archive. */
+body.home .tdt-home-commerce-grid {
+    margin-bottom: 0 !important;
+}
+
+body.home .tdt-product-title-container,
+body.home .tdt-home-commerce-title {
+    margin-top: 26px !important;
+    margin-bottom: 12px !important;
+}
+
+body.home .tdt-product-title-container--first {
+    margin-top: 22px !important;
+}
+
+/* Reduce excess whitespace left by legacy UX Builder rows around product blocks. */
+body.home .tdt-home-commerce-grid.row,
+body.home .tdt-home-commerce-grid.products {
+    padding-bottom: 0 !important;
+}
+
+body.home .tdt-home-commerce-grid > .product-small,
+body.home .tdt-home-commerce-grid > .product,
+body.home .tdt-home-commerce-grid > .type-product,
+body.home .tdt-home-commerce-grid > .col {
+    margin-bottom: 0 !important;
+}
+
+@media (max-width: 1023px) {
+    body.home .tdt-product-title-container,
+    body.home .tdt-home-commerce-title {
+        margin-top: 22px !important;
+        margin-bottom: 10px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    body.home .tdt-product-title-container,
+    body.home .tdt-home-commerce-title {
+        margin-top: 20px !important;
+        margin-bottom: 8px !important;
+    }
+
+    /* Four products is still enough context on mobile before users enter a category. */
+    body.home .tdt-home-commerce-grid {
+        margin-bottom: 2px !important;
+    }
+}
