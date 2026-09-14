@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Thanh Duc Tools
  * Description: Custom functions and compatibility fixes for thanhduc.vn
- * Version: 1.3.21
+ * Version: 1.3.22
  * Author: Thanh Duc
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('THANHDUC_TOOLS_VERSION', '1.3.21');
+define('THANHDUC_TOOLS_VERSION', '1.3.22');
 define('THANHDUC_TOOLS_FILE', __FILE__);
 define('THANHDUC_TOOLS_DIR', plugin_dir_path(__FILE__));
 define('THANHDUC_TOOLS_URL', plugin_dir_url(__FILE__));
@@ -39,6 +39,7 @@ $thanhduc_tools_modules = [
     'includes/homepage-step6k-category-nav.php',
     'includes/homepage-step6l-performance.php',
     'includes/header-dropdown-polish.php',
+    'includes/homepage-step6n-news-heading-fix.php',
 ];
 
 /**
