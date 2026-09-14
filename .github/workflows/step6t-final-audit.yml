@@ -30,7 +30,7 @@ jobs:
       - name: Responsive console SEO audit
         run: |
           mkdir -p step6t-results/screenshots
-          cat > /tmp/step6t-audit.mjs <<'EOF'
+          cat > step6t-audit.mjs <<'EOF'
           import { chromium } from 'playwright';
           import fs from 'fs';
 
@@ -110,7 +110,7 @@ jobs:
           fs.writeFileSync('step6t-results/responsive-console.json', JSON.stringify(report, null, 2));
           console.log(JSON.stringify(report, null, 2));
           EOF
-          node /tmp/step6t-audit.mjs
+          node step6t-audit.mjs
 
       - name: Lighthouse mobile
         run: |
