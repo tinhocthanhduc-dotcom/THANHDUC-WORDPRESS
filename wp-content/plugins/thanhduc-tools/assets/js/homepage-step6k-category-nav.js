@@ -178,7 +178,28 @@
         return header + navHeight + 12;
     }
 
-    function setActive(id, scrollIntoView) {
+    /* Keep the active chip visible WITHOUT scrollIntoView(). The latter can also
+     * move the document vertically and can fight the user's mouse wheel while the
+     * sticky quick-nav is on screen. */
+    function centerLinkHorizontally(link, behavior) {
+        if (!state.inner || !link) return;
+        if (state.inner.scrollWidth <= state.inner.clientWidth + 1) return;
+
+        var innerRect = state.inner.getBoundingClientRect();
+        var linkRect = link.getBoundingClientRect();
+        var targetLeft = state.inner.scrollLeft + (linkRect.left - innerRect.left) -
+            ((state.inner.clientWidth - linkRect.width) / 2);
+        var maxLeft = Math.max(0, state.inner.scrollWidth - state.inner.clientWidth);
+        targetLeft = Math.max(0, Math.min(maxLeft, targetLeft));
+
+        if (typeof state.inner.scrollTo === 'function') {
+            state.inner.scrollTo({ left: targetLeft, behavior: behavior || 'smooth' });
+        } else {
+            state.inner.scrollLeft = targetLeft;
+        }
+    }
+
+    function setActive(id, centerHorizontally) {
         if (!id || state.lastActive === id) return;
         state.lastActive = id;
 
@@ -188,8 +209,8 @@
             section.link.classList.toggle('is-active', active);
             if (active) {
                 section.link.setAttribute('aria-current', 'true');
-                if (scrollIntoView && section.link.scrollIntoView) {
-                    section.link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                if (centerHorizontally) {
+                    centerLinkHorizontally(section.link, 'smooth');
                 }
             } else {
                 section.link.removeAttribute('aria-current');
@@ -236,6 +257,35 @@
         });
     }
 
+    function bindWheelPassthrough() {
+        if (!state.inner || state.inner.dataset.wheelBound === '1') return;
+        state.inner.dataset.wheelBound = '1';
+
+        state.inner.addEventListener('wheel', function (event) {
+            /* Preserve browser zoom gestures. */
+            if (event.ctrlKey || event.metaKey) return;
+
+            var absX = Math.abs(event.deltaX);
+            var absY = Math.abs(event.deltaY);
+            var verticalIntent = absY >= absX && !event.shiftKey;
+
+            if (verticalIntent) {
+                /* A horizontal overflow container can consume the wheel in some
+                 * Chrome/trackpad cases. Explicitly pass vertical motion to the
+                 * document so hovering Xem nhanh never traps page scrolling. */
+                event.preventDefault();
+                window.scrollBy({ top: event.deltaY, left: 0, behavior: 'auto' });
+                return;
+            }
+
+            var horizontalDelta = event.shiftKey && absY ? event.deltaY : event.deltaX;
+            if (!horizontalDelta) return;
+
+            event.preventDefault();
+            state.inner.scrollLeft += horizontalDelta;
+        }, { passive: false });
+    }
+
     function bindNav() {
         if (!state.nav || state.nav.dataset.bound === '1') return;
         state.nav.dataset.bound = '1';
@@ -259,6 +309,7 @@
             }
         });
 
+        bindWheelPassthrough();
         window.addEventListener('scroll', onViewportChange, { passive: true });
         window.addEventListener('resize', onViewportChange, { passive: true });
     }
