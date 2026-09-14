@@ -35,64 +35,15 @@
         });
     }
 
-    function directPosts(grid) {
-        if (!grid || !grid.children) return [];
-
-        var posts = Array.prototype.filter.call(grid.children, function (child) {
-            return child.classList && child.classList.contains('post-item');
-        });
-
-        if (posts.length) return posts;
-        return Array.prototype.slice.call(grid.querySelectorAll('.post-item'));
-    }
-
-    function enforceNewsFive() {
-        if (!document.body.classList.contains('home')) return;
-
-        var grid = document.querySelector('.tdt-news-grid');
-        if (!grid) return;
-
-        var posts = directPosts(grid);
-        if (!posts.length) return;
-
-        posts.forEach(function (post, index) {
-            post.classList.remove('tdt-news-card--featured', 'tdt-news-card--secondary');
-            post.classList.add('tdt-news-card');
-
-            if (index === 0) {
-                post.classList.remove('tdt-news-card--hidden');
-                post.classList.add('tdt-news-card--featured');
-                post.removeAttribute('aria-hidden');
-            } else if (index < 5) {
-                post.classList.remove('tdt-news-card--hidden');
-                post.classList.add('tdt-news-card--secondary');
-                post.removeAttribute('aria-hidden');
-            } else {
-                post.classList.add('tdt-news-card--hidden');
-                post.setAttribute('aria-hidden', 'true');
-            }
-        });
-    }
-
-    function runHero() {
+    function run() {
         neutralizeHeroHover();
     }
 
-    function runNews() {
-        enforceNewsFive();
-    }
-
-    document.addEventListener('tdt:news-ready', runNews);
-
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () {
-            runHero();
-            if (document.querySelector('.tdt-news-grid')) runNews();
-        }, { once: true });
+        document.addEventListener('DOMContentLoaded', run, { once: true });
     } else {
-        runHero();
-        if (document.querySelector('.tdt-news-grid')) runNews();
+        run();
     }
 
-    window.addEventListener('load', runHero, { once: true });
+    window.addEventListener('load', run, { once: true });
 }());
