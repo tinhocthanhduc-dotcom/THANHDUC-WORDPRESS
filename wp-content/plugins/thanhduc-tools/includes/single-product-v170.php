@@ -29,6 +29,13 @@ if (!function_exists('thanhduc_single_product_v170_profile')) {
             return $profile;
         }
 
+        // v1.7.2.3: allow the quick-specs admin panel to explicitly select a profile.
+        $manual_profile = sanitize_key((string) get_post_meta($product_id, '_tdt_qs_profile', true));
+        if (in_array($manual_profile, ['ink', 'printer', 'scanner', 'parts', 'default'], true)) {
+            $profile = $manual_profile;
+            return $profile;
+        }
+
         $terms = wp_get_post_terms($product_id, 'product_cat');
         if (is_wp_error($terms) || !$terms) {
             return $profile;
