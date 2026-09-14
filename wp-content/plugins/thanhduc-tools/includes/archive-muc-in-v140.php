@@ -1,6 +1,6 @@
 <?php
 /**
- * v1.4.0 - Product category UX for /muc-in/.
+ * v1.4.1 - Product category UX for /muc-in/.
  *
  * Scope is intentionally limited to the root "Mực in" product category.
  */
@@ -17,7 +17,7 @@ if (!function_exists('thanhduc_is_muc_in_archive')) {
 
 add_filter('body_class', function ($classes) {
     if (thanhduc_is_muc_in_archive()) {
-        $classes[] = 'tdt-muc-in-v140';
+        $classes[] = 'tdt-muc-in-v141';
     }
 
     return $classes;
@@ -35,7 +35,7 @@ add_action('wp_enqueue_scripts', function () {
 
     if (is_file($css_path)) {
         wp_enqueue_style(
-            'thanhduc-archive-muc-in-v140',
+            'thanhduc-archive-muc-in-v141',
             THANHDUC_TOOLS_URL . $css_rel,
             [],
             (string) filemtime($css_path)
@@ -44,7 +44,7 @@ add_action('wp_enqueue_scripts', function () {
 
     if (is_file($js_path)) {
         wp_enqueue_script(
-            'thanhduc-archive-muc-in-v140',
+            'thanhduc-archive-muc-in-v141',
             THANHDUC_TOOLS_URL . $js_rel,
             [],
             (string) filemtime($js_path),
@@ -54,9 +54,8 @@ add_action('wp_enqueue_scripts', function () {
 }, 220);
 
 /**
- * Keep the product list high on the page. The taxonomy description is still
- * rendered in full for SEO/content value, but after the catalogue instead of
- * pushing products below the fold.
+ * Keep the catalogue high on the page. The taxonomy copy remains available
+ * below the product loop, but the shopping UI is not pushed below the fold.
  */
 add_action('wp', function () {
     if (!thanhduc_is_muc_in_archive()) {
@@ -65,7 +64,11 @@ add_action('wp', function () {
 
     remove_action('woocommerce_archive_description', 'woocommerce_taxonomy_archive_description', 10);
     add_action('woocommerce_after_shop_loop', 'thanhduc_muc_in_archive_description', 35);
-});
+
+    /* Build one predictable catalogue toolbar for this category only. */
+    remove_action('woocommerce_before_shop_loop', 'woocommerce_result_count', 20);
+    remove_action('woocommerce_before_shop_loop', 'woocommerce_catalog_ordering', 30);
+}, 20);
 
 if (!function_exists('thanhduc_muc_in_archive_description')) {
     function thanhduc_muc_in_archive_description() {
@@ -87,8 +90,50 @@ if (!function_exists('thanhduc_muc_in_archive_description')) {
 }
 
 /**
- * Quick category navigation. Missing terms are skipped automatically so this
- * never outputs dead links when a category is renamed or removed.
+ * Visual heading approved for the Mực in archive. We use a div rather than a
+ * second H1 because legacy category content already contains heading markup.
+ */
+add_action('woocommerce_before_shop_loop', function () {
+    if (!thanhduc_is_muc_in_archive()) {
+        return;
+    }
+
+    echo '<section class="tdt-muc-in-intro" aria-label="Danh mục mực in">';
+    echo '<div class="tdt-muc-in-intro__main">';
+    echo '<div class="tdt-muc-in-intro__title" role="heading" aria-level="1">Mực in</div>';
+    echo '<span class="tdt-muc-in-intro__underline" aria-hidden="true"></span>';
+    echo '</div>';
+    echo '<div class="tdt-muc-in-intro__note">';
+    echo '<span class="tdt-muc-in-intro__icon" aria-hidden="true">▣</span>';
+    echo '<span>Mực in chính hãng - Chất lượng cao<br>In sắc nét - Tiết kiệm chi phí</span>';
+    echo '</div>';
+    echo '</section>';
+}, 1);
+
+if (!function_exists('thanhduc_muc_in_find_term')) {
+    function thanhduc_muc_in_find_term($slugs, $names = []) {
+        foreach ((array) $slugs as $slug) {
+            $term = get_term_by('slug', $slug, 'product_cat');
+            if ($term && !is_wp_error($term)) {
+                return $term;
+            }
+        }
+
+        foreach ((array) $names as $name) {
+            $term = get_term_by('name', $name, 'product_cat');
+            if ($term && !is_wp_error($term)) {
+                return $term;
+            }
+        }
+
+        return null;
+    }
+}
+
+/**
+ * The approved design keeps a single quick-pick row. Multiple possible slugs
+ * are supported because several legacy product categories predate the current
+ * naming convention.
  */
 add_action('woocommerce_before_shop_loop', function () {
     if (!thanhduc_is_muc_in_archive()) {
@@ -96,19 +141,38 @@ add_action('woocommerce_before_shop_loop', function () {
     }
 
     $items = [
-        'muc-in-hp'      => 'Mực HP',
-        'muc-in-canon'   => 'Mực Canon',
-        'muc-in-brother' => 'Mực Brother',
-        'muc-in-epson'   => 'Mực Epson',
-        'muc-chinh-hang' => 'Mực chính hãng',
-        'muc-in-re'      => 'Mực tương thích',
+        [
+            'label' => 'Mực Brother',
+            'slugs' => ['muc-in-brother', 'muc-brother'],
+            'names' => ['Mực in brother', 'Mực Brother'],
+        ],
+        [
+            'label' => 'Mực Epson',
+            'slugs' => ['muc-in-epson', 'muc-epson'],
+            'names' => ['Mực in epson', 'Mực Epson'],
+        ],
+        [
+            'label' => 'Mực Canon',
+            'slugs' => ['muc-in-canon', 'muc-canon'],
+            'names' => ['Mực in canon', 'Mực Canon'],
+        ],
+        [
+            'label' => 'Mực HP',
+            'slugs' => ['muc-in-hp', 'muc-hp'],
+            'names' => ['Mực hp', 'Mực HP'],
+        ],
+        [
+            'label' => 'Mực chính hãng',
+            'slugs' => ['muc-chinh-hang', 'muc-in-chinh-hang'],
+            'names' => ['Mực chính hãng'],
+        ],
     ];
 
     $links = [];
 
-    foreach ($items as $slug => $label) {
-        $term = get_term_by('slug', $slug, 'product_cat');
-        if (!$term || is_wp_error($term)) {
+    foreach ($items as $item) {
+        $term = thanhduc_muc_in_find_term($item['slugs'], $item['names']);
+        if (!$term) {
             continue;
         }
 
@@ -118,9 +182,9 @@ add_action('woocommerce_before_shop_loop', function () {
         }
 
         $links[] = sprintf(
-            '<a class="tdt-muc-in-chip" href="%s">%s</a>',
+            '<a class="tdt-muc-in-chip" href="%s"><span class="tdt-muc-in-chip__dot" aria-hidden="true"></span>%s</a>',
             esc_url($url),
-            esc_html($label)
+            esc_html($item['label'])
         );
     }
 
@@ -133,3 +197,26 @@ add_action('woocommerce_before_shop_loop', function () {
     echo '<div class="tdt-muc-in-quick__links">' . implode('', $links) . '</div>';
     echo '</nav>';
 }, 4);
+
+/**
+ * Controlled result count + ordering row. WooCommerce's default functions are
+ * reused, only their position and presentation are changed.
+ */
+add_action('woocommerce_before_shop_loop', function () {
+    if (!thanhduc_is_muc_in_archive()) {
+        return;
+    }
+
+    echo '<div class="tdt-muc-in-toolbar">';
+    echo '<div class="tdt-muc-in-toolbar__count">';
+    if (function_exists('woocommerce_result_count')) {
+        woocommerce_result_count();
+    }
+    echo '</div>';
+    echo '<div class="tdt-muc-in-toolbar__sort">';
+    if (function_exists('woocommerce_catalog_ordering')) {
+        woocommerce_catalog_ordering();
+    }
+    echo '</div>';
+    echo '</div>';
+}, 8);
