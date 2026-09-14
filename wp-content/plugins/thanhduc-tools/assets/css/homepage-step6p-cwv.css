@@ -1,0 +1,48 @@
+/* Step 6P: reserve critical homepage geometry to reduce CLS without changing the approved UI. */
+
+body.home .tdt-home-hero-slider .slider-wrapper,
+body.home .tdt-home-hero-slider .flickity-viewport {
+    width: 100% !important;
+    aspect-ratio: 1024 / 455 !important;
+}
+
+body.home .tdt-home-hero-slider .flickity-viewport {
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+body.home .tdt-home-hero-slider .flickity-slider {
+    height: 100% !important;
+}
+
+body.home .tdt-home-hero-slider .flickity-slider > .img,
+body.home .tdt-home-hero-slider .flickity-slider > [id^="image_"],
+body.home .tdt-home-hero-slider .img-inner {
+    height: 100% !important;
+}
+
+body.home .tdt-home-hero-slider .img-inner > img,
+body.home .tdt-home-hero-slider img.attachment-large {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: 1024 / 455 !important;
+    object-fit: cover !important;
+}
+
+body.home .section-title-container {
+    min-height: 108px !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 1023px) {
+    body.home .section-title-container {
+        min-height: 96px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    body.home .section-title-container {
+        min-height: 82px !important;
+    }
+}
