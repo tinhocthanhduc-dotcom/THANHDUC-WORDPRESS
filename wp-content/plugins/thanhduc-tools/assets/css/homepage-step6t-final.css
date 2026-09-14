@@ -1,0 +1,36 @@
+/* Step 6T: final audit polish. Additive only; no layout restructuring. */
+
+/* Preserve the horizontal logo artwork without stretching the square source file. */
+body.home #logo img.header_logo {
+    object-fit: contain !important;
+}
+
+/* Accessibility: keep approved red brand while meeting white-text contrast. */
+body.home .badge-inner.secondary.on-sale {
+    background: #e31b23 !important;
+}
+
+body.home .badge-inner.secondary.on-sale .onsale {
+    color: #fff !important;
+}
+
+body.home .price del,
+body.home .price del .woocommerce-Price-amount,
+body.home .price del bdi {
+    color: #6b7280 !important;
+    opacity: 1 !important;
+}
+
+body.home [data-tdt-conversion="add-to-cart"],
+body.home .add-to-cart-button .button.primary {
+    border-color: #e31b23 !important;
+    background: #e31b23 !important;
+    color: #fff !important;
+}
+
+body.home [data-tdt-conversion="add-to-cart"]:hover,
+body.home .add-to-cart-button .button.primary:hover {
+    border-color: #c9151b !important;
+    background: #c9151b !important;
+    color: #fff !important;
+}
