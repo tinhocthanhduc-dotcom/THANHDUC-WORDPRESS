@@ -1,6 +1,11 @@
-/* Step 4C.4: true 12/12 homepage hero banner matched to main product width.
+/* Step 4C.5: true 12/12 homepage hero banner matched to main product width.
  * IMPORTANT: this file controls HERO only. Benefits are owned by
- * footer-benefits-polish.css to avoid duplicate container transforms. */
+ * footer-benefits-polish.css to avoid duplicate container transforms.
+ *
+ * Step 6D fixes the root cause of the giant blue oval: a legacy selector
+ * applied width:100% to every direct child of .slider, including Flickity
+ * prev/next buttons. Those circular buttons became huge ellipses on hover.
+ */
 body.home .tdt-home-hero-row {
     display: flex !important;
     flex-wrap: nowrap !important;
@@ -14,7 +19,6 @@ body.home .tdt-home-hero-row {
     transform: translateX(-50%) !important;
 }
 
-/* Banner owns the whole 12-column row. */
 body.home .tdt-home-hero-row > .tdt-home-hero-slider,
 body.home .tdt-home-hero-slider {
     display: block !important;
@@ -27,14 +31,12 @@ body.home .tdt-home-hero-slider {
     margin: 0 !important;
 }
 
-/* Flatsome/Flickity can retain old cell widths even after the outer column grows. */
+/* Size only the structural containers. Do NOT target `.slider > *`. */
 body.home .tdt-home-hero-slider > .col-inner,
 body.home .tdt-home-hero-slider .slider-wrapper,
 body.home .tdt-home-hero-slider .flickity-viewport,
 body.home .tdt-home-hero-slider .flickity-slider,
 body.home .tdt-home-hero-slider .slider,
-body.home .tdt-home-hero-slider .slider > *,
-body.home .tdt-home-hero-slider .flickity-slider > *,
 body.home .tdt-home-hero-slider .banner,
 body.home .tdt-home-hero-slider .banner-inner,
 body.home .tdt-home-hero-slider .banner-bg,
@@ -42,15 +44,21 @@ body.home .tdt-home-hero-slider .fill,
 body.home .tdt-home-hero-slider .bg {
     width: 100% !important;
     max-width: 100% !important;
-    min-width: 100% !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
 }
 
-body.home .tdt-home-hero-slider .slider > .banner,
-body.home .tdt-home-hero-slider .flickity-slider > .banner {
+/* Only actual Flickity slide cells are forced to full width. */
+body.home .tdt-home-hero-slider .flickity-slider > .img,
+body.home .tdt-home-hero-slider .flickity-slider > .banner,
+body.home .tdt-home-hero-slider .flickity-slider > .ux-image {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
     flex: 0 0 100% !important;
     flex-basis: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
 }
 
 body.home .tdt-home-hero-slider .banner-bg,
@@ -67,6 +75,25 @@ body.home .tdt-home-hero-slider .fill.bg {
     background-position: center center !important;
 }
 
+/* Restore Flickity controls to normal dimensions. */
+body.home .tdt-home-hero-slider .flickity-prev-next-button,
+body.home .tdt-home-hero-slider button.flickity-button {
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    flex: 0 0 36px !important;
+    border-radius: 50% !important;
+}
+
+body.home .tdt-home-hero-slider .flickity-page-dots {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
 /* Remove the former 4/12 actions column and any space it reserved. */
 body.home .tdt-home-hero-actions,
 body.home .tdt-home-quick-grid {
@@ -79,7 +106,6 @@ body.home .tdt-home-quick-grid {
     margin: 0 !important;
 }
 
-/* Keep current banner artwork untouched. */
 body.home .tdt-home-hero-slider .slider-wrapper {
     overflow: hidden !important;
     border-radius: 14px !important;
@@ -107,5 +133,16 @@ body.home .tdt-home-hero-slider .slider-wrapper::before {
     body.home .tdt-home-hero-slider .slider-wrapper {
         border-radius: 10px !important;
         box-shadow: 0 4px 16px rgba(16, 24, 40, .06) !important;
+    }
+
+    body.home .tdt-home-hero-slider .flickity-prev-next-button,
+    body.home .tdt-home-hero-slider button.flickity-button {
+        width: 32px !important;
+        min-width: 32px !important;
+        max-width: 32px !important;
+        height: 32px !important;
+        min-height: 32px !important;
+        max-height: 32px !important;
+        flex-basis: 32px !important;
     }
 }
