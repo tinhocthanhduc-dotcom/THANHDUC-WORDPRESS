@@ -76,7 +76,7 @@ function thanhduc_tools_render_footer_v1() {
         ['Mực in', home_url('/muc-in/')],
         ['Máy in', home_url('/may-in/')],
         ['Máy in cũ', home_url('/may-in-cu/')],
-        ['Máy scan', home_url('/may-scan/')],
+        ['Máy scan', home_url('/may-scan-tai-lieu/')],
     ];
 
     $services = [
@@ -87,7 +87,7 @@ function thanhduc_tools_render_footer_v1() {
     ];
 
     $map_query = rawurlencode('58 Đường Mã Lò, Phường Bình Trị Đông, TP Hồ Chí Minh');
-    $map_embed = 'https://www.google.com/maps?q=' . $map_query . '&output=embed';
+    $map_embed = 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2692.7232226904753!2d106.60502053209035!3d10.759792588606066!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752c37d7000629%3A0xa47909b4fd53373b!2zTeG7sWMgaW4gVGjDoG5oIMSQ4bupYyAtIFPhu61hIGNo4buvYSwgbuG6oXAgbeG7sWMgbcOheSBpbg!5e0!3m2!1svi!2s!4v1789377097942!5m2!1svi!2s';
     $map_link  = 'https://www.google.com/maps/search/?api=1&query=' . $map_query;
     ?>
     <section class="tdt-site-footer" aria-label="Thông tin Thành Đức">
@@ -151,7 +151,7 @@ function thanhduc_tools_render_footer_v1() {
             <div class="tdt-site-footer__lower">
                 <div class="tdt-site-footer__map-card">
                     <div class="tdt-site-footer__map">
-                        <iframe src="<?php echo esc_url($map_embed); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ Thành Đức"></iframe>
+                        <iframe src="<?php echo esc_url($map_embed); ?>" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Bản đồ Thành Đức"></iframe>
                     </div>
                     <div class="tdt-site-footer__map-copy">
                         <h3>Địa chỉ cửa hàng</h3>
