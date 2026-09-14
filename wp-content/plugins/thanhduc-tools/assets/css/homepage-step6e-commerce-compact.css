@@ -1,15 +1,14 @@
-/* Step 6E: compact homepage commerce body.
- * - Merge the duplicate compatible-toner presentation into one section.
- * - Keep only four representative products per normal homepage category.
- * - Tighten vertical rhythm while preserving each category's “Xem thêm” path.
+/* Step 6E/6I: homepage commerce structure.
+ * - Keep the duplicate compatible-toner presentation merged into one section.
+ * - Show the full product list for every visible homepage category.
+ * - Keep compact vertical rhythm without hiding product cards.
  */
 
-body.home .tdt-home-commerce-hidden,
-body.home .tdt-home-product-hidden {
+body.home .tdt-home-commerce-hidden {
     display: none !important;
 }
 
-/* The homepage should feel like a catalogue overview, not the full shop archive. */
+/* Product rows stay compact, but all cards remain visible. */
 body.home .tdt-home-commerce-grid {
     margin-bottom: 0 !important;
 }
@@ -37,6 +36,12 @@ body.home .tdt-home-commerce-grid > .col {
     margin-bottom: 0 !important;
 }
 
+/* Safety: old Step 6E runtime classes must never hide cards again. */
+body.home .tdt-home-product-hidden {
+    display: block !important;
+    visibility: visible !important;
+}
+
 @media (max-width: 1023px) {
     body.home .tdt-product-title-container,
     body.home .tdt-home-commerce-title {
@@ -52,7 +57,6 @@ body.home .tdt-home-commerce-grid > .col {
         margin-bottom: 8px !important;
     }
 
-    /* Four products is still enough context on mobile before users enter a category. */
     body.home .tdt-home-commerce-grid {
         margin-bottom: 2px !important;
     }
