@@ -1,0 +1,275 @@
+/* v1.7.1 - Quick specs + conversion layer for Thanh Duc single product pages. */
+
+body.tdt-single-product.tdt-single-profile-ink .product-gallery .woocommerce-product-gallery__image:first-child img,
+body.tdt-single-product.tdt-single-profile-ink .product-gallery img.wp-post-image,
+body.tdt-single-product.tdt-single-profile-ink .product-gallery .product-gallery-slider .slide:first-child img {
+    transform: scale(1.10);
+    transform-origin: center center;
+}
+
+body.tdt-single-product.tdt-single-replace-short-desc .woocommerce-product-details__short-description,
+body.tdt-single-product.tdt-single-replace-short-desc .product-short-description {
+    display: none !important;
+}
+
+body.tdt-single-product .tdt-sp-quick-specs {
+    margin: 2px 0 15px;
+    padding: 12px 13px 13px;
+    border: 1px solid #e3e8ef;
+    border-radius: 11px;
+    background: #f8fafc;
+}
+
+body.tdt-single-product .tdt-sp-quick-specs__heading {
+    margin-bottom: 9px;
+    color: #102a4c;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+body.tdt-single-product .tdt-sp-quick-specs__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+body.tdt-single-product .tdt-sp-quick-spec {
+    min-width: 0;
+    padding: 9px 10px;
+    border: 1px solid #e5eaf0;
+    border-radius: 8px;
+    background: #fff;
+}
+
+body.tdt-single-product .tdt-sp-quick-spec span,
+body.tdt-single-product .tdt-sp-quick-spec strong {
+    display: block;
+}
+
+body.tdt-single-product .tdt-sp-quick-spec span {
+    margin-bottom: 3px;
+    color: #7a8797;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-transform: uppercase;
+    letter-spacing: .025em;
+}
+
+body.tdt-single-product .tdt-sp-quick-spec strong {
+    color: #26364d;
+    font-size: 12.5px;
+    font-weight: 750;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+body.tdt-single-product .ux-swatch,
+body.tdt-single-product .variable-item,
+body.tdt-single-product .button-variable-item {
+    position: relative;
+    transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease, color .16s ease;
+}
+
+body.tdt-single-product .ux-swatch.selected,
+body.tdt-single-product .variable-item.selected,
+body.tdt-single-product .button-variable-item.selected {
+    border-color: #e31b23 !important;
+    background: #fff4f5 !important;
+    color: #b9141b !important;
+    box-shadow: 0 0 0 2px rgba(227, 27, 35, .10) !important;
+}
+
+body.tdt-single-product .ux-swatch.selected::after,
+body.tdt-single-product .variable-item.selected::after,
+body.tdt-single-product .button-variable-item.selected::after {
+    content: "✓";
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    z-index: 3;
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #e31b23;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 900;
+    line-height: 1;
+    box-shadow: 0 2px 5px rgba(15, 39, 71, .18);
+}
+
+body.tdt-single-product .tdt-sp-contact-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin: 13px 0 10px;
+}
+
+body.tdt-single-product .tdt-sp-contact {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 11px;
+    border: 1px solid #dce2e9;
+    border-radius: 9px;
+    background: #fff;
+    text-decoration: none !important;
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, background-color .16s ease;
+}
+
+body.tdt-single-product .tdt-sp-contact:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 13px rgba(15, 39, 71, .08);
+}
+
+body.tdt-single-product .tdt-sp-contact__icon {
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+body.tdt-single-product .tdt-sp-contact__icon svg,
+body.tdt-single-product .tdt-sp-trust svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body.tdt-single-product .tdt-sp-contact small,
+body.tdt-single-product .tdt-sp-contact strong {
+    display: block;
+}
+
+body.tdt-single-product .tdt-sp-contact small {
+    margin-bottom: 1px;
+    color: #7a8797;
+    font-size: 9.5px;
+    font-weight: 650;
+    line-height: 1.2;
+}
+
+body.tdt-single-product .tdt-sp-contact strong {
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+body.tdt-single-product .tdt-sp-contact--phone {
+    border-color: #d9e1ea;
+    color: #102a4c !important;
+}
+
+body.tdt-single-product .tdt-sp-contact--phone .tdt-sp-contact__icon {
+    background: #eef3f8;
+    color: #102a4c;
+}
+
+body.tdt-single-product .tdt-sp-contact--phone:hover {
+    border-color: #b9c9da;
+    background: #f8fbfd;
+}
+
+body.tdt-single-product .tdt-sp-contact--zalo {
+    border-color: #cfe0ff;
+    color: #075ed1 !important;
+}
+
+body.tdt-single-product .tdt-sp-contact--zalo .tdt-sp-contact__icon {
+    background: #edf4ff;
+    color: #0068ff;
+}
+
+body.tdt-single-product .tdt-sp-contact--zalo:hover {
+    border-color: #9fc3ff;
+    background: #f7faff;
+}
+
+body.tdt-single-product .tdt-sp-trust {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin: 0 0 12px;
+}
+
+body.tdt-single-product .tdt-sp-trust span {
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 8px;
+    border-radius: 8px;
+    background: #f7f9fc;
+    color: #536274;
+    font-size: 10.5px;
+    font-weight: 650;
+    line-height: 1.25;
+}
+
+body.tdt-single-product .tdt-sp-trust svg {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    color: #178647;
+    stroke-width: 2.2;
+}
+
+body.tdt-single-product .product_meta {
+    margin-top: 10px;
+    padding-top: 10px;
+}
+
+body.tdt-single-product .product-info .social-icons,
+body.tdt-single-product .product-summary .social-icons {
+    margin-top: 9px;
+    transform: scale(.88);
+    transform-origin: left center;
+    opacity: .52;
+}
+
+@media (max-width: 1024px) and (min-width: 850px) {
+    body.tdt-single-product .tdt-sp-trust {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 849px) {
+    body.tdt-single-product.tdt-single-profile-ink .product-gallery .woocommerce-product-gallery__image:first-child img,
+    body.tdt-single-product.tdt-single-profile-ink .product-gallery img.wp-post-image,
+    body.tdt-single-product.tdt-single-profile-ink .product-gallery .product-gallery-slider .slide:first-child img {
+        transform: scale(1.06);
+    }
+
+    body.tdt-single-product .tdt-sp-contact-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.tdt-single-product .tdt-sp-trust {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 549px) {
+    body.tdt-single-product .tdt-sp-quick-specs__grid,
+    body.tdt-single-product .tdt-sp-contact-actions {
+        grid-template-columns: 1fr;
+    }
+
+    body.tdt-single-product .tdt-sp-quick-specs {
+        padding: 10px;
+    }
+}
