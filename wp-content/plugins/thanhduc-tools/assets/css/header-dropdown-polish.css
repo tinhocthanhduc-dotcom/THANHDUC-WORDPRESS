@@ -1,0 +1,216 @@
+/* Step 6M: polished desktop header dropdowns and correct stacking with homepage quick navigation. */
+
+:root {
+    --tdt-layer-quicknav: 80;
+    --tdt-layer-header: 1200;
+    --tdt-layer-dropdown: 1600;
+    --tdt-menu-border: #e6ebf1;
+    --tdt-menu-text: #24364b;
+    --tdt-menu-muted: #667085;
+    --tdt-menu-accent: #e31b23;
+    --tdt-menu-hover: #fff4f5;
+}
+
+/* The quick-category bar must stay below every header dropdown/cart panel. */
+body.home .tdt-home-category-nav {
+    z-index: var(--tdt-layer-quicknav) !important;
+}
+
+/* Give the whole header a stable stacking context above homepage content. */
+#header,
+.header-wrapper {
+    position: relative !important;
+    z-index: var(--tdt-layer-header) !important;
+    overflow: visible !important;
+}
+
+#header .header-inner,
+#header .header-main,
+#header .header-bottom,
+#header #wide-nav,
+#header .nav,
+#header .header-nav,
+#header .flex-row {
+    overflow: visible !important;
+}
+
+/* Base dropdown surface: opaque white, crisp border, subtle premium shadow. */
+#header .nav-dropdown,
+#header .sub-menu,
+#header .cart-popup,
+#header .widget_shopping_cart,
+#header .ux-mini-cart-content {
+    z-index: var(--tdt-layer-dropdown) !important;
+    background: #fff !important;
+    background-color: #fff !important;
+    background-image: none !important;
+    color: var(--tdt-menu-text) !important;
+    opacity: 1 !important;
+    filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+@media (min-width: 850px) {
+    #header .nav-dropdown {
+        min-width: 238px !important;
+        padding: 8px !important;
+        border: 1px solid var(--tdt-menu-border) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 16px 38px rgba(15, 39, 71, .14), 0 2px 8px rgba(15, 39, 71, .06) !important;
+        overflow: visible !important;
+    }
+
+    #header .nav-dropdown > li,
+    #header .nav-dropdown .menu-item {
+        margin: 0 !important;
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+    #header .nav-dropdown > li + li {
+        border-top: 1px solid #f1f3f6 !important;
+    }
+
+    #header .nav-dropdown > li > a,
+    #header .nav-dropdown .menu-item > a,
+    #header .sub-menu > li > a {
+        display: flex !important;
+        align-items: center !important;
+        min-height: 40px !important;
+        margin: 0 !important;
+        padding: 9px 12px !important;
+        border: 0 !important;
+        border-radius: 8px !important;
+        background: transparent !important;
+        color: var(--tdt-menu-text) !important;
+        font-size: 13.5px !important;
+        font-weight: 600 !important;
+        line-height: 1.35 !important;
+        text-shadow: none !important;
+        transition: background .16s ease, color .16s ease, padding-left .16s ease !important;
+    }
+
+    #header .nav-dropdown > li > a:hover,
+    #header .nav-dropdown > li.active > a,
+    #header .nav-dropdown > li.current-menu-item > a,
+    #header .nav-dropdown .menu-item > a:hover,
+    #header .sub-menu > li > a:hover {
+        padding-left: 15px !important;
+        background: var(--tdt-menu-hover) !important;
+        color: var(--tdt-menu-accent) !important;
+    }
+
+    /* Neutralize old dark/red dropdown theme variants. */
+    #header .nav-dropdown.dark,
+    #header .nav-dropdown.nav-dropdown-bold,
+    #header .nav-dropdown.nav-dropdown-default {
+        background: #fff !important;
+        color: var(--tdt-menu-text) !important;
+    }
+
+    #header .nav-dropdown.dark a,
+    #header .nav-dropdown.nav-dropdown-bold a,
+    #header .nav-dropdown.nav-dropdown-default a {
+        color: var(--tdt-menu-text) !important;
+    }
+
+    #header .nav-dropdown.dark a:hover,
+    #header .nav-dropdown.nav-dropdown-bold a:hover,
+    #header .nav-dropdown.nav-dropdown-default a:hover {
+        color: var(--tdt-menu-accent) !important;
+    }
+
+    /* Flatsome dropdown arrow should visually merge into the white panel. */
+    #header .nav-dropdown-has-arrow li.has-dropdown::after,
+    #header .nav-dropdown-has-arrow li.has-dropdown::before,
+    #header li.has-dropdown::after,
+    #header li.has-dropdown::before {
+        z-index: calc(var(--tdt-layer-dropdown) + 1) !important;
+    }
+
+    /* Cart dropdown: compact card rather than a colored overlay. */
+    #header .cart-item .nav-dropdown,
+    #header .header-cart-item .nav-dropdown,
+    #header .cart-popup {
+        width: 340px !important;
+        min-width: 340px !important;
+        max-width: calc(100vw - 24px) !important;
+        padding: 14px !important;
+        border: 1px solid var(--tdt-menu-border) !important;
+        border-radius: 14px !important;
+        background: #fff !important;
+        box-shadow: 0 18px 44px rgba(15, 39, 71, .16), 0 3px 10px rgba(15, 39, 71, .06) !important;
+    }
+
+    #header .widget_shopping_cart,
+    #header .ux-mini-cart-content {
+        padding: 0 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+
+    #header .woocommerce-mini-cart__empty-message,
+    #header .widget_shopping_cart .woocommerce-mini-cart__empty-message,
+    #header .widget_shopping_cart p.woocommerce-mini-cart__empty-message {
+        margin: 0 !important;
+        padding: 24px 12px 18px !important;
+        color: var(--tdt-menu-muted) !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        line-height: 1.5 !important;
+        text-align: center !important;
+    }
+
+    #header .widget_shopping_cart .buttons,
+    #header .widget_shopping_cart .woocommerce-mini-cart__buttons {
+        display: flex !important;
+        gap: 8px !important;
+        margin: 10px 0 0 !important;
+        padding: 12px 0 0 !important;
+        border-top: 1px solid #eef1f4 !important;
+    }
+
+    #header .widget_shopping_cart .button,
+    #header .cart-popup .button,
+    #header .ux-mini-cart-content .button {
+        min-height: 38px !important;
+        margin: 0 !important;
+        padding: 9px 14px !important;
+        border: 1px solid var(--tdt-menu-accent) !important;
+        border-radius: 9px !important;
+        background: var(--tdt-menu-accent) !important;
+        color: #fff !important;
+        font-size: 12.5px !important;
+        font-weight: 800 !important;
+        line-height: 1.2 !important;
+        text-transform: none !important;
+        box-shadow: 0 6px 14px rgba(227, 27, 35, .15) !important;
+    }
+
+    #header .widget_shopping_cart .button:hover,
+    #header .cart-popup .button:hover,
+    #header .ux-mini-cart-content .button:hover {
+        border-color: #c9151c !important;
+        background: #c9151c !important;
+        color: #fff !important;
+    }
+
+    #header .widget_shopping_cart .remove,
+    #header .woocommerce-mini-cart-item .remove {
+        color: #98a2b3 !important;
+    }
+
+    #header .widget_shopping_cart .remove:hover,
+    #header .woocommerce-mini-cart-item .remove:hover {
+        color: var(--tdt-menu-accent) !important;
+    }
+}
+
+/* Keep mobile/off-canvas styling native and unaffected by desktop dropdown polish. */
+@media (max-width: 849px) {
+    #header,
+    .header-wrapper {
+        z-index: var(--tdt-layer-header) !important;
+    }
+}
