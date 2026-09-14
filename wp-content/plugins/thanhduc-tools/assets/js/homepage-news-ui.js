@@ -109,16 +109,16 @@
     }
 
     function decorateSection() {
-        if (!document.body.classList.contains('home')) return;
+        if (!document.body.classList.contains('home')) return false;
 
         var heading = findNewsHeading();
-        if (!heading) return;
+        if (!heading) return false;
 
         var root = findRoot(heading);
-        if (!root) return;
+        if (!root) return false;
 
         var grid = findPostGrid(root);
-        if (!grid) return;
+        if (!grid) return false;
 
         root.classList.add('tdt-news-section');
         grid.classList.add('tdt-news-grid');
@@ -147,7 +147,6 @@
         posts.forEach(function (post, index) {
             resetPostState(post);
 
-            /* Keep the approved homepage count: 1 lead story + 4 secondary stories. */
             if (index > 4) {
                 post.classList.add('tdt-news-card--hidden');
                 post.style.display = 'none';
@@ -164,19 +163,23 @@
 
             decorateReadMore(post);
         });
+
+        return true;
     }
 
     function run() {
-        decorateSection();
+        if (decorateSection()) {
+            document.dispatchEvent(new CustomEvent('tdt:news-ready'));
+        }
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', run);
+        document.addEventListener('DOMContentLoaded', run, { once: true });
     } else {
         run();
     }
 
-    window.setTimeout(run, 400);
-    window.setTimeout(run, 1000);
-    window.setTimeout(run, 1800);
+    window.addEventListener('load', function () {
+        if (!document.querySelector('.tdt-news-grid')) run();
+    }, { once: true });
 }());

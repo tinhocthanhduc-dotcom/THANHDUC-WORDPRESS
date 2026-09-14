@@ -92,6 +92,7 @@
     }
 
     function decorateProductHeadings() {
+        var decorated = 0;
         var headings = document.querySelectorAll('.tdt-product-heading');
         headings.forEach(function (heading) {
             var key = normalize(heading.textContent);
@@ -106,15 +107,17 @@
             heading.setAttribute('data-subtitle', config.subtitle);
             ensureIcon(shell, config.icon);
             decorateButton(shell);
+            decorated += 1;
         });
+        return decorated;
     }
 
     function decorateNewsHeading() {
         var shell = document.querySelector('.tdt-news-title-wrap');
-        if (!shell) return;
+        if (!shell) return 0;
 
         var heading = shell.querySelector('.tdt-news-heading') || shell.querySelector('.section-title-main');
-        if (!heading) return;
+        if (!heading) return 0;
 
         var key = normalize(heading.textContent);
         var config = configs[key] || configs['TIN TỨC - SỰ KIỆN'];
@@ -127,21 +130,23 @@
 
         ensureIcon(shell, config.icon);
         decorateButton(shell);
+        return 1;
     }
 
     function run() {
         if (!document.body.classList.contains('home')) return;
-        decorateProductHeadings();
-        decorateNewsHeading();
+        var count = decorateProductHeadings() + decorateNewsHeading();
+        if (count) {
+            document.dispatchEvent(new CustomEvent('tdt:rich-headings-ready'));
+        }
     }
 
+    document.addEventListener('tdt:commerce-ready', run);
+    document.addEventListener('tdt:news-heading-ready', run);
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', run);
+        document.addEventListener('DOMContentLoaded', run, { once: true });
     } else {
         run();
     }
-
-    window.setTimeout(run, 450);
-    window.setTimeout(run, 1000);
-    window.setTimeout(run, 1800);
 }());

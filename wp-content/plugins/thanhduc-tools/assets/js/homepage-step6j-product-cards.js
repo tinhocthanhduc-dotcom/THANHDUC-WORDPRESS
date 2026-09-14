@@ -40,7 +40,7 @@
     }
 
     function run() {
-        if (!document.body.classList.contains('home')) return;
+        if (!document.body.classList.contains('home')) return 0;
 
         var cards = document.querySelectorAll('.tdt-home-commerce-grid .product-small');
         if (!cards.length) {
@@ -50,14 +50,21 @@
         for (var i = 0; i < cards.length; i += 1) {
             decorateCard(cards[i]);
         }
+
+        if (cards.length) {
+            document.dispatchEvent(new CustomEvent('tdt:product-cards-ready'));
+        }
+
+        return cards.length;
     }
+
+    document.addEventListener('tdt:commerce-ready', run);
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', run);
-    } else {
+        document.addEventListener('DOMContentLoaded', function () {
+            if (document.querySelector('body.home .product-small')) run();
+        }, { once: true });
+    } else if (document.querySelector('body.home .product-small')) {
         run();
     }
-
-    window.setTimeout(run, 700);
-    window.setTimeout(run, 1600);
 }());

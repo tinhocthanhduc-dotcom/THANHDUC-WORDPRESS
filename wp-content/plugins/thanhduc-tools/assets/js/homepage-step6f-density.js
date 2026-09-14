@@ -10,10 +10,10 @@
     }
 
     function normalizeNewsHeading() {
-        if (!document.body.classList.contains('home')) return;
+        if (!document.body.classList.contains('home')) return false;
 
         var wrap = document.querySelector('.tdt-news-title-wrap');
-        if (!wrap) return;
+        if (!wrap) return false;
 
         var oldHeading = wrap.querySelector('.tdt-news-heading');
         var main = wrap.querySelector('.section-title-main');
@@ -29,25 +29,34 @@
             if (text.indexOf('TIN TỨC') !== -1 && text.indexOf('SỰ KIỆN') !== -1) {
                 main.textContent = 'Tin tức - Sự kiện';
             }
-        } else if (oldHeading) {
+
+            return true;
+        }
+
+        if (oldHeading) {
             var oldText = normalize(oldHeading.textContent);
             if (oldText.indexOf('TIN TỨC') !== -1 && oldText.indexOf('SỰ KIỆN') !== -1) {
                 oldHeading.textContent = 'Tin tức - Sự kiện';
             }
+            return true;
         }
+
+        return false;
     }
 
     function run() {
-        normalizeNewsHeading();
+        if (normalizeNewsHeading()) {
+            document.dispatchEvent(new CustomEvent('tdt:news-heading-ready'));
+        }
     }
+
+    document.addEventListener('tdt:news-ready', run);
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', run);
-    } else {
+        document.addEventListener('DOMContentLoaded', function () {
+            if (document.querySelector('.tdt-news-title-wrap')) run();
+        }, { once: true });
+    } else if (document.querySelector('.tdt-news-title-wrap')) {
         run();
     }
-
-    window.setTimeout(run, 500);
-    window.setTimeout(run, 1100);
-    window.setTimeout(run, 2000);
 }());

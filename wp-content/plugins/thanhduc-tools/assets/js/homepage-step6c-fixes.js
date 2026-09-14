@@ -21,7 +21,6 @@
             node.style.setProperty('opacity', '1', 'important');
         });
 
-        /* Remove only known image-hover effect classes inside the hero. */
         hero.querySelectorAll('[class]').forEach(function (node) {
             Array.prototype.slice.call(node.classList).forEach(function (className) {
                 if (
@@ -72,29 +71,28 @@
                 post.classList.add('tdt-news-card--hidden');
                 post.setAttribute('aria-hidden', 'true');
             }
-
-            var readMore = post.querySelector('.tdt-news-readmore');
-            if (readMore) {
-                readMore.textContent = 'Đọc tiếp';
-            }
         });
     }
 
-    function run() {
+    function runHero() {
         neutralizeHeroHover();
+    }
+
+    function runNews() {
         enforceNewsFive();
     }
 
+    document.addEventListener('tdt:news-ready', runNews);
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', run);
+        document.addEventListener('DOMContentLoaded', function () {
+            runHero();
+            if (document.querySelector('.tdt-news-grid')) runNews();
+        }, { once: true });
     } else {
-        run();
+        runHero();
+        if (document.querySelector('.tdt-news-grid')) runNews();
     }
 
-    /* Run after the existing Step 4B / Step 6A decorators finish their delayed
-     * passes. This keeps the final state deterministic without touching UX Builder. */
-    window.setTimeout(run, 650);
-    window.setTimeout(run, 1250);
-    window.setTimeout(run, 2100);
-    window.setTimeout(run, 3200);
+    window.addEventListener('load', runHero, { once: true });
 }());

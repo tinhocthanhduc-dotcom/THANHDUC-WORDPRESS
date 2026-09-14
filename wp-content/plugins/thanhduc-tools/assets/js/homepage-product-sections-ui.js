@@ -56,7 +56,7 @@
     }
 
     function decorate() {
-        if (!document.body.classList.contains('home')) return;
+        if (!document.body.classList.contains('home')) return 0;
 
         var headings = uniqueHeadings();
 
@@ -83,15 +83,24 @@
                 decorateViewAll(container);
             }
         });
+
+        return headings.length;
+    }
+
+    function run() {
+        var count = decorate();
+        if (count) {
+            document.dispatchEvent(new CustomEvent('tdt:product-sections-ready'));
+        }
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', decorate);
+        document.addEventListener('DOMContentLoaded', run, { once: true });
     } else {
-        decorate();
+        run();
     }
 
-    window.setTimeout(decorate, 350);
-    window.setTimeout(decorate, 900);
-    window.setTimeout(decorate, 1600);
+    window.addEventListener('load', function () {
+        if (!document.querySelector('.tdt-product-heading')) run();
+    }, { once: true });
 }());
