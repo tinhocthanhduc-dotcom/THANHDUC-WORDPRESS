@@ -1,0 +1,251 @@
+/* v1.5.1 - polish for shared product category framework. */
+
+body.tdt-category-framework .tdt-category-chip.is-active,
+body.tdt-category-framework .tdt-category-chip[aria-current="page"] {
+    border-color: #e31b23 !important;
+    background: #fff1f2 !important;
+    color: #cf1720 !important;
+    box-shadow: 0 0 0 1px rgba(227,27,35,.04), 0 4px 12px rgba(227,27,35,.08) !important;
+}
+
+body.tdt-category-framework .tdt-category-chip.is-active .tdt-category-chip__icon,
+body.tdt-category-framework .tdt-category-chip[aria-current="page"] .tdt-category-chip__icon {
+    color: #e31b23 !important;
+}
+
+body.tdt-category-framework .tdt-category-toolbar {
+    min-height: 48px !important;
+    margin: 0 0 12px !important;
+    padding: 7px 10px 7px 12px !important;
+    border: 1px solid #e5e9ef !important;
+    border-radius: 9px !important;
+    background: #f8fafc !important;
+}
+
+body.tdt-category-framework .tdt-category-toolbar__count {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+}
+
+body.tdt-category-framework .tdt-category-toolbar__count::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: #e31b23;
+    box-shadow: 0 0 0 4px rgba(227,27,35,.08);
+}
+
+body.tdt-category-framework .tdt-category-toolbar .woocommerce-result-count {
+    margin: 0 !important;
+    color: #475467 !important;
+    font-size: 12.5px !important;
+    font-weight: 650 !important;
+    line-height: 1.35 !important;
+}
+
+body.tdt-category-framework .tdt-category-toolbar__sort {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+body.tdt-category-framework .tdt-category-toolbar__sort-label {
+    color: #667085;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+body.tdt-category-framework .tdt-category-toolbar .woocommerce-ordering {
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+}
+
+body.tdt-category-framework .tdt-category-toolbar select.orderby {
+    min-width: 168px !important;
+    min-height: 36px !important;
+    height: 36px !important;
+    margin: 0 !important;
+    padding: 6px 32px 6px 11px !important;
+    border-color: #d7dde5 !important;
+    border-radius: 8px !important;
+    background-color: #fff !important;
+    color: #344054 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+body.tdt-category-framework .product-small .box,
+body.tdt-category-framework .product .box {
+    border-radius: 10px !important;
+}
+
+body.tdt-category-framework .product-small .box-image,
+body.tdt-category-framework .product .box-image {
+    height: 210px !important;
+    min-height: 210px !important;
+    max-height: 210px !important;
+    padding: 12px 12px 4px !important;
+}
+
+body.tdt-category-framework .product-small .box-image img,
+body.tdt-category-framework .product .box-image img {
+    max-width: 93% !important;
+    max-height: 194px !important;
+}
+
+body.tdt-category-framework .product-small .box-text,
+body.tdt-category-framework .product .box-text {
+    padding: 9px 13px 12px !important;
+}
+
+body.tdt-category-framework .product-small .product-title,
+body.tdt-category-framework .product-small .name,
+body.tdt-category-framework .product .product-title,
+body.tdt-category-framework .product .name {
+    min-height: 39px !important;
+    margin: 0 0 7px !important;
+    font-size: 14px !important;
+    line-height: 1.38 !important;
+}
+
+body.tdt-category-framework .product-small .price-wrapper,
+body.tdt-category-framework .product .price-wrapper {
+    min-height: 24px !important;
+    margin: auto 0 6px !important;
+}
+
+body.tdt-category-framework .product-small .price,
+body.tdt-category-framework .product .price {
+    font-size: 15.5px !important;
+}
+
+body.tdt-category-framework .tdt-card-contact-note {
+    min-height: 20px !important;
+    margin: auto 0 7px !important;
+    color: #667085 !important;
+    font-size: 11.5px !important;
+    font-weight: 650 !important;
+}
+
+body.tdt-category-framework .product-small .add-to-cart-button .button,
+body.tdt-category-framework .product .add-to-cart-button .button,
+body.tdt-category-framework .product-small .box-text > a.button,
+body.tdt-category-framework .product .box-text > a.button,
+body.tdt-category-framework .product-small .box-text a.button,
+body.tdt-category-framework .product .box-text a.button,
+body.tdt-category-framework .product-small .box-text button.button,
+body.tdt-category-framework .product .box-text button.button {
+    min-height: 39px !important;
+    border-radius: 8px !important;
+    font-size: 11.5px !important;
+}
+
+body.tdt-category-framework .tdt-card-detail-link {
+    margin-top: 7px !important;
+    color: #5f6f85 !important;
+    font-size: 11.5px !important;
+    font-weight: 650 !important;
+}
+
+body.tdt-category-framework .woocommerce-pagination,
+body.tdt-category-framework .nav-pagination {
+    margin: 22px 0 9px !important;
+}
+
+body.tdt-category-framework .nav-pagination > li,
+body.tdt-category-framework .page-numbers > li {
+    margin: 0 2px !important;
+}
+
+body.tdt-category-framework .nav-pagination > li > a,
+body.tdt-category-framework .nav-pagination > li > span,
+body.tdt-category-framework .page-numbers > li > a,
+body.tdt-category-framework .page-numbers > li > span {
+    min-width: 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    border: 1px solid #d8dee7 !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    color: #344054 !important;
+    font-size: 12px !important;
+    font-weight: 750 !important;
+    line-height: 1 !important;
+}
+
+body.tdt-category-framework .nav-pagination > li > .current,
+body.tdt-category-framework .page-numbers > li > .current,
+body.tdt-category-framework .nav-pagination > li.active > a,
+body.tdt-category-framework .nav-pagination > li.active > span {
+    border-color: #e31b23 !important;
+    background: #e31b23 !important;
+    color: #fff !important;
+    box-shadow: 0 4px 10px rgba(227,27,35,.18) !important;
+}
+
+body.tdt-category-framework .nav-pagination > li > a:hover,
+body.tdt-category-framework .page-numbers > li > a:hover {
+    border-color: #e31b23 !important;
+    color: #d71920 !important;
+}
+
+@media (max-width: 849px) {
+    body.tdt-category-framework .tdt-category-toolbar {
+        align-items: stretch !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        padding: 9px 10px !important;
+    }
+
+    body.tdt-category-framework .tdt-category-toolbar__sort {
+        width: 100% !important;
+        justify-content: space-between !important;
+    }
+
+    body.tdt-category-framework .tdt-category-toolbar .woocommerce-ordering {
+        flex: 1 1 auto !important;
+    }
+
+    body.tdt-category-framework .tdt-category-toolbar select.orderby {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    body.tdt-category-framework .product-small .box-image,
+    body.tdt-category-framework .product .box-image {
+        height: 148px !important;
+        min-height: 148px !important;
+        max-height: 148px !important;
+        padding: 8px 8px 3px !important;
+    }
+
+    body.tdt-category-framework .product-small .box-image img,
+    body.tdt-category-framework .product .box-image img {
+        max-height: 136px !important;
+    }
+
+    body.tdt-category-framework .product-small .box-text,
+    body.tdt-category-framework .product .box-text {
+        padding: 8px 9px 10px !important;
+    }
+
+    body.tdt-category-framework .product-small .product-title,
+    body.tdt-category-framework .product-small .name,
+    body.tdt-category-framework .product .product-title,
+    body.tdt-category-framework .product .name {
+        min-height: 34px !important;
+        margin-bottom: 5px !important;
+        font-size: 11.75px !important;
+    }
+
+    body.tdt-category-framework .tdt-card-detail-link {
+        font-size: 10px !important;
+    }
+}
