@@ -1,0 +1,358 @@
+/* v1.7.0 - Thanh Duc single product hero framework. */
+
+body.tdt-single-product {
+    --tdt-sp-red: #e31b23;
+    --tdt-sp-red-dark: #c9151c;
+    --tdt-sp-navy: #102a4c;
+    --tdt-sp-text: #26364d;
+    --tdt-sp-muted: #6f7d90;
+    --tdt-sp-line: #e3e8ef;
+    --tdt-sp-soft: #f7f9fc;
+    background: #fff;
+}
+
+body.tdt-single-product .product-main {
+    padding-top: 18px;
+    padding-bottom: 24px;
+}
+
+body.tdt-single-product .product-main > .row,
+body.tdt-single-product .product-main .row.content-row {
+    max-width: 1240px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body.tdt-single-product .product-main .row.content-row {
+    overflow: hidden;
+    border: 1px solid var(--tdt-sp-line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(15, 39, 71, .07);
+}
+
+body.tdt-single-product .woocommerce-breadcrumb,
+body.tdt-single-product .breadcrumbs {
+    margin-bottom: 10px;
+    color: #7b8795;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+body.tdt-single-product .woocommerce-breadcrumb a,
+body.tdt-single-product .breadcrumbs a {
+    color: #65758a;
+    text-decoration: none;
+}
+
+body.tdt-single-product .woocommerce-breadcrumb a:hover,
+body.tdt-single-product .breadcrumbs a:hover {
+    color: var(--tdt-sp-red);
+}
+
+body.tdt-single-product .product-gallery {
+    padding: 26px 24px 24px !important;
+    background: #fff;
+}
+
+body.tdt-single-product .product-gallery .product-images,
+body.tdt-single-product .product-gallery .woocommerce-product-gallery,
+body.tdt-single-product .product-gallery .woocommerce-product-gallery__wrapper {
+    background: #fff;
+}
+
+body.tdt-single-product .product-gallery .woocommerce-product-gallery__image,
+body.tdt-single-product .product-gallery .product-gallery-slider .slide,
+body.tdt-single-product .product-gallery .flickity-slider > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+    background: #fff;
+}
+
+body.tdt-single-product .product-gallery img.wp-post-image,
+body.tdt-single-product .product-gallery .woocommerce-product-gallery__image img,
+body.tdt-single-product .product-gallery .product-gallery-slider img {
+    display: block;
+    width: auto !important;
+    height: auto !important;
+    max-width: 94% !important;
+    max-height: 420px !important;
+    margin: 0 auto !important;
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+body.tdt-single-product .product-gallery .badge-container {
+    top: 12px !important;
+    left: 12px !important;
+}
+
+body.tdt-single-product .product-gallery .badge,
+body.tdt-single-product .product-gallery .badge-inner {
+    border-radius: 7px !important;
+}
+
+body.tdt-single-product .product-gallery .product-thumbnails,
+body.tdt-single-product .product-gallery .product-thumbnails .col {
+    margin-top: 10px;
+}
+
+body.tdt-single-product .product-gallery .product-thumbnails img {
+    border: 1px solid #e5e9ef;
+    border-radius: 8px;
+    background: #fff;
+}
+
+body.tdt-single-product .product-info,
+body.tdt-single-product .product-summary {
+    padding: 28px 30px 26px !important;
+    border-left: 1px solid var(--tdt-sp-line);
+    background: linear-gradient(180deg, #fff 0%, #fbfcfe 100%);
+}
+
+body.tdt-single-product .product-info .product-title,
+body.tdt-single-product .product-summary .product-title,
+body.tdt-single-product h1.product-title {
+    margin: 0 0 10px !important;
+    color: var(--tdt-sp-navy) !important;
+    font-size: clamp(24px, 2.2vw, 30px) !important;
+    font-weight: 800 !important;
+    line-height: 1.22 !important;
+    letter-spacing: -.015em;
+}
+
+body.tdt-single-product .product-info .is-divider,
+body.tdt-single-product .product-summary .is-divider {
+    width: 42px;
+    height: 3px;
+    margin: 0 0 14px;
+    background: var(--tdt-sp-red);
+}
+
+body.tdt-single-product .product-info .price-wrapper,
+body.tdt-single-product .product-summary .price-wrapper {
+    margin: 0 0 14px !important;
+}
+
+body.tdt-single-product .product-info .price,
+body.tdt-single-product .product-summary .price,
+body.tdt-single-product .summary .price {
+    color: var(--tdt-sp-red) !important;
+    font-size: clamp(24px, 2vw, 29px) !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+}
+
+body.tdt-single-product .summary .price del,
+body.tdt-single-product .product-info .price del {
+    margin-right: 8px;
+    color: #9aa4b1 !important;
+    font-size: .68em !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+
+body.tdt-single-product .summary .price ins,
+body.tdt-single-product .product-info .price ins {
+    text-decoration: none !important;
+}
+
+body.tdt-single-product .woocommerce-product-details__short-description,
+body.tdt-single-product .product-short-description {
+    margin: 0 0 16px;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+body.tdt-single-product .woocommerce-product-details__short-description ul,
+body.tdt-single-product .product-short-description ul {
+    margin: 8px 0 12px 18px;
+}
+
+body.tdt-single-product .woocommerce-product-details__short-description li,
+body.tdt-single-product .product-short-description li {
+    margin-bottom: 5px;
+}
+
+body.tdt-single-product form.cart,
+body.tdt-single-product form.variations_form {
+    margin-top: 14px !important;
+    margin-bottom: 14px !important;
+}
+
+body.tdt-single-product table.variations {
+    margin-bottom: 12px !important;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+body.tdt-single-product table.variations th,
+body.tdt-single-product table.variations td {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    border: 0 !important;
+    vertical-align: middle !important;
+}
+
+body.tdt-single-product table.variations th.label {
+    width: 94px;
+    color: #3b4758;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+body.tdt-single-product table.variations select {
+    min-height: 40px;
+    margin: 0 !important;
+    border: 1px solid #dce2e9;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: none;
+    color: #334155;
+    font-size: 13px;
+}
+
+body.tdt-single-product .ux-swatch,
+body.tdt-single-product .variable-item,
+body.tdt-single-product .button-variable-item {
+    min-height: 38px;
+    border-radius: 8px !important;
+}
+
+body.tdt-single-product .ux-swatch.selected,
+body.tdt-single-product .variable-item.selected,
+body.tdt-single-product .button-variable-item.selected {
+    border-color: var(--tdt-sp-red) !important;
+    box-shadow: 0 0 0 2px rgba(227, 27, 35, .10) !important;
+}
+
+body.tdt-single-product .quantity input[type="number"],
+body.tdt-single-product .quantity input[type="button"],
+body.tdt-single-product .quantity .button {
+    min-height: 46px !important;
+}
+
+body.tdt-single-product .single_add_to_cart_button,
+body.tdt-single-product button.single_add_to_cart_button {
+    min-height: 46px !important;
+    padding: 10px 22px !important;
+    border-radius: 9px !important;
+    background: var(--tdt-sp-red) !important;
+    box-shadow: 0 5px 13px rgba(227, 27, 35, .18) !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: .02em;
+}
+
+body.tdt-single-product .single_add_to_cart_button:hover,
+body.tdt-single-product button.single_add_to_cart_button:hover {
+    background: var(--tdt-sp-red-dark) !important;
+    box-shadow: 0 7px 17px rgba(201, 21, 28, .22) !important;
+}
+
+body.tdt-single-product .product-info .social-icons,
+body.tdt-single-product .product-summary .social-icons {
+    margin-top: 12px;
+    opacity: .68;
+}
+
+body.tdt-single-product .product_meta {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #e7ebf0;
+    color: #7a8796;
+    font-size: 11.5px;
+    line-height: 1.55;
+}
+
+body.tdt-single-product .product_meta a {
+    color: #64748b;
+}
+
+body.tdt-single-product .product-footer,
+body.tdt-single-product .related-products-wrapper,
+body.tdt-single-product .related {
+    clear: both;
+}
+
+@media (min-width: 850px) {
+    body.tdt-single-product .product-main .row.content-row > .product-gallery {
+        flex-basis: 46% !important;
+        max-width: 46% !important;
+    }
+
+    body.tdt-single-product .product-main .row.content-row > .product-info,
+    body.tdt-single-product .product-main .row.content-row > .product-summary {
+        flex-basis: 54% !important;
+        max-width: 54% !important;
+    }
+}
+
+@media (max-width: 849px) {
+    body.tdt-single-product .product-main {
+        padding-top: 10px;
+        padding-bottom: 16px;
+    }
+
+    body.tdt-single-product .product-main .row.content-row {
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(15, 39, 71, .06);
+    }
+
+    body.tdt-single-product .product-gallery {
+        padding: 16px 14px 10px !important;
+    }
+
+    body.tdt-single-product .product-gallery .woocommerce-product-gallery__image,
+    body.tdt-single-product .product-gallery .product-gallery-slider .slide,
+    body.tdt-single-product .product-gallery .flickity-slider > div {
+        min-height: 300px;
+    }
+
+    body.tdt-single-product .product-gallery img.wp-post-image,
+    body.tdt-single-product .product-gallery .woocommerce-product-gallery__image img,
+    body.tdt-single-product .product-gallery .product-gallery-slider img {
+        max-height: 300px !important;
+    }
+
+    body.tdt-single-product .product-info,
+    body.tdt-single-product .product-summary {
+        padding: 20px 18px 20px !important;
+        border-top: 1px solid var(--tdt-sp-line);
+        border-left: 0;
+    }
+
+    body.tdt-single-product .product-info .product-title,
+    body.tdt-single-product .product-summary .product-title,
+    body.tdt-single-product h1.product-title {
+        font-size: 23px !important;
+    }
+
+    body.tdt-single-product .summary .price,
+    body.tdt-single-product .product-info .price,
+    body.tdt-single-product .product-summary .price {
+        font-size: 24px !important;
+    }
+}
+
+@media (max-width: 549px) {
+    body.tdt-single-product .product-gallery .woocommerce-product-gallery__image,
+    body.tdt-single-product .product-gallery .product-gallery-slider .slide,
+    body.tdt-single-product .product-gallery .flickity-slider > div {
+        min-height: 260px;
+    }
+
+    body.tdt-single-product .product-gallery img.wp-post-image,
+    body.tdt-single-product .product-gallery .woocommerce-product-gallery__image img,
+    body.tdt-single-product .product-gallery .product-gallery-slider img {
+        max-height: 260px !important;
+    }
+
+    body.tdt-single-product .single_add_to_cart_button,
+    body.tdt-single-product button.single_add_to_cart_button {
+        min-height: 44px !important;
+    }
+}
