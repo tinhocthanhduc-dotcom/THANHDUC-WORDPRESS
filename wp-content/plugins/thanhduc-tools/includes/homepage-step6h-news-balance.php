@@ -1,6 +1,6 @@
 <?php
 /**
- * Step 6H rebalance homepage News / Events grid.
+ * Step 6H.1 align homepage News / Events grid without truncating article content.
  */
 
 if (!defined('ABSPATH')) {
@@ -12,7 +12,7 @@ add_action('wp_enqueue_scripts', function () {
         return;
     }
 
-    $css_rel = 'assets/css/homepage-step6h-news-balance.css';
+    $css_rel = 'assets/css/homepage-step6h-news-balance-v2.css';
     $css_path = THANHDUC_TOOLS_DIR . $css_rel;
 
     if (is_file($css_path)) {
