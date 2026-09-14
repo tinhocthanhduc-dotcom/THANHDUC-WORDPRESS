@@ -83,6 +83,14 @@ body.tdt-muc-in-v146 .product .price {
     text-align: center !important;
 }
 
+/* No-price products use the reference pattern: note -> red contact button -> detail link. */
+body.tdt-muc-in-v146 .product-small.tdt-product-no-price .price-wrapper,
+body.tdt-muc-in-v146 .product.tdt-product-no-price .price-wrapper {
+    display: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+}
+
 body.tdt-muc-in-v146 .tdt-card-contact-note {
     display: block !important;
     min-height: 22px !important;
