@@ -1,4 +1,6 @@
-/* Step 4C.3: true 12/12 homepage hero banner matched to main product width. */
+/* Step 4C.4: true 12/12 homepage hero banner matched to main product width.
+ * IMPORTANT: this file controls HERO only. Benefits are owned by
+ * footer-benefits-polish.css to avoid duplicate container transforms. */
 body.home .tdt-home-hero-row {
     display: flex !important;
     flex-wrap: nowrap !important;
@@ -90,29 +92,9 @@ body.home .tdt-home-hero-slider .slider-wrapper::before {
     content: none !important;
 }
 
-/* Match benefit strip to the same 1200px content width as the product area. */
-body.home .tdt-benefits-strip {
-    width: min(1200px, calc(100vw - 30px)) !important;
-    max-width: none !important;
-    margin: 0 auto 20px !important;
-    padding: 0 !important;
-    position: relative !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-}
-
-body.home .tdt-benefits-strip__inner {
-    padding-top: 14px !important;
-    padding-bottom: 14px !important;
-}
-
 @media (max-width: 849px) {
-    body.home .tdt-home-hero-row,
-    body.home .tdt-benefits-strip {
-        width: calc(100vw - 20px) !important;
-    }
-
     body.home .tdt-home-hero-row {
+        width: calc(100vw - 20px) !important;
         margin-top: 8px !important;
         margin-bottom: 8px !important;
     }
@@ -125,9 +107,5 @@ body.home .tdt-benefits-strip__inner {
     body.home .tdt-home-hero-slider .slider-wrapper {
         border-radius: 10px !important;
         box-shadow: 0 4px 16px rgba(16, 24, 40, .06) !important;
-    }
-
-    body.home .tdt-benefits-strip {
-        margin-bottom: 14px !important;
     }
 }

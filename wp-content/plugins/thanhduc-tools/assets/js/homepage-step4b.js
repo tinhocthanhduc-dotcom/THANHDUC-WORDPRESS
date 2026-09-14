@@ -18,7 +18,8 @@
         var link = document.createElement('link');
         link.id = 'tdt-homepage-step4c-fullhero';
         link.rel = 'stylesheet';
-        link.href = href + '?v=20260913-step4c';
+        /* Step 5B.3 cache-bust: this stylesheet now controls HERO only. */
+        link.href = href + '?v=20260914-step5b3';
         document.head.appendChild(link);
     }
 
@@ -53,6 +54,19 @@
         return document.querySelector('footer#footer, #footer.footer-wrapper, .footer-wrapper');
     }
 
+    function normalizeBenefitsLayout(strip) {
+        if (!strip) return;
+
+        /* Protect the footer benefits from legacy Step 4C breakout rules.
+         * Inline !important wins even if an old cached dynamic stylesheet loads late. */
+        strip.style.setProperty('position', 'static', 'important');
+        strip.style.setProperty('left', 'auto', 'important');
+        strip.style.setProperty('right', 'auto', 'important');
+        strip.style.setProperty('transform', 'none', 'important');
+        strip.style.setProperty('margin-left', 'auto', 'important');
+        strip.style.setProperty('margin-right', 'auto', 'important');
+    }
+
     function insertBenefits() {
         var footer = getFooterAnchor();
         if (!footer) return;
@@ -79,6 +93,8 @@
 
             strip.appendChild(inner);
         }
+
+        normalizeBenefitsLayout(strip);
 
         if (strip.nextElementSibling !== footer) {
             footer.insertAdjacentElement('beforebegin', strip);

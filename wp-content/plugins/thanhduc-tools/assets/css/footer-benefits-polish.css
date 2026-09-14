@@ -1,12 +1,16 @@
-/* Step 5B.2: align the homepage benefits strip to the 1200px site container,
- * make the four benefits more prominent, and keep the footer address on one
- * desktop line. Loaded after the legacy homepage/footer styles. */
+/* Step 5B.3: benefits own their layout independently from hero breakout rules.
+ * Align to the same 1200px site container and keep footer address on one desktop line. */
 
 body.home .tdt-benefits-strip {
     width: min(1200px, calc(100vw - 30px)) !important;
     max-width: none !important;
     margin: 24px auto 18px !important;
     padding: 0 !important;
+    box-sizing: border-box !important;
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
 }
 
 body.home .tdt-benefits-strip__inner {
@@ -32,6 +36,7 @@ body.home .tdt-benefit {
     border-radius: 14px !important;
     background: linear-gradient(180deg, #ffffff 0%, #fffafb 100%) !important;
     box-shadow: 0 8px 22px rgba(15, 39, 71, .07) !important;
+    box-sizing: border-box !important;
 }
 
 body.home .tdt-benefit::before {
@@ -97,6 +102,10 @@ body.home .tdt-benefit__desc {
     body.home .tdt-benefits-strip {
         width: min(100%, calc(100vw - 24px)) !important;
         margin: 20px auto 16px !important;
+        position: static !important;
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
     }
 
     body.home .tdt-benefits-strip__inner {
