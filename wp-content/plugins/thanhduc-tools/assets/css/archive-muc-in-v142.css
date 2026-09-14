@@ -1,0 +1,224 @@
+/* v1.4.2 - proportion + icon polish for /muc-in/. */
+
+/* Slightly tighter title block, aligned with the approved mockup. */
+body.tdt-muc-in-v141 .tdt-muc-in-intro {
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+body.tdt-muc-in-v141 .tdt-muc-in-intro__title {
+    font-size: clamp(27px, 2.6vw, 34px);
+    letter-spacing: -0.025em;
+}
+
+body.tdt-muc-in-v141 .tdt-muc-in-intro__note {
+    gap: 9px;
+    font-size: 12.5px;
+}
+
+body.tdt-muc-in-v141 .tdt-muc-in-intro__icon--svg {
+    width: 40px;
+    height: 40px;
+    font-size: 0;
+}
+
+body.tdt-muc-in-v141 .tdt-muc-in-intro__icon--svg svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+    stroke: currentColor;
+}
+
+/* Quick-pick row: smaller, cleaner tag icons instead of rotated squares. */
+body.tdt-muc-in-v141 .tdt-muc-in-quick {
+    gap: 11px;
+    margin-bottom: 14px;
+    padding: 11px 14px;
+}
+
+body.tdt-muc-in-v141 .tdt-muc-in-chip {
+    min-height: 34px;
+    padding: 7px 12px;
+    gap: 6px;
+    font-size: 12px;
+}
+
+body.tdt-muc-in-v141 .tdt-muc-in-chip__dot.tdt-muc-in-chip__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    border: 0;
+    border-radius: 0;
+    opacity: .8;
+    transform: none;
+}
+
+body.tdt-muc-in-v141 .tdt-muc-in-chip__icon svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+    stroke: currentColor;
+}
+
+body.tdt-muc-in-v141 .tdt-muc-in-chip:hover .tdt-muc-in-chip__icon {
+    opacity: 1;
+}
+
+/* More compact catalogue ratio: media is ~3:2 instead of a fixed 220px slab. */
+body.tdt-muc-in-v141 .products.row {
+    gap: 12px !important;
+}
+
+body.tdt-muc-in-v141 .product-small .box,
+body.tdt-muc-in-v141 .product .box {
+    border-radius: 9px !important;
+}
+
+body.tdt-muc-in-v141 .product-small .box-image,
+body.tdt-muc-in-v141 .product .box-image {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 3 / 2 !important;
+    padding: 12px 14px 5px !important;
+}
+
+body.tdt-muc-in-v141 .box-image > div,
+body.tdt-muc-in-v141 .box-image .image-fade_in_back,
+body.tdt-muc-in-v141 .box-image .image-none,
+body.tdt-muc-in-v141 .box-image > div > a,
+body.tdt-muc-in-v141 .box-image .image-fade_in_back > a,
+body.tdt-muc-in-v141 .box-image .image-none > a {
+    min-width: 0 !important;
+    min-height: 0 !important;
+}
+
+body.tdt-muc-in-v141 .product-small .box-image img,
+body.tdt-muc-in-v141 .product .box-image img {
+    width: auto !important;
+    height: auto !important;
+    max-width: 90% !important;
+    max-height: 86% !important;
+    object-fit: contain !important;
+    transform: scale(1.04) !important;
+    transform-origin: center !important;
+}
+
+body.tdt-muc-in-v141 .product-small .box-text,
+body.tdt-muc-in-v141 .product .box-text {
+    padding: 8px 12px 11px !important;
+}
+
+body.tdt-muc-in-v141 .product-small .product-title,
+body.tdt-muc-in-v141 .product-small .name,
+body.tdt-muc-in-v141 .product .product-title,
+body.tdt-muc-in-v141 .product .name {
+    min-height: 36px !important;
+    margin-bottom: 7px !important;
+    font-size: 12.5px !important;
+    line-height: 1.42 !important;
+}
+
+body.tdt-muc-in-v141 .product-small .price-wrapper,
+body.tdt-muc-in-v141 .product .price-wrapper {
+    min-height: 22px !important;
+    margin-bottom: 7px !important;
+}
+
+body.tdt-muc-in-v141 .product-small .price,
+body.tdt-muc-in-v141 .product .price {
+    font-size: 15px !important;
+    line-height: 1.15 !important;
+}
+
+body.tdt-muc-in-v141 .product-small .add-to-cart-button .button,
+body.tdt-muc-in-v141 .product-small .box-text > a.button,
+body.tdt-muc-in-v141 .product-small .box-text a.button,
+body.tdt-muc-in-v141 .product-small .box-text button.button,
+body.tdt-muc-in-v141 .product .add-to-cart-button .button,
+body.tdt-muc-in-v141 .product .box-text > a.button,
+body.tdt-muc-in-v141 .product .box-text a.button,
+body.tdt-muc-in-v141 .product .box-text button.button {
+    min-height: 36px !important;
+    padding: 7px 10px !important;
+    font-size: 10.5px !important;
+    border-radius: 6px !important;
+}
+
+body.tdt-muc-in-v141 .woocommerce-pagination,
+body.tdt-muc-in-v141 .nav-pagination {
+    margin-top: 18px !important;
+}
+
+/* Tablet: preserve density without making the cards too tall. */
+@media (max-width: 1024px) {
+    body.tdt-muc-in-v141 .product-small .box-image,
+    body.tdt-muc-in-v141 .product .box-image {
+        height: auto !important;
+        min-height: 0 !important;
+        aspect-ratio: 3 / 2 !important;
+    }
+
+    body.tdt-muc-in-v141 .product-small .box-image img,
+    body.tdt-muc-in-v141 .product .box-image img {
+        max-height: 86% !important;
+    }
+}
+
+@media (max-width: 849px) {
+    body.tdt-muc-in-v141 .tdt-muc-in-intro__title {
+        font-size: 26px;
+    }
+
+    body.tdt-muc-in-v141 .tdt-muc-in-quick {
+        padding: 9px 10px;
+    }
+
+    body.tdt-muc-in-v141 .tdt-muc-in-chip {
+        min-height: 32px;
+        padding: 6px 10px;
+        font-size: 11.5px;
+    }
+
+    body.tdt-muc-in-v141 .products.row {
+        gap: 9px !important;
+    }
+
+    body.tdt-muc-in-v141 .product-small .box-image,
+    body.tdt-muc-in-v141 .product .box-image {
+        height: auto !important;
+        min-height: 0 !important;
+        aspect-ratio: 1.35 / 1 !important;
+        padding: 9px 7px 4px !important;
+    }
+
+    body.tdt-muc-in-v141 .product-small .box-image img,
+    body.tdt-muc-in-v141 .product .box-image img {
+        max-width: 92% !important;
+        max-height: 88% !important;
+        transform: scale(1.03) !important;
+    }
+
+    body.tdt-muc-in-v141 .product-small .box-text,
+    body.tdt-muc-in-v141 .product .box-text {
+        padding: 7px 8px 9px !important;
+    }
+
+    body.tdt-muc-in-v141 .product-small .product-title,
+    body.tdt-muc-in-v141 .product-small .name,
+    body.tdt-muc-in-v141 .product .product-title,
+    body.tdt-muc-in-v141 .product .name {
+        min-height: 34px !important;
+        font-size: 11.5px !important;
+        line-height: 1.4 !important;
+    }
+
+    body.tdt-muc-in-v141 .product-small .price,
+    body.tdt-muc-in-v141 .product .price {
+        font-size: 13.5px !important;
+    }
+}
