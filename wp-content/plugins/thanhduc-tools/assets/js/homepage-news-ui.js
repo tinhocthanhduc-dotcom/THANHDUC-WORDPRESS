@@ -93,9 +93,19 @@
         link.className = 'tdt-news-readmore';
         link.href = titleLink.href;
         link.setAttribute('aria-label', 'Đọc bài: ' + (titleLink.textContent || '').trim());
-        link.textContent = 'Đọc bài viết';
+        link.textContent = 'Đọc tiếp';
 
         inner.appendChild(link);
+    }
+
+    function resetPostState(post) {
+        post.classList.remove(
+            'tdt-news-card',
+            'tdt-news-card--featured',
+            'tdt-news-card--secondary',
+            'tdt-news-card--hidden'
+        );
+        post.style.display = '';
     }
 
     function decorateSection() {
@@ -135,8 +145,22 @@
         }
 
         posts.forEach(function (post, index) {
+            resetPostState(post);
+
+            if (index > 4) {
+                post.classList.add('tdt-news-card--hidden');
+                post.style.display = 'none';
+                return;
+            }
+
             post.classList.add('tdt-news-card');
-            if (index === 0) post.classList.add('tdt-news-card--featured');
+
+            if (index === 0) {
+                post.classList.add('tdt-news-card--featured');
+            } else {
+                post.classList.add('tdt-news-card--secondary');
+            }
+
             decorateReadMore(post);
         });
     }
