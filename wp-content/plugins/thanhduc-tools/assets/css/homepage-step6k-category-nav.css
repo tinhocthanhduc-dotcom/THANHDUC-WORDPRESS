@@ -1,0 +1,146 @@
+/* Step 6K: sticky quick category navigation for the long homepage catalogue. */
+
+body.home .tdt-home-category-nav {
+    --tdt-quicknav-top: 0px;
+    position: sticky !important;
+    top: var(--tdt-quicknav-top) !important;
+    z-index: 9990 !important;
+    width: 100% !important;
+    margin: 0 0 18px !important;
+    border-top: 1px solid #edf1f5 !important;
+    border-bottom: 1px solid #e6ebf1 !important;
+    background: rgba(255, 255, 255, .96) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    backdrop-filter: blur(12px) !important;
+    transition: box-shadow .18s ease, border-color .18s ease !important;
+}
+
+body.home .tdt-home-category-nav.is-stuck {
+    border-color: #e2e8f0 !important;
+    box-shadow: 0 9px 24px rgba(15, 39, 71, .09) !important;
+}
+
+body.home .tdt-home-category-nav__inner {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: min(1200px, calc(100vw - 30px)) !important;
+    min-height: 48px !important;
+    margin: 0 auto !important;
+    padding: 6px 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+
+body.home .tdt-home-category-nav__inner::-webkit-scrollbar {
+    display: none !important;
+}
+
+body.home .tdt-home-category-nav__label {
+    flex: 0 0 auto !important;
+    margin-right: 3px !important;
+    color: #102a4c !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+}
+
+body.home .tdt-home-category-nav__label::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: 4px !important;
+    height: 16px !important;
+    margin: 0 8px -3px 0 !important;
+    border-radius: 4px !important;
+    background: #e31b23 !important;
+}
+
+body.home .tdt-home-category-nav__link {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    min-height: 34px !important;
+    padding: 7px 12px !important;
+    border: 1px solid #e5eaf0 !important;
+    border-radius: 999px !important;
+    background: #f8fafc !important;
+    color: #40536b !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+    transition: background .16s ease, border-color .16s ease, color .16s ease, transform .16s ease !important;
+}
+
+body.home .tdt-home-category-nav__link:hover,
+body.home .tdt-home-category-nav__link:focus-visible {
+    border-color: #f1a7ac !important;
+    background: #fff5f6 !important;
+    color: #d71920 !important;
+    outline: none !important;
+    transform: translateY(-1px) !important;
+}
+
+body.home .tdt-home-category-nav__link.is-active,
+body.home .tdt-home-category-nav__link[aria-current="true"] {
+    border-color: #e31b23 !important;
+    background: #e31b23 !important;
+    color: #fff !important;
+    box-shadow: 0 5px 12px rgba(227, 27, 35, .14) !important;
+}
+
+/* Preserve a comfortable landing position for direct #hash navigation too. */
+body.home .tdt-home-category-target {
+    scroll-margin-top: 132px !important;
+}
+
+@media (max-width: 1023px) {
+    body.home .tdt-home-category-nav {
+        margin-bottom: 14px !important;
+    }
+
+    body.home .tdt-home-category-nav__inner {
+        width: min(100%, calc(100vw - 24px)) !important;
+        min-height: 46px !important;
+        gap: 7px !important;
+    }
+
+    body.home .tdt-home-category-nav__link {
+        min-height: 32px !important;
+        padding: 7px 11px !important;
+        font-size: 11.5px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    body.home .tdt-home-category-nav {
+        margin-bottom: 12px !important;
+    }
+
+    body.home .tdt-home-category-nav__inner {
+        width: 100% !important;
+        min-height: 44px !important;
+        gap: 6px !important;
+        padding: 6px 10px !important;
+    }
+
+    body.home .tdt-home-category-nav__label {
+        display: none !important;
+    }
+
+    body.home .tdt-home-category-nav__link {
+        min-height: 31px !important;
+        padding: 6px 10px !important;
+        font-size: 11px !important;
+    }
+
+    body.home .tdt-home-category-target {
+        scroll-margin-top: 110px !important;
+    }
+}
