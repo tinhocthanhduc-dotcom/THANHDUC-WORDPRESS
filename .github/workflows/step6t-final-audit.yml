@@ -1,4 +1,4 @@
-name: Step 6T Overflow Diagnose
+name: Step 6T Hero Diagnose
 
 on:
   push:
@@ -21,57 +21,43 @@ jobs:
           npm init -y >/dev/null 2>&1
           npm install --no-audit --no-fund playwright@1.55.0
           npx playwright install --with-deps chromium
-      - name: Find mobile overflow elements
+      - name: Inspect mobile hero
         run: |
-          cat > overflow.mjs <<'EOF'
+          cat > hero.mjs <<'EOF'
           import { chromium } from 'playwright';
           const browser = await chromium.launch({headless:true});
-          for (const width of [430,390,375]) {
-            const ctx = await browser.newContext({viewport:{width,height:844},isMobile:true});
-            const page = await ctx.newPage();
-            await page.goto('https://thanhduc.vn/?step6t_overflow='+width+'-'+Date.now(), {waitUntil:'networkidle', timeout:90000});
-            await page.waitForTimeout(1200);
-            const result = await page.evaluate(() => {
-              const vw = innerWidth;
-              const all = [...document.querySelectorAll('body *')];
-              const offenders = all.map((el) => {
-                const r = el.getBoundingClientRect();
-                const s = getComputedStyle(el);
+          const ctx = await browser.newContext({viewport:{width:390,height:844},isMobile:true});
+          const page = await ctx.newPage();
+          await page.goto('https://thanhduc.vn/?step6t_hero='+Date.now(), {waitUntil:'networkidle', timeout:90000});
+          for (const wait of [0,1500,4000]) {
+            if (wait) await page.waitForTimeout(wait);
+            const data = await page.evaluate(() => {
+              const hero = document.querySelector('.tdt-home-hero-slider');
+              const viewport = hero?.querySelector('.flickity-viewport');
+              const slider = hero?.querySelector('.flickity-slider');
+              const cells = slider ? [...slider.children] : [];
+              const pack = (el) => {
+                if (!el) return null;
+                const r=el.getBoundingClientRect(), s=getComputedStyle(el), img=el.querySelector('img'), a=el.querySelector('a');
                 return {
-                  tag: el.tagName,
-                  id: el.id || '',
-                  cls: typeof el.className === 'string' ? el.className.slice(0,180) : '',
-                  left: Math.round(r.left*10)/10,
-                  right: Math.round(r.right*10)/10,
-                  width: Math.round(r.width*10)/10,
-                  scrollWidth: el.scrollWidth,
-                  clientWidth: el.clientWidth,
-                  position: s.position,
-                  overflowX: s.overflowX,
-                  transform: s.transform,
-                  text: (el.textContent||'').trim().replace(/\s+/g,' ').slice(0,80)
+                  id:el.id||'', cls:el.className||'', ariaHidden:el.getAttribute('aria-hidden'),
+                  left:r.left,right:r.right,width:r.width,opacity:s.opacity,display:s.display,
+                  href:a?.href||'', imgSrc:img?.getAttribute('src')||'', currentSrc:img?.currentSrc||'',
+                  imgComplete:img?.complete??null,naturalWidth:img?.naturalWidth??null,naturalHeight:img?.naturalHeight??null,
+                  imgRect:img?(()=>{const x=img.getBoundingClientRect();return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height,opacity:getComputedStyle(img).opacity,display:getComputedStyle(img).display}})():null
                 };
-              }).filter(x => x.right > vw + 1 || x.left < -1 || x.scrollWidth > x.clientWidth + 1)
-                .sort((a,b) => Math.max(b.right-vw, b.scrollWidth-b.clientWidth) - Math.max(a.right-vw, a.scrollWidth-a.clientWidth))
-                .slice(0,40);
-              const nav = document.querySelector('.tdt-home-category-nav');
-              const navInner = document.querySelector('.tdt-home-category-nav__inner');
+              };
               return {
-                vw,
-                htmlSW: document.documentElement.scrollWidth,
-                bodySW: document.body.scrollWidth,
-                bodyOverflowX: getComputedStyle(document.body).overflowX,
-                htmlOverflowX: getComputedStyle(document.documentElement).overflowX,
-                content: (()=>{const e=document.querySelector('#content'); if(!e)return null; const r=e.getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width,scrollWidth:e.scrollWidth,overflowX:getComputedStyle(e).overflowX,style:e.getAttribute('style')}})(),
-                nav: nav ? {display:getComputedStyle(nav).display,left:nav.getBoundingClientRect().left,right:nav.getBoundingClientRect().right,width:nav.getBoundingClientRect().width,scrollWidth:nav.scrollWidth,clientWidth:nav.clientWidth}:null,
-                navInner: navInner ? {left:navInner.getBoundingClientRect().left,right:navInner.getBoundingClientRect().right,width:navInner.getBoundingClientRect().width,scrollWidth:navInner.scrollWidth,clientWidth:navInner.clientWidth,overflowX:getComputedStyle(navInner).overflowX}:null,
-                offenders
+                hero: hero ? {rect:hero.getBoundingClientRect().toJSON?.()||{}, class:hero.className}:null,
+                viewport: viewport ? {rect:viewport.getBoundingClientRect().toJSON?.()||{}, overflow:getComputedStyle(viewport).overflow}:null,
+                sliderTransform: slider?getComputedStyle(slider).transform:null,
+                cells:cells.map(pack),
+                selected:pack(slider?.querySelector('.is-selected'))
               };
             });
-            console.log('=== WIDTH '+width+' ===');
-            console.log(JSON.stringify(result,null,2));
-            await ctx.close();
+            console.log('=== AFTER '+wait+'ms ===');
+            console.log(JSON.stringify(data,null,2));
           }
           await browser.close();
           EOF
-          node overflow.mjs
+          node hero.mjs
