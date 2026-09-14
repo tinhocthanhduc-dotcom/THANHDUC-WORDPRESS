@@ -1,35 +1,7 @@
-/* Step 6D: final homepage overrides after Step 6C. */
+/* Step 6D: Flickity control safeguards only.
+ * News layout overrides were retired in Step 6Q.
+ */
 
-/* Desktop news layout: make the lead article clearly dominant. */
-@media (min-width: 1024px) {
-    body.home .tdt-news-grid {
-        grid-template-columns: minmax(0, 2.2fr) repeat(2, minmax(0, 1fr)) !important;
-        grid-template-rows: repeat(2, minmax(245px, auto)) !important;
-        gap: 16px !important;
-    }
-
-    body.home .tdt-news-grid > .tdt-news-card--featured {
-        grid-column: 1 !important;
-        grid-row: 1 / span 2 !important;
-    }
-
-    body.home .tdt-news-card--featured .box-image .image-cover {
-        padding-top: 54% !important;
-    }
-
-    body.home .tdt-news-card--featured .post-title {
-        font-size: 22px !important;
-        line-height: 1.32 !important;
-    }
-
-    body.home .tdt-news-card--secondary .post-title {
-        font-size: 13px !important;
-        line-height: 1.38 !important;
-    }
-}
-
-/* Belt-and-suspenders reset for Flickity navigation controls. The hero source
- * CSS is fixed too, but these rules protect against a stale cached copy. */
 body.home .tdt-home-hero-slider .flickity-prev-next-button,
 body.home .tdt-home-hero-slider button.flickity-button {
     width: 36px !important;
