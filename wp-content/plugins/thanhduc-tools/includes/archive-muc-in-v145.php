@@ -1,6 +1,10 @@
 <?php
 /**
- * v1.4.5 - Catalogue card visual hierarchy + longer SEO preview for /muc-in/.
+ * v1.4.5 - Catalogue card visual hierarchy for /muc-in/.
+ *
+ * The SEO preview JavaScript from the original v1.4.5 is intentionally no
+ * longer enqueued. It duplicated the legacy green "Xem thêm" control already
+ * present on the site. v1.4.6 restores and extends that legacy control instead.
  */
 
 if (!defined('ABSPATH')) {
@@ -20,9 +24,7 @@ add_action('wp_enqueue_scripts', function () {
     }
 
     $css_rel  = 'assets/css/archive-muc-in-v145.css';
-    $js_rel   = 'assets/js/archive-muc-in-v145.js';
     $css_path = THANHDUC_TOOLS_DIR . $css_rel;
-    $js_path  = THANHDUC_TOOLS_DIR . $js_rel;
 
     if (is_file($css_path)) {
         wp_enqueue_style(
@@ -30,16 +32,6 @@ add_action('wp_enqueue_scripts', function () {
             THANHDUC_TOOLS_URL . $css_rel,
             ['thanhduc-archive-muc-in-v144'],
             (string) filemtime($css_path)
-        );
-    }
-
-    if (is_file($js_path)) {
-        wp_enqueue_script(
-            'thanhduc-archive-muc-in-v145',
-            THANHDUC_TOOLS_URL . $js_rel,
-            ['thanhduc-archive-muc-in-v144'],
-            (string) filemtime($js_path),
-            true
         );
     }
 }, 235);
