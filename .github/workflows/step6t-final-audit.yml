@@ -1,4 +1,4 @@
-name: Step 6T Hero Diagnose
+name: Step 6T Final Production Audit
 
 on:
   push:
@@ -8,56 +8,179 @@ on:
       - ".github/workflows/step6t-final-audit.yml"
 
 jobs:
-  diagnose:
+  audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - name: Install Playwright
+          node-version: 24
+
+      - name: Install audit tools
         run: |
           npm init -y >/dev/null 2>&1
-          npm install --no-audit --no-fund playwright@1.55.0
+          npm install --no-audit --no-fund playwright@1.55.0 lighthouse@12.8.2
           npx playwright install --with-deps chromium
-      - name: Inspect mobile hero
+
+      - name: Responsive console SEO audit
         run: |
-          cat > hero.mjs <<'EOF'
+          mkdir -p step6t-results/screenshots
+          cat > step6t-audit.mjs <<'EOF'
           import { chromium } from 'playwright';
-          const browser = await chromium.launch({headless:true});
-          const ctx = await browser.newContext({viewport:{width:390,height:844},isMobile:true});
-          const page = await ctx.newPage();
-          await page.goto('https://thanhduc.vn/?step6t_hero='+Date.now(), {waitUntil:'networkidle', timeout:90000});
-          for (const wait of [0,1500,4000]) {
-            if (wait) await page.waitForTimeout(wait);
-            const data = await page.evaluate(() => {
-              const hero = document.querySelector('.tdt-home-hero-slider');
-              const viewport = hero?.querySelector('.flickity-viewport');
-              const slider = hero?.querySelector('.flickity-slider');
-              const cells = slider ? [...slider.children] : [];
-              const pack = (el) => {
-                if (!el) return null;
-                const r=el.getBoundingClientRect(), s=getComputedStyle(el), img=el.querySelector('img'), a=el.querySelector('a');
-                return {
-                  id:el.id||'', cls:el.className||'', ariaHidden:el.getAttribute('aria-hidden'),
-                  left:r.left,right:r.right,width:r.width,opacity:s.opacity,display:s.display,
-                  href:a?.href||'', imgSrc:img?.getAttribute('src')||'', currentSrc:img?.currentSrc||'',
-                  imgComplete:img?.complete??null,naturalWidth:img?.naturalWidth??null,naturalHeight:img?.naturalHeight??null,
-                  imgRect:img?(()=>{const x=img.getBoundingClientRect();return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height,opacity:getComputedStyle(img).opacity,display:getComputedStyle(img).display}})():null
-                };
+          import fs from 'fs';
+
+          const baseUrl = 'https://thanhduc.vn/';
+          const profiles = [
+            { name: 'desktop-1920', width: 1920, height: 1080, mobile: false },
+            { name: 'desktop-1366', width: 1366, height: 768, mobile: false },
+            { name: 'mobile-430', width: 430, height: 932, mobile: true },
+            { name: 'mobile-390', width: 390, height: 844, mobile: true },
+            { name: 'mobile-375', width: 375, height: 812, mobile: true },
+          ];
+
+          const browser = await chromium.launch({ headless: true });
+          const report = { generatedAt: new Date().toISOString(), profiles: [] };
+
+          for (const p of profiles) {
+            const context = await browser.newContext({
+              viewport: { width: p.width, height: p.height },
+              isMobile: p.mobile,
+              deviceScaleFactor: 1,
+            });
+            const page = await context.newPage();
+            const consoleErrors = [];
+            const pageErrors = [];
+
+            page.on('console', msg => {
+              if (msg.type() === 'error') consoleErrors.push(msg.text());
+            });
+            page.on('pageerror', err => pageErrors.push(String(err)));
+
+            const response = await page.goto(baseUrl + '?step6t_final=' + Date.now() + '-' + p.name, {
+              waitUntil: 'networkidle',
+              timeout: 90000
+            });
+            await page.waitForTimeout(1800);
+
+            const metrics = await page.evaluate(() => {
+              const html = document.documentElement;
+              const body = document.body;
+              const visible = el => {
+                const s = getComputedStyle(el);
+                const r = el.getBoundingClientRect();
+                return s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.height > 0;
               };
+              const qa = sel => Array.from(document.querySelectorAll(sel));
+              const heroSlider = document.querySelector('.tdt-home-hero-slider .slider');
+              const heroViewport = document.querySelector('.tdt-home-hero-slider .flickity-viewport');
+              const selectedHero = document.querySelector('.tdt-home-hero-slider .flickity-slider > .is-selected');
+              const selectedRect = selectedHero?.getBoundingClientRect();
+              const viewportRect = heroViewport?.getBoundingClientRect();
+
               return {
-                hero: hero ? {rect:hero.getBoundingClientRect().toJSON?.()||{}, class:hero.className}:null,
-                viewport: viewport ? {rect:viewport.getBoundingClientRect().toJSON?.()||{}, overflow:getComputedStyle(viewport).overflow}:null,
-                sliderTransform: slider?getComputedStyle(slider).transform:null,
-                cells:cells.map(pack),
-                selected:pack(slider?.querySelector('.is-selected'))
+                title: document.title,
+                lang: html.lang,
+                canonical: document.querySelector('link[rel="canonical"]')?.href || '',
+                metaDescription: document.querySelector('meta[name="description"]')?.content || '',
+                h1: qa('h1').map(el => el.textContent.trim().replace(/\s+/g, ' ')),
+                h1Count: qa('h1').length,
+                visibleH1Count: qa('h1').filter(visible).length,
+                h2Count: qa('h2').length,
+                newsCards: qa('.tdt-news-grid > .tdt-news-card').filter(visible).length,
+                quickNavVisible: !!document.querySelector('.tdt-home-category-nav') && visible(document.querySelector('.tdt-home-category-nav')),
+                mobileDockVisible: !!document.querySelector('.tdt-conversion-dock') && visible(document.querySelector('.tdt-conversion-dock')),
+                serviceBandVisible: !!document.querySelector('.tdt-benefits-strip') && visible(document.querySelector('.tdt-benefits-strip')),
+                htmlOverflowX: Math.max(0, html.scrollWidth - window.innerWidth),
+                bodyScrollWidth: body.scrollWidth,
+                bodyOverflowX: getComputedStyle(body).overflowX,
+                viewportWidth: window.innerWidth,
+                heroMobileStable: heroSlider?.dataset.tdtMobileStable || '',
+                heroSelectedOffset: selectedRect && viewportRect ? Math.round((selectedRect.left - viewportRect.left) * 10) / 10 : null,
+                heroSelectedWidth: selectedRect ? Math.round(selectedRect.width * 10) / 10 : null,
+                heroViewportWidth: viewportRect ? Math.round(viewportRect.width * 10) / 10 : null,
+                heroSelectedImageLoaded: !!selectedHero?.querySelector('img')?.naturalWidth,
+                heroHiddenFocusableLinks: qa('.tdt-home-hero-slider [aria-hidden="true"] a[href]').filter(a => a.getAttribute('tabindex') !== '-1').length,
+                heroUnnamedLinks: qa('.tdt-home-hero-slider a[href]').filter(a => {
+                  const img = a.querySelector('img');
+                  return !(a.getAttribute('aria-label') || '').trim() && !(a.textContent || '').trim() && !(img?.getAttribute('alt') || '').trim();
+                }).length,
               };
             });
-            console.log('=== AFTER '+wait+'ms ===');
-            console.log(JSON.stringify(data,null,2));
+
+            await page.screenshot({ path: `step6t-results/screenshots/${p.name}.png`, fullPage: true });
+            report.profiles.push({ profile: p, status: response?.status() || 0, ...metrics, consoleErrors, pageErrors });
+            await context.close();
           }
+
           await browser.close();
+          fs.writeFileSync('step6t-results/responsive-console.json', JSON.stringify(report, null, 2));
+          console.log(JSON.stringify(report, null, 2));
           EOF
-          node hero.mjs
+          node step6t-audit.mjs
+
+      - name: Lighthouse mobile
+        run: |
+          mkdir -p step6t-results/lighthouse
+          npx lighthouse "https://thanhduc.vn/?step6t_lh_mobile_final=1" \
+            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --output=json \
+            --output-path=step6t-results/lighthouse/mobile.json \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --form-factor=mobile \
+            --screenEmulation.mobile=true \
+            --quiet
+
+      - name: Lighthouse desktop
+        run: |
+          npx lighthouse "https://thanhduc.vn/?step6t_lh_desktop_final=1" \
+            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --output=json \
+            --output-path=step6t-results/lighthouse/desktop.json \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --preset=desktop \
+            --quiet
+
+      - name: Summarize Lighthouse
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          for (const mode of ['mobile','desktop']) {
+            const r = JSON.parse(fs.readFileSync(`step6t-results/lighthouse/${mode}.json`, 'utf8'));
+            const c = r.categories;
+            const a = r.audits;
+            const failed = {};
+            for (const [key, cat] of Object.entries(c)) {
+              failed[key] = cat.auditRefs
+                .filter(ref => ref.weight > 0 && a[ref.id] && a[ref.id].score !== null && a[ref.id].score < 1)
+                .map(ref => ref.id);
+            }
+            const out = {
+              mode,
+              performance: Math.round(c.performance.score * 100),
+              accessibility: Math.round(c.accessibility.score * 100),
+              bestPractices: Math.round(c['best-practices'].score * 100),
+              seo: Math.round(c.seo.score * 100),
+              FCP: a['first-contentful-paint']?.displayValue || '',
+              LCP: a['largest-contentful-paint']?.displayValue || '',
+              CLS: a['cumulative-layout-shift']?.displayValue || '',
+              TBT: a['total-blocking-time']?.displayValue || '',
+              SI: a['speed-index']?.displayValue || '',
+              TTFB: a['server-response-time']?.displayValue || '',
+              failed
+            };
+            console.log(JSON.stringify(out));
+            fs.writeFileSync(`step6t-results/lighthouse/${mode}-summary.json`, JSON.stringify(out, null, 2));
+          }
+          EOF
+
+      - name: Upload audit artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: step6t-final-production-audit
+          path: step6t-results
+          retention-days: 7
