@@ -1,6 +1,6 @@
 <?php
 /**
- * v1.4.1 - Product category UX for /muc-in/.
+ * v1.4.3 - Product category UX for /muc-in/.
  *
  * Scope is intentionally limited to the root "Mực in" product category.
  */
@@ -54,8 +54,9 @@ add_action('wp_enqueue_scripts', function () {
 }, 220);
 
 /**
- * Keep the catalogue high on the page. The taxonomy copy remains available
- * below the product loop, but the shopping UI is not pushed below the fold.
+ * The Mực in archive is now catalogue-first only.
+ * Remove the taxonomy description entirely so the long article does not appear
+ * either above or below the product grid.
  */
 add_action('wp', function () {
     if (!thanhduc_is_muc_in_archive()) {
@@ -63,31 +64,11 @@ add_action('wp', function () {
     }
 
     remove_action('woocommerce_archive_description', 'woocommerce_taxonomy_archive_description', 10);
-    add_action('woocommerce_after_shop_loop', 'thanhduc_muc_in_archive_description', 35);
 
     /* Build one predictable catalogue toolbar for this category only. */
     remove_action('woocommerce_before_shop_loop', 'woocommerce_result_count', 20);
     remove_action('woocommerce_before_shop_loop', 'woocommerce_catalog_ordering', 30);
 }, 20);
-
-if (!function_exists('thanhduc_muc_in_archive_description')) {
-    function thanhduc_muc_in_archive_description() {
-        $term = get_queried_object();
-
-        if (!$term || empty($term->term_id) || empty($term->description)) {
-            return;
-        }
-
-        $description = term_description($term->term_id, 'product_cat');
-        if (!$description) {
-            return;
-        }
-
-        echo '<section class="tdt-muc-in-seo" aria-label="Thông tin danh mục mực in">';
-        echo wp_kses_post($description);
-        echo '</section>';
-    }
-}
 
 /**
  * Visual heading approved for the Mực in archive. We use a div rather than a
