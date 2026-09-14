@@ -1,9 +1,10 @@
 <?php
 /**
- * v1.5.0 - Reusable WooCommerce product-category UX framework.
+ * v1.5.1 - Reusable WooCommerce product-category UX framework.
  *
- * First rollout: /may-in/ only. The approved /muc-in/ v1.4.6 remains untouched
- * until the shared framework is validated in production.
+ * /may-in/ remains the first rollout. v1.5.1 adds family-aware child-category
+ * support, active quick chips, a clearer toolbar and a small visual override layer.
+ * The approved /muc-in/ v1.4.6 remains untouched.
  */
 
 if (!defined('ABSPATH')) {
@@ -24,6 +25,7 @@ if (!function_exists('thanhduc_category_framework_configs')) {
                 'icon'       => 'printer',
                 'quick_label'=> 'Chọn nhanh:',
                 'quick_aria' => 'Chọn nhanh máy in theo hãng',
+                'use_current_term_title' => true,
                 'quick_items'=> [
                     [
                         'label' => 'Máy in HP',
@@ -58,23 +60,6 @@ if (!function_exists('thanhduc_category_framework_configs')) {
     }
 }
 
-if (!function_exists('thanhduc_category_framework_current')) {
-    function thanhduc_category_framework_current() {
-        if (!function_exists('is_product_category')) {
-            return null;
-        }
-
-        foreach (thanhduc_category_framework_configs() as $slug => $config) {
-            if (is_product_category($slug)) {
-                $config['slug'] = $slug;
-                return $config;
-            }
-        }
-
-        return null;
-    }
-}
-
 if (!function_exists('thanhduc_category_framework_find_term')) {
     function thanhduc_category_framework_find_term($slugs, $names = []) {
         foreach ((array) $slugs as $slug) {
@@ -89,6 +74,76 @@ if (!function_exists('thanhduc_category_framework_find_term')) {
             if ($term && !is_wp_error($term)) {
                 return $term;
             }
+        }
+
+        return null;
+    }
+}
+
+if (!function_exists('thanhduc_category_framework_term_matches_item')) {
+    function thanhduc_category_framework_term_matches_item($term, $item) {
+        if (!$term || is_wp_error($term)) {
+            return false;
+        }
+
+        if (in_array($term->slug, (array) ($item['slugs'] ?? []), true)) {
+            return true;
+        }
+
+        foreach ((array) ($item['names'] ?? []) as $name) {
+            if (strcasecmp((string) $term->name, (string) $name) === 0) {
+                return true;
+            }
+        }
+
+        $item_term = thanhduc_category_framework_find_term($item['slugs'] ?? [], $item['names'] ?? []);
+        if (!$item_term) {
+            return false;
+        }
+
+        return (int) $term->term_id === (int) $item_term->term_id ||
+            term_is_ancestor_of((int) $item_term->term_id, (int) $term->term_id, 'product_cat');
+    }
+}
+
+if (!function_exists('thanhduc_category_framework_current')) {
+    function thanhduc_category_framework_current() {
+        if (!function_exists('is_product_category') || !is_product_category()) {
+            return null;
+        }
+
+        $current_term = get_queried_object();
+        if (!$current_term || is_wp_error($current_term) || empty($current_term->term_id)) {
+            return null;
+        }
+
+        foreach (thanhduc_category_framework_configs() as $slug => $config) {
+            $root_term = get_term_by('slug', $slug, 'product_cat');
+            $is_root = $current_term->slug === $slug;
+            $is_descendant = $root_term && term_is_ancestor_of((int) $root_term->term_id, (int) $current_term->term_id, 'product_cat');
+            $is_quick_term = false;
+
+            foreach ((array) ($config['quick_items'] ?? []) as $item) {
+                if (thanhduc_category_framework_term_matches_item($current_term, $item)) {
+                    $is_quick_term = true;
+                    break;
+                }
+            }
+
+            if (!$is_root && !$is_descendant && !$is_quick_term) {
+                continue;
+            }
+
+            $config['slug'] = $slug;
+            $config['current_term_id'] = (int) $current_term->term_id;
+            $config['current_term_slug'] = (string) $current_term->slug;
+            $config['is_root'] = $is_root;
+
+            if (!$is_root && !empty($config['use_current_term_title'])) {
+                $config['title'] = $current_term->name;
+            }
+
+            return $config;
         }
 
         return null;
@@ -113,6 +168,7 @@ add_filter('body_class', function ($classes) {
 
     $classes[] = 'tdt-category-framework';
     $classes[] = sanitize_html_class($config['body_class']);
+    $classes[] = 'tdt-category-framework-v151';
     return $classes;
 });
 
@@ -123,8 +179,10 @@ add_action('wp_enqueue_scripts', function () {
     }
 
     $css_rel  = 'assets/css/product-category-framework.css';
+    $css_151_rel = 'assets/css/product-category-framework-v151.css';
     $js_rel   = 'assets/js/product-category-framework.js';
     $css_path = THANHDUC_TOOLS_DIR . $css_rel;
+    $css_151_path = THANHDUC_TOOLS_DIR . $css_151_rel;
     $js_path  = THANHDUC_TOOLS_DIR . $js_rel;
 
     if (is_file($css_path)) {
@@ -133,6 +191,15 @@ add_action('wp_enqueue_scripts', function () {
             THANHDUC_TOOLS_URL . $css_rel,
             [],
             (string) filemtime($css_path)
+        );
+    }
+
+    if (is_file($css_151_path)) {
+        wp_enqueue_style(
+            'thanhduc-product-category-framework-v151',
+            THANHDUC_TOOLS_URL . $css_151_rel,
+            ['thanhduc-product-category-framework'],
+            (string) filemtime($css_151_path)
         );
     }
 
@@ -151,8 +218,9 @@ add_action('wp_enqueue_scripts', function () {
         }
 
         wp_localize_script('thanhduc-product-category-framework', 'ThanhDucCategoryUX', [
-            'slug'        => $config['slug'],
-            'quickLabels' => $labels,
+            'slug'            => $config['slug'],
+            'currentTermSlug' => $config['current_term_slug'] ?? '',
+            'quickLabels'     => $labels,
         ]);
     }
 }, 240);
@@ -193,6 +261,7 @@ add_action('woocommerce_before_shop_loop', function () {
     }
 
     $links = [];
+    $current_term_id = (int) ($config['current_term_id'] ?? 0);
 
     foreach ($config['quick_items'] as $item) {
         $term = thanhduc_category_framework_find_term($item['slugs'], $item['names']);
@@ -205,9 +274,17 @@ add_action('woocommerce_before_shop_loop', function () {
             continue;
         }
 
+        $is_active = $current_term_id === (int) $term->term_id ||
+            ($current_term_id > 0 && term_is_ancestor_of((int) $term->term_id, $current_term_id, 'product_cat'));
+
+        $class = 'tdt-category-chip' . ($is_active ? ' is-active' : '');
+        $aria_current = $is_active ? ' aria-current="page"' : '';
+
         $links[] = sprintf(
-            '<a class="tdt-category-chip" href="%s"><span class="tdt-category-chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.59 13.41 11 23H4v-7l9.59-9.59a2 2 0 0 1 2.82 0l4.18 4.18a2 2 0 0 1 0 2.82Z"></path><path d="M7.5 7.5h.01"></path></svg></span>%s</a>',
+            '<a class="%s" href="%s"%s><span class="tdt-category-chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.59 13.41 11 23H4v-7l9.59-9.59a2 2 0 0 1 2.82 0l4.18 4.18a2 2 0 0 1 0 2.82Z"></path><path d="M7.5 7.5h.01"></path></svg></span>%s</a>',
+            esc_attr($class),
             esc_url($url),
+            $aria_current,
             esc_html($item['label'])
         );
     }
@@ -234,6 +311,7 @@ add_action('woocommerce_before_shop_loop', function () {
     }
     echo '</div>';
     echo '<div class="tdt-category-toolbar__sort">';
+    echo '<span class="tdt-category-toolbar__sort-label">Sắp xếp:</span>';
     if (function_exists('woocommerce_catalog_ordering')) {
         woocommerce_catalog_ordering();
     }
