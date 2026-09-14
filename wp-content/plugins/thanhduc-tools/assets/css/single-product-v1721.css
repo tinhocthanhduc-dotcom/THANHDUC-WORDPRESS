@@ -119,3 +119,256 @@ body.tdt-single-product .product-summary .price-wrapper {
         transform: none !important;
     }
 }
+
+/* ==========================================================
+   v1.7.2.2 - Single Product Topbar / Breadcrumb polish
+   ========================================================== */
+
+/* Keep the product title bar below the sticky header and visually separated. */
+body.tdt-single-product #main {
+    padding-top: 8px !important;
+}
+
+body.tdt-single-product .product-page-title {
+    position: relative !important;
+    z-index: 8 !important;
+    width: 100% !important;
+    min-height: 52px !important;
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+    background: #fff !important;
+    border-top: 0 !important;
+    border-bottom: 1px solid #e6eaf0 !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .035) !important;
+    overflow: visible !important;
+}
+
+body.tdt-single-product .product-page-title .page-title-inner {
+    width: 100% !important;
+    max-width: 1120px !important;
+    min-height: 52px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 8px 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    overflow: visible !important;
+}
+
+body.tdt-single-product .product-page-title .page-title-inner > .flex-col {
+    display: flex !important;
+    align-items: center !important;
+}
+
+body.tdt-single-product .product-page-title .page-title-inner > .flex-grow {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+}
+
+/* Breadcrumb: stronger contrast and readable weight. */
+body.tdt-single-product .product-page-title .breadcrumbs,
+body.tdt-single-product .product-page-title .woocommerce-breadcrumb,
+body.tdt-single-product .woocommerce-breadcrumb,
+body.tdt-single-product nav.breadcrumbs {
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #64748b !important;
+    font-size: 12.5px !important;
+    font-weight: 650 !important;
+    line-height: 1.45 !important;
+    letter-spacing: .01em !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+}
+
+body.tdt-single-product .product-page-title .breadcrumbs a,
+body.tdt-single-product .product-page-title .woocommerce-breadcrumb a,
+body.tdt-single-product .woocommerce-breadcrumb a,
+body.tdt-single-product nav.breadcrumbs a {
+    color: #334155 !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    opacity: 1 !important;
+    transition: color .16s ease, background-color .16s ease;
+}
+
+body.tdt-single-product .product-page-title .breadcrumbs a:hover,
+body.tdt-single-product .product-page-title .woocommerce-breadcrumb a:hover,
+body.tdt-single-product .woocommerce-breadcrumb a:hover,
+body.tdt-single-product nav.breadcrumbs a:hover {
+    color: #e31b23 !important;
+}
+
+body.tdt-single-product .product-page-title .breadcrumbs .divider,
+body.tdt-single-product .product-page-title .breadcrumbs .delimiter,
+body.tdt-single-product .woocommerce-breadcrumb .delimiter,
+body.tdt-single-product .woocommerce-breadcrumb .divider {
+    margin-left: 7px !important;
+    margin-right: 7px !important;
+    color: #c0c8d2 !important;
+    opacity: 1 !important;
+}
+
+/* Previous / next product controls. */
+body.tdt-single-product .product-page-title .next-prev-thumbs,
+body.tdt-single-product .next-prev-thumbs,
+body.tdt-single-product .product-page-nav,
+body.tdt-single-product .nav-prev-next {
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    flex: 0 0 auto !important;
+    list-style: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+}
+
+body.tdt-single-product .next-prev-thumbs li,
+body.tdt-single-product .product-page-nav li {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body.tdt-single-product .next-prev-thumbs a,
+body.tdt-single-product .product-page-nav a,
+body.tdt-single-product .nav-prev-next a {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid #d6dde6 !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    color: #64748b !important;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, .045) !important;
+    text-decoration: none !important;
+    opacity: 1 !important;
+    transition: color .16s ease, border-color .16s ease, background-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+body.tdt-single-product .next-prev-thumbs a i,
+body.tdt-single-product .next-prev-thumbs a svg,
+body.tdt-single-product .product-page-nav a i,
+body.tdt-single-product .product-page-nav a svg {
+    color: currentColor !important;
+    opacity: 1 !important;
+}
+
+body.tdt-single-product .next-prev-thumbs a:hover,
+body.tdt-single-product .product-page-nav a:hover,
+body.tdt-single-product .nav-prev-next a:hover {
+    border-color: #e31b23 !important;
+    background: #fff5f5 !important;
+    color: #e31b23 !important;
+    box-shadow: 0 4px 10px rgba(227, 27, 35, .10) !important;
+    transform: translateY(-1px) !important;
+}
+
+body.tdt-single-product .next-prev-thumbs .nav-dropdown,
+body.tdt-single-product .next-prev-thumbs .product-small {
+    z-index: 30 !important;
+}
+
+/* Prevent clipping from wrappers around the sticky header/product bar. */
+body.tdt-single-product #wrapper,
+body.tdt-single-product #main,
+body.tdt-single-product .shop-container,
+body.tdt-single-product .product-container {
+    overflow: visible !important;
+}
+
+body.tdt-single-product .product-main {
+    padding-top: 2px !important;
+}
+
+@media (max-width: 849px) {
+    body.tdt-single-product #main {
+        padding-top: 5px !important;
+    }
+
+    body.tdt-single-product .product-page-title {
+        min-height: 46px !important;
+        margin-bottom: 8px !important;
+    }
+
+    body.tdt-single-product .product-page-title .page-title-inner {
+        max-width: 100% !important;
+        min-height: 46px !important;
+        padding: 7px 12px !important;
+        gap: 10px !important;
+    }
+
+    body.tdt-single-product .product-page-title .breadcrumbs,
+    body.tdt-single-product .product-page-title .woocommerce-breadcrumb,
+    body.tdt-single-product .woocommerce-breadcrumb,
+    body.tdt-single-product nav.breadcrumbs {
+        font-size: 11.5px !important;
+    }
+
+    body.tdt-single-product .next-prev-thumbs a,
+    body.tdt-single-product .product-page-nav a,
+    body.tdt-single-product .nav-prev-next a {
+        width: 30px !important;
+        height: 30px !important;
+        min-width: 30px !important;
+        min-height: 30px !important;
+    }
+}
+
+@media (max-width: 549px) {
+    body.tdt-single-product #main {
+        padding-top: 3px !important;
+    }
+
+    body.tdt-single-product .product-page-title {
+        min-height: 42px !important;
+        margin-bottom: 7px !important;
+        box-shadow: none !important;
+    }
+
+    body.tdt-single-product .product-page-title .page-title-inner {
+        min-height: 42px !important;
+        padding: 6px 10px !important;
+        gap: 7px !important;
+    }
+
+    body.tdt-single-product .product-page-title .breadcrumbs,
+    body.tdt-single-product .product-page-title .woocommerce-breadcrumb,
+    body.tdt-single-product .woocommerce-breadcrumb,
+    body.tdt-single-product nav.breadcrumbs {
+        max-width: calc(100vw - 92px) !important;
+        font-size: 11px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    body.tdt-single-product .next-prev-thumbs,
+    body.tdt-single-product .product-page-nav,
+    body.tdt-single-product .nav-prev-next {
+        gap: 5px !important;
+    }
+
+    body.tdt-single-product .next-prev-thumbs a,
+    body.tdt-single-product .product-page-nav a,
+    body.tdt-single-product .nav-prev-next a {
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        min-height: 28px !important;
+        box-shadow: none !important;
+    }
+}
