@@ -27,7 +27,11 @@ function thanhduc_step6p_hero_assets() {
     ];
 }
 
-add_action('init', function () {
+/**
+ * Conditional tags are reliable after WP has parsed the main query, so run on wp
+ * rather than init. This also guarantees the optimized hero exists before wp_head.
+ */
+add_action('wp', function () {
     if (!is_front_page() || get_transient('tdt_step6p_hero_webp_failed')) {
         return;
     }
