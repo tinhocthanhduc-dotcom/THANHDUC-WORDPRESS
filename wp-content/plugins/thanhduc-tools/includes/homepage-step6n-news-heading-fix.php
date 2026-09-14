@@ -19,7 +19,10 @@ add_action('wp_enqueue_scripts', function () {
         wp_enqueue_style(
             'thanhduc-homepage-step6n-news-heading-fix',
             THANHDUC_TOOLS_URL . $css_rel,
-            ['thanhduc-homepage-step6h-news-balance'],
+            [
+                'thanhduc-homepage-news-ui',
+                'thanhduc-homepage-step6g-rich-headings',
+            ],
             (string) filemtime($css_path)
         );
     }
