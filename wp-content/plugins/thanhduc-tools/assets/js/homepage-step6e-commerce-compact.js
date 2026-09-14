@@ -3,7 +3,6 @@
 
     var PRIMARY_COMPAT_KEY = 'MỰC IN TƯƠNG THÍCH GIÁ RẺ';
     var DUPLICATE_COMPAT_KEY = 'MỰC IN TƯƠNG THÍCH';
-    var MAX_VISIBLE_PRODUCTS = 4;
 
     var commerceKeys = {
         'MỰC IN CHÍNH HÃNG': true,
@@ -178,27 +177,16 @@
         }
     }
 
-    function compactGrid(grid) {
+    function showFullGrid(grid) {
         if (!grid) return;
-
-        /* A carousel is already one-row compact; hiding its cells can confuse Flickity. */
-        if (
-            grid.classList.contains('flickity-enabled') ||
-            grid.closest('.flickity-enabled')
-        ) {
-            return;
-        }
 
         grid.classList.add('tdt-home-commerce-grid');
 
         var products = directProductItems(grid);
-        products.forEach(function (product, index) {
-            product.classList.toggle('tdt-home-product-hidden', index >= MAX_VISIBLE_PRODUCTS);
-            if (index >= MAX_VISIBLE_PRODUCTS) {
-                product.setAttribute('aria-hidden', 'true');
-            } else {
-                product.removeAttribute('aria-hidden');
-            }
+        products.forEach(function (product) {
+            product.classList.remove('tdt-home-product-hidden');
+            product.removeAttribute('aria-hidden');
+            product.style.display = '';
         });
     }
 
@@ -228,7 +216,7 @@
             }
 
             if (gridInfo && gridInfo.grid) {
-                compactGrid(gridInfo.grid);
+                showFullGrid(gridInfo.grid);
             }
         });
     }
@@ -243,8 +231,6 @@
         run();
     }
 
-    /* Step 6B decorates headings on delayed passes. Run afterwards too so the
-     * final homepage state stays deterministic even with cached UX Builder markup. */
     window.setTimeout(run, 500);
     window.setTimeout(run, 1100);
     window.setTimeout(run, 1900);
