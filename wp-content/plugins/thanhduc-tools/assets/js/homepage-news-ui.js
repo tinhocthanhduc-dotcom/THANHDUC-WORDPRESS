@@ -93,7 +93,7 @@
         link.className = 'tdt-news-readmore';
         link.href = titleLink.href;
         link.setAttribute('aria-label', 'Đọc bài: ' + (titleLink.textContent || '').trim());
-        link.textContent = 'Đọc tiếp';
+        link.textContent = 'Đọc bài viết';
 
         inner.appendChild(link);
     }
@@ -147,6 +147,7 @@
         posts.forEach(function (post, index) {
             resetPostState(post);
 
+            /* Keep the approved homepage count: 1 lead story + 4 secondary stories. */
             if (index > 4) {
                 post.classList.add('tdt-news-card--hidden');
                 post.style.display = 'none';
