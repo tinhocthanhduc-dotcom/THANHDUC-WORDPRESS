@@ -26,6 +26,7 @@
 
     function directPostChildren(node) {
         if (!node || !node.children) return [];
+
         return Array.prototype.filter.call(node.children, function (child) {
             return child.classList && child.classList.contains('post-item');
         });
@@ -50,6 +51,7 @@
 
     function commonAncestor(a, b) {
         if (!a || !b) return null;
+
         var ancestors = [];
         var node = a;
 
@@ -77,28 +79,35 @@
             node = node.parentElement;
         }
 
-        var allPosts = document.querySelectorAll('.box-blog-post');
-        if (!allPosts.length) return null;
-        return commonAncestor(heading, allPosts[0]);
+        var posts = document.querySelectorAll('.box-blog-post');
+        if (!posts.length) return null;
+
+        return commonAncestor(heading, posts[0]);
     }
 
     function decorateReadMore(post) {
-        var box = post.querySelector('.box-blog-post');
         var inner = post.querySelector('.blog-post-inner');
         var titleLink = post.querySelector('.post-title a');
 
-        if (!box || !inner || !titleLink || inner.querySelector('.tdt-news-readmore')) return;
+        if (!inner || !titleLink) return;
+
+        var existing = inner.querySelector('.tdt-news-readmore');
+        if (existing) {
+            existing.href = titleLink.href;
+            existing.textContent = 'Đọc tiếp';
+            return;
+        }
 
         var link = document.createElement('a');
         link.className = 'tdt-news-readmore';
         link.href = titleLink.href;
         link.setAttribute('aria-label', 'Đọc bài: ' + (titleLink.textContent || '').trim());
-        link.textContent = 'Đọc bài viết';
+        link.textContent = 'Đọc tiếp';
 
         inner.appendChild(link);
     }
 
-    function resetPostState(post) {
+    function resetPost(post) {
         post.classList.remove(
             'tdt-news-card',
             'tdt-news-card--featured',
@@ -145,22 +154,15 @@
         }
 
         posts.forEach(function (post, index) {
-            resetPostState(post);
+            resetPost(post);
 
-            if (index > 4) {
+            if (index >= 4) {
                 post.classList.add('tdt-news-card--hidden');
                 post.style.display = 'none';
                 return;
             }
 
             post.classList.add('tdt-news-card');
-
-            if (index === 0) {
-                post.classList.add('tdt-news-card--featured');
-            } else {
-                post.classList.add('tdt-news-card--secondary');
-            }
-
             decorateReadMore(post);
         });
 
