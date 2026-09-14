@@ -1,108 +1,55 @@
-/* Step 6A: turn the homepage news/events block into an editorial section.
- * Scope is added by homepage-news-ui.js after identifying the existing
- * "TIN TỨC - SỰ KIỆN" UX Builder block. */
+/* ==========================================================
+   HOMEPAGE NEWS V2
+   4 equal cards aligned with product rhythm + benefits strip
+   ========================================================== */
 
 body.home .tdt-news-section {
-    margin-top: 32px !important;
-    margin-bottom: 28px !important;
+    width: 100% !important;
+    margin: 20px 0 18px !important;
+    padding: 0 !important;
 }
 
 body.home .tdt-news-title-wrap {
     width: min(1200px, calc(100vw - 30px)) !important;
     max-width: none !important;
-    margin: 0 auto 18px !important;
-    padding: 0 0 12px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 16px !important;
-    background: transparent !important;
-    border: 0 !important;
-    border-bottom: 1px solid #e7ecf2 !important;
-    box-shadow: none !important;
-}
-
-body.home .tdt-news-heading {
-    position: relative !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    width: auto !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 0 0 14px !important;
-    border: 0 !important;
-    background: transparent !important;
-    color: #102a4c !important;
-    font-size: 21px !important;
-    font-weight: 800 !important;
-    line-height: 1.2 !important;
-    letter-spacing: 0 !important;
-    text-transform: none !important;
-}
-
-body.home .tdt-news-heading::before {
-    content: "" !important;
-    position: absolute !important;
-    left: 0 !important;
-    top: 2px !important;
-    bottom: 2px !important;
-    width: 4px !important;
-    border-radius: 4px !important;
-    background: #e31b23 !important;
-}
-
-body.home .tdt-news-title-wrap::before,
-body.home .tdt-news-title-wrap::after,
-body.home .tdt-news-heading::after {
-    display: none !important;
-    content: none !important;
-}
-
-body.home .tdt-news-viewall,
-body.home .tdt-news-title-wrap a {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-height: 34px !important;
-    padding: 7px 12px !important;
-    border: 1px solid #dde4ec !important;
-    border-radius: 999px !important;
-    background: #fff !important;
-    color: #36506f !important;
-    font-size: 11px !important;
-    font-weight: 700 !important;
-    line-height: 1 !important;
-    text-decoration: none !important;
-    text-transform: none !important;
-    box-shadow: none !important;
-}
-
-body.home .tdt-news-viewall:hover,
-body.home .tdt-news-title-wrap a:hover {
-    border-color: #e31b23 !important;
-    color: #e31b23 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-bottom: 14px !important;
 }
 
 body.home .tdt-news-grid {
     width: min(1200px, calc(100vw - 30px)) !important;
     max-width: none !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
     margin: 0 auto !important;
     padding: 0 !important;
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 20px !important;
-    row-gap: 22px !important;
-    transform: none !important;
     left: auto !important;
+    transform: none !important;
 }
 
 body.home .tdt-news-grid > .tdt-news-card {
     width: auto !important;
     max-width: none !important;
+    min-width: 0 !important;
     flex: none !important;
     flex-basis: auto !important;
     margin: 0 !important;
     padding: 0 !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+}
+
+body.home .tdt-news-grid > .tdt-news-card--hidden {
+    display: none !important;
+}
+
+body.home .tdt-news-grid > .tdt-news-card--featured,
+body.home .tdt-news-grid > .tdt-news-card--secondary {
+    grid-column: auto !important;
+    grid-row: auto !important;
 }
 
 body.home .tdt-news-card > .col-inner {
@@ -117,25 +64,29 @@ body.home .tdt-news-card .box-blog-post {
     border: 1px solid #e5eaf0 !important;
     border-radius: 14px !important;
     background: #fff !important;
-    box-shadow: 0 8px 22px rgba(15, 39, 71, .06) !important;
+    box-shadow: 0 5px 18px rgba(15, 39, 71, .055) !important;
     transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease !important;
 }
 
 body.home .tdt-news-card .box-blog-post:hover {
-    transform: translateY(-3px) !important;
-    border-color: #d8e0e9 !important;
-    box-shadow: 0 13px 30px rgba(15, 39, 71, .10) !important;
+    transform: translateY(-2px) !important;
+    border-color: #d6dee8 !important;
+    box-shadow: 0 10px 26px rgba(15, 39, 71, .09) !important;
 }
 
 body.home .tdt-news-card .box-image {
     width: 100% !important;
+    flex: 0 0 auto !important;
     margin: 0 !important;
     overflow: hidden !important;
-    background: #f3f6f9 !important;
+    background: #f4f6f9 !important;
 }
 
 body.home .tdt-news-card .box-image .image-cover {
-    padding-top: 62.5% !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 56.25% !important;
     border-radius: 0 !important;
 }
 
@@ -143,21 +94,24 @@ body.home .tdt-news-card .box-image img {
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
-    transition: transform .3s ease !important;
+    object-position: center !important;
+    transition: transform .25s ease !important;
 }
 
 body.home .tdt-news-card .box-blog-post:hover .box-image img {
-    transform: scale(1.025) !important;
+    transform: scale(1.02) !important;
 }
 
 body.home .tdt-news-card .box-text {
     flex: 1 1 auto !important;
-    padding: 16px 17px 18px !important;
+    display: flex !important;
+    padding: 14px 15px 16px !important;
     background: #fff !important;
     text-align: left !important;
 }
 
 body.home .tdt-news-card .blog-post-inner {
+    width: 100% !important;
     height: 100% !important;
     display: flex !important;
     flex-direction: column !important;
@@ -165,20 +119,31 @@ body.home .tdt-news-card .blog-post-inner {
     text-align: left !important;
 }
 
-body.home .tdt-news-card .post-title {
+body.home .tdt-news-card .post-meta {
+    order: -1 !important;
     width: 100% !important;
     margin: 0 0 8px !important;
-    min-height: 44px !important;
-    color: #162a43 !important;
-    font-size: 16px !important;
+    color: #8793a5 !important;
+    font-size: 10.5px !important;
+    line-height: 1.35 !important;
+    text-align: left !important;
+}
+
+body.home .tdt-news-card .post-title {
+    width: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 0 8px !important;
+    display: block !important;
+    overflow: visible !important;
+    color: #122947 !important;
+    font-size: 15px !important;
     font-weight: 800 !important;
     line-height: 1.38 !important;
     text-align: left !important;
     text-transform: none !important;
-    display: -webkit-box !important;
-    -webkit-box-orient: vertical !important;
-    -webkit-line-clamp: 2 !important;
-    overflow: hidden !important;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: initial !important;
 }
 
 body.home .tdt-news-card .post-title a {
@@ -190,37 +155,28 @@ body.home .tdt-news-card .post-title a:hover {
     color: #e31b23 !important;
 }
 
-body.home .tdt-news-card .post-meta {
-    order: -1 !important;
-    margin: 0 0 8px !important;
-    color: #8492a6 !important;
-    font-size: 11px !important;
-    line-height: 1.3 !important;
+body.home .tdt-news-card .from_the_blog_excerpt {
+    width: 100% !important;
+    max-height: none !important;
+    margin: 0 0 13px !important;
+    display: block !important;
+    overflow: visible !important;
+    color: #637186 !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
     text-align: left !important;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: initial !important;
 }
 
 body.home .tdt-news-card .is-divider {
     display: none !important;
 }
 
-body.home .tdt-news-card .from_the_blog_excerpt {
-    width: 100% !important;
-    margin: 0 0 14px !important;
-    color: #5f6f82 !important;
-    font-size: 12.5px !important;
-    line-height: 1.55 !important;
-    text-align: left !important;
-    display: -webkit-box !important;
-    -webkit-box-orient: vertical !important;
-    -webkit-line-clamp: 3 !important;
-    overflow: hidden !important;
-}
-
 body.home .tdt-news-card .from_the_blog_comments {
-    margin: 0 0 10px !important;
-    color: #9aa6b4 !important;
+    margin: 0 0 8px !important;
+    color: #9aa5b3 !important;
     font-size: 10px !important;
-    text-align: left !important;
 }
 
 body.home .tdt-news-readmore {
@@ -245,44 +201,12 @@ body.home .tdt-news-readmore:hover::after {
     transform: translateX(3px) !important;
 }
 
-/* Editorial lead story: clearly different from a product card grid. */
-@media (min-width: 1024px) {
-    body.home .tdt-news-grid > .tdt-news-card--featured {
-        grid-column: span 2 !important;
-    }
+body.home .tdt-news-section + .tdt-benefits-strip {
+    margin-top: 0 !important;
+}
 
-    body.home .tdt-news-card--featured .box-blog-post {
-        display: grid !important;
-        grid-template-columns: 1.15fr .85fr !important;
-        min-height: 280px !important;
-    }
-
-    body.home .tdt-news-card--featured .box-image {
-        height: 100% !important;
-    }
-
-    body.home .tdt-news-card--featured .box-image .image-cover {
-        height: 100% !important;
-        min-height: 280px !important;
-        padding-top: 0 !important;
-    }
-
-    body.home .tdt-news-card--featured .box-text {
-        padding: 24px 24px 22px !important;
-    }
-
-    body.home .tdt-news-card--featured .post-title {
-        min-height: 0 !important;
-        margin-bottom: 12px !important;
-        font-size: 21px !important;
-        line-height: 1.32 !important;
-        -webkit-line-clamp: 3 !important;
-    }
-
-    body.home .tdt-news-card--featured .from_the_blog_excerpt {
-        font-size: 13.5px !important;
-        -webkit-line-clamp: 4 !important;
-    }
+body.home .tdt-benefits-strip {
+    margin-top: 0 !important;
 }
 
 @media (max-width: 1023px) {
@@ -295,16 +219,12 @@ body.home .tdt-news-readmore:hover::after {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 14px !important;
     }
-
-    body.home .tdt-news-grid > .tdt-news-card--featured {
-        grid-column: span 2 !important;
-    }
 }
 
 @media (max-width: 640px) {
     body.home .tdt-news-section {
-        margin-top: 22px !important;
-        margin-bottom: 20px !important;
+        margin-top: 16px !important;
+        margin-bottom: 14px !important;
     }
 
     body.home .tdt-news-title-wrap,
@@ -312,51 +232,24 @@ body.home .tdt-news-readmore:hover::after {
         width: calc(100vw - 20px) !important;
     }
 
-    body.home .tdt-news-title-wrap {
-        margin-bottom: 12px !important;
-        padding-bottom: 10px !important;
-    }
-
-    body.home .tdt-news-heading {
-        font-size: 17px !important;
-    }
-
-    body.home .tdt-news-title-wrap a {
-        min-height: 30px !important;
-        padding: 6px 9px !important;
-        font-size: 10px !important;
-    }
-
     body.home .tdt-news-grid {
         grid-template-columns: 1fr !important;
         gap: 12px !important;
     }
 
-    body.home .tdt-news-grid > .tdt-news-card--featured {
-        grid-column: span 1 !important;
+    body.home .tdt-news-card .box-image .image-cover {
+        padding-top: 52% !important;
     }
 
-    body.home .tdt-news-card .box-blog-post,
-    body.home .tdt-news-card--featured .box-blog-post {
-        display: flex !important;
-        flex-direction: column !important;
-        min-height: 0 !important;
+    body.home .tdt-news-card .box-text {
+        padding: 13px 14px 15px !important;
     }
 
-    body.home .tdt-news-card--featured .box-image .image-cover {
-        height: auto !important;
-        min-height: 0 !important;
-        padding-top: 62.5% !important;
+    body.home .tdt-news-card .post-title {
+        font-size: 14.5px !important;
     }
 
-    body.home .tdt-news-card .box-text,
-    body.home .tdt-news-card--featured .box-text {
-        padding: 14px 15px 16px !important;
-    }
-
-    body.home .tdt-news-card .post-title,
-    body.home .tdt-news-card--featured .post-title {
-        min-height: 0 !important;
-        font-size: 15px !important;
+    body.home .tdt-news-card .from_the_blog_excerpt {
+        font-size: 11.5px !important;
     }
 }
