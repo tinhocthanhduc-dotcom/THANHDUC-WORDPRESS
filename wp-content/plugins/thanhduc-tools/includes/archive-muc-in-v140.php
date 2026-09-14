@@ -1,6 +1,6 @@
 <?php
 /**
- * v1.4.3 - Product category UX for /muc-in/.
+ * v1.4.4 - Product category UX for /muc-in/.
  *
  * Scope is intentionally limited to the root "Mực in" product category.
  */
@@ -54,7 +54,7 @@ add_action('wp_enqueue_scripts', function () {
 }, 220);
 
 /**
- * The Mực in archive is now catalogue-first only.
+ * The Mực in archive is catalogue-first only.
  * Remove the taxonomy description entirely so the long article does not appear
  * either above or below the product grid.
  */
@@ -71,22 +71,27 @@ add_action('wp', function () {
 }, 20);
 
 /**
- * Visual heading approved for the Mực in archive. We use a div rather than a
- * second H1 because legacy category content already contains heading markup.
+ * Rich catalogue heading. The structure intentionally mirrors the visual rhythm
+ * already used by homepage Step 6G without reusing homepage-only selectors.
  */
 add_action('woocommerce_before_shop_loop', function () {
     if (!thanhduc_is_muc_in_archive()) {
         return;
     }
 
-    echo '<section class="tdt-muc-in-intro" aria-label="Danh mục mực in">';
+    echo '<section class="tdt-muc-in-intro tdt-muc-in-intro--rich" aria-label="Danh mục mực in">';
+    echo '<span class="tdt-muc-in-intro__hero-icon" aria-hidden="true">';
+    echo '<svg viewBox="0 0 24 24"><path d="M12 2s6 6.2 6 11a6 6 0 1 1-12 0c0-4.8 6-11 6-11Z"></path><path d="M9 14.5c.7 1.2 1.8 1.8 3.3 1.8"></path></svg>';
+    echo '</span>';
     echo '<div class="tdt-muc-in-intro__main">';
+    echo '<span class="tdt-muc-in-intro__eyebrow">Danh mục sản phẩm</span>';
     echo '<div class="tdt-muc-in-intro__title" role="heading" aria-level="1">Mực in</div>';
     echo '<span class="tdt-muc-in-intro__underline" aria-hidden="true"></span>';
+    echo '<div class="tdt-muc-in-intro__desc">Mực chính hãng &amp; tương thích · Chọn nhanh theo hãng và mã mực</div>';
     echo '</div>';
     echo '<div class="tdt-muc-in-intro__note">';
     echo '<span class="tdt-muc-in-intro__icon" aria-hidden="true">▣</span>';
-    echo '<span>Mực in chính hãng - Chất lượng cao<br>In sắc nét - Tiết kiệm chi phí</span>';
+    echo '<span class="tdt-muc-in-intro__note-text"><strong>Chọn đúng mã mực</strong><small>Hỗ trợ kiểm tra theo model máy</small></span>';
     echo '</div>';
     echo '</section>';
 }, 1);

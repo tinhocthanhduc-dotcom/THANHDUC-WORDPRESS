@@ -1,0 +1,473 @@
+/* v1.4.4 - richer heading + homepage-style product card proportions for /muc-in/. */
+
+/* Heading shell inspired by homepage Step 6G. */
+body.tdt-muc-in-v144 .tdt-muc-in-intro--rich {
+    position: relative !important;
+    isolation: isolate !important;
+    display: grid !important;
+    grid-template-columns: 72px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 18px !important;
+    width: 100% !important;
+    min-height: 104px !important;
+    margin: 0 0 14px !important;
+    padding: 14px 18px !important;
+    overflow: hidden !important;
+    border: 1px solid #e5ebf2 !important;
+    border-radius: 15px !important;
+    background: linear-gradient(90deg, #ffffff 0%, #ffffff 68%, #fff8f9 100%) !important;
+    box-shadow: 0 7px 22px rgba(15, 39, 71, .055) !important;
+}
+
+body.tdt-muc-in-v144 .tdt-muc-in-intro--rich::before {
+    content: "" !important;
+    position: absolute !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    right: -72px !important;
+    top: -92px !important;
+    width: 500px !important;
+    height: 210px !important;
+    border-radius: 50% !important;
+    background: radial-gradient(ellipse at center, rgba(227,27,35,.11) 0%, rgba(227,27,35,.055) 44%, rgba(227,27,35,0) 72%) !important;
+    transform: rotate(-10deg) !important;
+}
+
+body.tdt-muc-in-v144 .tdt-muc-in-intro--rich::after {
+    content: "" !important;
+    position: absolute !important;
+    z-index: 0 !important;
+    right: 250px !important;
+    top: 35px !important;
+    width: 68px !important;
+    height: 32px !important;
+    opacity: .32 !important;
+    background-image: radial-gradient(circle, rgba(227,27,35,.3) 1.35px, transparent 1.55px) !important;
+    background-size: 11px 11px !important;
+}
+
+body.tdt-muc-in-v144 .tdt-muc-in-intro--rich > * {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+body.tdt-muc-in-v144 .tdt-muc-in-intro__hero-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 68px !important;
+    height: 68px !important;
+    min-width: 68px !important;
+    border-radius: 16px !important;
+    background: linear-gradient(145deg, #fff2f3 0%, #ffe5e8 100%) !important;
+    color: #e31b23 !important;
+    box-shadow: inset 0 0 0 1px rgba(227,27,35,.045) !important;
+}
+
+body.tdt-muc-in-v144 .tdt-muc-in-intro__hero-icon svg {
+    width: 33px !important;
+    height: 33px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+}
+
+body.tdt-muc-in-v144 .tdt-muc-in-intro__main {
+    min-width: 0 !important;
+    padding: 2px 0 2px 20px !important;
+    border-left: 2px solid #ef3340 !important;
+}
+
+body.tdt-muc-in-v144 .tdt-muc-in-intro__eyebrow {
+    display: block !important;
+    margin: 0 0 4px !important;
+    color: #e31b23 !important;
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    letter-spacing: .065em !important;
+    text-transform: uppercase !important;
+}
+
+body.tdt-muc-in-v144 .tdt-muc-in-intro__title {
+    margin: 0 !important;
+    color: #102a4c !important;
+    font-size: 27px !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -.25px !important;
+}
+
+body.tdt-muc-in-v144 .tdt-muc-in-intro__underline {
+    display: none !important;
+}
+
+body.tdt-muc-in-v144 .tdt-muc-in-intro__desc {
+    display: block !important;
+    margin-top: 5px !important;
+    color: #617187 !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.35 !important;
+}
+
+body.tdt-muc-in-v144 .tdt-muc-in-intro__note {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-width: 230px !important;
+    margin: 0 !important;
+    padding: 10px 13px !important;
+    border: 1px solid #e2e7ed !important;
+    border-radius: 12px !important;
+    background: rgba(255,255,255,.82) !important;
+    color: #647184 !important;
+    box-shadow: 0 4px 12px rgba(15, 39, 71, .035) !important;
+    text-align: left !important;
+}
+
+body.tdt-muc-in-v144 .tdt-muc-in-intro__note-text {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+}
+
+body.tdt-muc-in-v144 .tdt-muc-in-intro__note strong {
+    color: #26364d !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+}
+
+body.tdt-muc-in-v144 .tdt-muc-in-intro__note small {
+    color: #788596 !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+}
+
+body.tdt-muc-in-v144 .tdt-muc-in-intro__icon--svg {
+    width: 38px !important;
+    height: 38px !important;
+    flex: 0 0 38px !important;
+    border-radius: 10px !important;
+    background: #fff1f2 !important;
+    color: #e31b23 !important;
+}
+
+body.tdt-muc-in-v144 .tdt-muc-in-intro__icon--svg svg {
+    width: 21px !important;
+    height: 21px !important;
+}
+
+/* Catalogue cards: copy the proven Step 6J geometry from homepage. */
+body.tdt-muc-in-v144 .products.row {
+    gap: 12px !important;
+}
+
+body.tdt-muc-in-v144 .products.row > .product-small,
+body.tdt-muc-in-v144 .products.row > .product,
+body.tdt-muc-in-v144 .products.row > .col {
+    display: flex !important;
+    align-self: stretch !important;
+}
+
+body.tdt-muc-in-v144 .product-small > .col-inner,
+body.tdt-muc-in-v144 .product > .col-inner,
+body.tdt-muc-in-v144 .products.row > .col > .col-inner {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+body.tdt-muc-in-v144 .product-small .box,
+body.tdt-muc-in-v144 .product .box {
+    height: 100% !important;
+    min-height: 100% !important;
+    border: 1px solid #e4e8ed !important;
+    border-radius: 10px !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .05) !important;
+}
+
+body.tdt-muc-in-v144 .product-small .box:hover,
+body.tdt-muc-in-v144 .product .box:hover {
+    transform: translateY(-2px) !important;
+    border-color: #d7dde5 !important;
+    box-shadow: 0 9px 22px rgba(15, 23, 42, .085) !important;
+}
+
+body.tdt-muc-in-v144 .product-small .box-image,
+body.tdt-muc-in-v144 .product .box-image {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 200px !important;
+    min-height: 200px !important;
+    max-height: 200px !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    padding: 12px 12px 7px !important;
+    overflow: hidden !important;
+    background: #fff !important;
+}
+
+body.tdt-muc-in-v144 .box-image > div,
+body.tdt-muc-in-v144 .box-image .image-fade_in_back,
+body.tdt-muc-in-v144 .box-image .image-none,
+body.tdt-muc-in-v144 .box-image > div > a,
+body.tdt-muc-in-v144 .box-image .image-fade_in_back > a,
+body.tdt-muc-in-v144 .box-image .image-none > a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+}
+
+body.tdt-muc-in-v144 .product-small .box-image img,
+body.tdt-muc-in-v144 .product .box-image img {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: 200px !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* Only one catalogue image is shown; Flatsome hover/back images are suppressed here. */
+body.tdt-muc-in-v144 .box-image img.tdt-archive-secondary-image,
+body.tdt-muc-in-v144 .box-image img.show-on-hover,
+body.tdt-muc-in-v144 .box-image img.back-image,
+body.tdt-muc-in-v144 .box-image .show-on-hover,
+body.tdt-muc-in-v144 .box-image .image-fade_in_back > a > img:nth-of-type(n+2) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+
+body.tdt-muc-in-v144 .product-small .box-text,
+body.tdt-muc-in-v144 .product .box-text {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    padding: 11px 13px 13px !important;
+}
+
+body.tdt-muc-in-v144 .product-small .product-title,
+body.tdt-muc-in-v144 .product-small .name,
+body.tdt-muc-in-v144 .product .product-title,
+body.tdt-muc-in-v144 .product .name {
+    display: -webkit-box !important;
+    min-height: 56px !important;
+    margin: 0 0 7px !important;
+    overflow: hidden !important;
+    color: #202633 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.42 !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 3 !important;
+}
+
+body.tdt-muc-in-v144 .product-small .price-wrapper,
+body.tdt-muc-in-v144 .product .price-wrapper {
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    min-height: 32px !important;
+    margin: auto 0 0 !important;
+}
+
+body.tdt-muc-in-v144 .product-small.tdt-product-no-price .price-wrapper,
+body.tdt-muc-in-v144 .product.tdt-product-no-price .price-wrapper {
+    display: flex !important;
+    min-height: 32px !important;
+    visibility: hidden !important;
+}
+
+body.tdt-muc-in-v144 .product-small .price,
+body.tdt-muc-in-v144 .product .price {
+    min-height: 22px !important;
+    color: #d71920 !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+}
+
+body.tdt-muc-in-v144 .product-small .add-to-cart-button,
+body.tdt-muc-in-v144 .product-small .box-text > .button,
+body.tdt-muc-in-v144 .product-small .box-text .button,
+body.tdt-muc-in-v144 .product .add-to-cart-button,
+body.tdt-muc-in-v144 .product .box-text > .button,
+body.tdt-muc-in-v144 .product .box-text .button {
+    width: 100% !important;
+    margin: 8px 0 0 !important;
+}
+
+body.tdt-muc-in-v144 .product-small .add-to-cart-button .button,
+body.tdt-muc-in-v144 .product-small .box-text > a.button,
+body.tdt-muc-in-v144 .product-small .box-text a.button,
+body.tdt-muc-in-v144 .product-small .box-text button.button,
+body.tdt-muc-in-v144 .product .add-to-cart-button .button,
+body.tdt-muc-in-v144 .product .box-text > a.button,
+body.tdt-muc-in-v144 .product .box-text a.button,
+body.tdt-muc-in-v144 .product .box-text button.button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 36px !important;
+    margin: 0 !important;
+    padding: 8px 10px !important;
+    border-radius: 7px !important;
+    white-space: normal !important;
+}
+
+@media (max-width: 1024px) and (min-width: 850px) {
+    body.tdt-muc-in-v144 .tdt-muc-in-intro--rich {
+        grid-template-columns: 62px minmax(0, 1fr) auto !important;
+        gap: 14px !important;
+        min-height: 94px !important;
+        padding: 12px 14px !important;
+    }
+
+    body.tdt-muc-in-v144 .tdt-muc-in-intro__hero-icon {
+        width: 58px !important;
+        height: 58px !important;
+        min-width: 58px !important;
+    }
+
+    body.tdt-muc-in-v144 .tdt-muc-in-intro__hero-icon svg {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    body.tdt-muc-in-v144 .tdt-muc-in-intro__title {
+        font-size: 22px !important;
+    }
+
+    body.tdt-muc-in-v144 .tdt-muc-in-intro__note {
+        min-width: 205px !important;
+    }
+
+    body.tdt-muc-in-v144 .product-small .box-image,
+    body.tdt-muc-in-v144 .product .box-image,
+    body.tdt-muc-in-v144 .product-small .box-image img,
+    body.tdt-muc-in-v144 .product .box-image img {
+        height: 185px !important;
+        min-height: 185px !important;
+        max-height: 185px !important;
+    }
+}
+
+@media (max-width: 849px) {
+    body.tdt-muc-in-v144 .tdt-muc-in-intro--rich {
+        grid-template-columns: 52px minmax(0, 1fr) !important;
+        gap: 10px !important;
+        min-height: 84px !important;
+        padding: 10px 11px !important;
+        border-radius: 12px !important;
+    }
+
+    body.tdt-muc-in-v144 .tdt-muc-in-intro--rich::after {
+        display: none !important;
+    }
+
+    body.tdt-muc-in-v144 .tdt-muc-in-intro__hero-icon {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        border-radius: 12px !important;
+    }
+
+    body.tdt-muc-in-v144 .tdt-muc-in-intro__hero-icon svg {
+        width: 24px !important;
+        height: 24px !important;
+    }
+
+    body.tdt-muc-in-v144 .tdt-muc-in-intro__main {
+        padding-left: 10px !important;
+    }
+
+    body.tdt-muc-in-v144 .tdt-muc-in-intro__eyebrow {
+        font-size: 8px !important;
+        margin-bottom: 3px !important;
+    }
+
+    body.tdt-muc-in-v144 .tdt-muc-in-intro__title {
+        font-size: 18px !important;
+    }
+
+    body.tdt-muc-in-v144 .tdt-muc-in-intro__desc {
+        max-width: 235px !important;
+        overflow: hidden !important;
+        font-size: 10px !important;
+        line-height: 1.25 !important;
+        white-space: nowrap !important;
+        text-overflow: ellipsis !important;
+    }
+
+    body.tdt-muc-in-v144 .tdt-muc-in-intro__note {
+        display: none !important;
+    }
+
+    body.tdt-muc-in-v144 .products.row {
+        gap: 9px !important;
+    }
+
+    body.tdt-muc-in-v144 .product-small .box-image,
+    body.tdt-muc-in-v144 .product .box-image,
+    body.tdt-muc-in-v144 .product-small .box-image img,
+    body.tdt-muc-in-v144 .product .box-image img {
+        height: 150px !important;
+        min-height: 150px !important;
+        max-height: 150px !important;
+    }
+
+    body.tdt-muc-in-v144 .product-small .box-image,
+    body.tdt-muc-in-v144 .product .box-image {
+        padding: 9px 8px 5px !important;
+    }
+
+    body.tdt-muc-in-v144 .product-small .box-text,
+    body.tdt-muc-in-v144 .product .box-text {
+        padding: 9px 9px 10px !important;
+    }
+
+    body.tdt-muc-in-v144 .product-small .product-title,
+    body.tdt-muc-in-v144 .product-small .name,
+    body.tdt-muc-in-v144 .product .product-title,
+    body.tdt-muc-in-v144 .product .name {
+        min-height: 50px !important;
+        font-size: 12px !important;
+        -webkit-line-clamp: 3 !important;
+    }
+
+    body.tdt-muc-in-v144 .product-small .price-wrapper,
+    body.tdt-muc-in-v144 .product .price-wrapper,
+    body.tdt-muc-in-v144 .product-small.tdt-product-no-price .price-wrapper,
+    body.tdt-muc-in-v144 .product.tdt-product-no-price .price-wrapper {
+        min-height: 30px !important;
+    }
+
+    body.tdt-muc-in-v144 .product-small .price,
+    body.tdt-muc-in-v144 .product .price {
+        font-size: 13.5px !important;
+    }
+
+    body.tdt-muc-in-v144 .product-small .box-text a.button,
+    body.tdt-muc-in-v144 .product .box-text a.button {
+        min-height: 34px !important;
+        padding: 7px 8px !important;
+        font-size: 10.5px !important;
+    }
+}
