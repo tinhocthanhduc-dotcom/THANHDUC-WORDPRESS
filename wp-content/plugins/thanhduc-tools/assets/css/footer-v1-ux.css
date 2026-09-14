@@ -1,0 +1,322 @@
+/* Step 5B: UX/UI refinement for Thanh Duc Footer V1 */
+
+.tdt-site-footer__inner,
+.tdt-site-footer__bottom-inner {
+    width: min(1200px, calc(100vw - 30px));
+}
+
+.tdt-site-footer__inner {
+    padding: 30px 0 22px;
+}
+
+.tdt-site-footer__top {
+    grid-template-columns: 1.28fr .72fr .72fr 1fr;
+    gap: 26px;
+}
+
+.tdt-site-footer__brand {
+    padding-right: 20px;
+}
+
+.tdt-site-footer__logo {
+    max-width: 230px;
+    min-height: 62px;
+    margin-bottom: 14px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.12);
+}
+
+.tdt-site-footer__logo img {
+    max-height: 54px;
+}
+
+.tdt-site-footer__brand h2 {
+    margin-bottom: 16px;
+    padding-bottom: 11px;
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.tdt-site-footer__brand h2::after,
+.tdt-site-footer__column h3::after,
+.tdt-site-footer__contact > h3::after {
+    width: 34px;
+    height: 2px;
+}
+
+.tdt-site-footer__info {
+    gap: 9px;
+}
+
+.tdt-site-footer__info li,
+.tdt-site-footer__service-area {
+    gap: 9px;
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+.tdt-site-footer__info-icon {
+    flex-basis: 20px;
+}
+
+.tdt-site-footer__info-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.tdt-site-footer__slogan {
+    display: none;
+}
+
+.tdt-site-footer__column h3,
+.tdt-site-footer__contact > h3 {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    font-size: 16px;
+}
+
+.tdt-site-footer__column a {
+    min-height: 40px;
+    font-size: 13px;
+}
+
+.tdt-site-footer__column a > svg {
+    width: 14px;
+    height: 14px;
+    flex-basis: 14px;
+}
+
+.tdt-site-footer__call,
+.tdt-site-footer__zalo {
+    grid-template-columns: 40px 1fr 18px;
+    gap: 10px;
+    min-height: 60px;
+    margin-bottom: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+}
+
+.tdt-site-footer__contact-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+}
+
+.tdt-site-footer__call strong {
+    font-size: 17px;
+}
+
+.tdt-site-footer__zalo strong {
+    font-size: 14px;
+}
+
+.tdt-site-footer__call small {
+    font-size: 10.5px;
+}
+
+.tdt-site-footer__service-area {
+    margin-top: 10px;
+}
+
+.tdt-site-footer__service-area strong {
+    font-size: 12.5px;
+}
+
+.tdt-site-footer__service-area small {
+    font-size: 10px;
+}
+
+.tdt-site-footer__lower {
+    grid-template-columns: 1.18fr .82fr;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.tdt-site-footer__map-card,
+.tdt-site-footer__social-card {
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.13);
+}
+
+.tdt-site-footer__map-card {
+    grid-template-columns: 1.45fr .75fr;
+    min-height: 150px;
+}
+
+.tdt-site-footer__map,
+.tdt-site-footer__map iframe {
+    min-height: 150px;
+}
+
+.tdt-site-footer__map-copy,
+.tdt-site-footer__social-card {
+    padding: 18px;
+}
+
+.tdt-site-footer__map-copy h3,
+.tdt-site-footer__social-card h3 {
+    margin-bottom: 7px;
+    font-size: 15px;
+}
+
+.tdt-site-footer__map-copy p,
+.tdt-site-footer__social-card p {
+    margin-bottom: 11px;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.tdt-site-footer__map-copy a {
+    min-height: 38px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 11.5px;
+}
+
+.tdt-site-footer__social-grid {
+    gap: 9px;
+}
+
+.tdt-site-footer__social-grid > a {
+    min-height: 62px;
+    padding: 9px 10px;
+    border-radius: 9px;
+}
+
+.tdt-site-footer__social-icon {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+}
+
+.tdt-site-footer__social-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.tdt-site-footer__social-grid strong {
+    font-size: 11.5px;
+}
+
+.tdt-site-footer__social-grid small {
+    font-size: 9.5px;
+}
+
+.tdt-site-footer__bottom-inner {
+    min-height: 48px;
+    font-size: 11px;
+}
+
+.tdt-site-footer__bottom nav a {
+    padding: 0 11px;
+}
+
+@media (max-width: 1024px) {
+    .tdt-site-footer__top {
+        grid-template-columns: 1.2fr .8fr .8fr;
+        gap: 22px;
+    }
+
+    .tdt-site-footer__contact {
+        grid-column: 1 / -1;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+    }
+
+    .tdt-site-footer__call,
+    .tdt-site-footer__zalo,
+    .tdt-site-footer__service-area {
+        min-height: 62px;
+    }
+
+    .tdt-site-footer__lower {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tdt-site-footer__map-card {
+        grid-template-columns: 1.2fr .8fr;
+    }
+
+    .tdt-site-footer__social-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 849px) {
+    .tdt-site-footer__inner,
+    .tdt-site-footer__bottom-inner {
+        width: min(100%, calc(100vw - 24px));
+    }
+
+    .tdt-site-footer__inner {
+        padding: 24px 0 18px;
+    }
+
+    .tdt-site-footer__top {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 16px;
+    }
+
+    .tdt-site-footer__brand {
+        grid-column: 1 / -1;
+        padding-right: 0;
+        padding-bottom: 18px;
+    }
+
+    .tdt-site-footer__contact {
+        grid-template-columns: 1fr;
+    }
+
+    .tdt-site-footer__lower {
+        grid-template-columns: 1fr;
+        margin-top: 18px;
+    }
+
+    .tdt-site-footer__map-card {
+        grid-template-columns: 1fr;
+    }
+
+    .tdt-site-footer__map,
+    .tdt-site-footer__map iframe {
+        min-height: 180px;
+    }
+
+    .tdt-site-footer__social-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tdt-site-footer__bottom-inner {
+        min-height: auto;
+        padding: 14px 0;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 520px) {
+    .tdt-site-footer__top {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .tdt-site-footer__logo {
+        max-width: 210px;
+    }
+
+    .tdt-site-footer__brand h2 {
+        font-size: 14px;
+    }
+
+    .tdt-site-footer__column {
+        padding-bottom: 0;
+    }
+
+    .tdt-site-footer__social-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tdt-site-footer__map-copy,
+    .tdt-site-footer__social-card {
+        padding: 15px;
+    }
+}
