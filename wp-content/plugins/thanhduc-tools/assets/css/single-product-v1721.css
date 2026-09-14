@@ -1,0 +1,121 @@
+/* v1.7.2.1 - Single product title cleanup + tighter gallery proportion. */
+
+/* Product title: uppercase, no decorative red underline. */
+body.tdt-single-product .product-info .product-title,
+body.tdt-single-product .product-summary .product-title,
+body.tdt-single-product h1.product-title,
+body.tdt-single-product h1.product_title {
+    margin-bottom: 8px !important;
+    padding-bottom: 0 !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+    text-transform: uppercase !important;
+    font-size: clamp(21px, 1.75vw, 25px) !important;
+    line-height: 1.18 !important;
+    letter-spacing: .005em !important;
+}
+
+body.tdt-single-product .product-info .product-title::after,
+body.tdt-single-product .product-summary .product-title::after,
+body.tdt-single-product h1.product-title::after,
+body.tdt-single-product h1.product_title::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Flatsome's divider is the red line below the title. */
+body.tdt-single-product .product-info .is-divider,
+body.tdt-single-product .product-summary .is-divider,
+body.tdt-single-product .summary .is-divider {
+    display: none !important;
+}
+
+/* Tighter desktop hero: give buying information more width. */
+body.tdt-single-product .product-main > .row,
+body.tdt-single-product .product-main .row.content-row,
+body.tdt-single-product .tdt-sp-content-nav,
+body.tdt-single-product .product-footer {
+    max-width: 1120px !important;
+}
+
+@media (min-width: 850px) {
+    body.tdt-single-product .product-main .row.content-row > .product-gallery {
+        flex-basis: 42% !important;
+        max-width: 42% !important;
+    }
+
+    body.tdt-single-product .product-main .row.content-row > .product-info,
+    body.tdt-single-product .product-main .row.content-row > .product-summary {
+        flex-basis: 58% !important;
+        max-width: 58% !important;
+    }
+
+    /* Ink/toner packaging is usually tall and narrow, so avoid wasting gallery width. */
+    body.tdt-single-product.tdt-single-profile-ink .product-main .row.content-row > .product-gallery {
+        flex-basis: 38% !important;
+        max-width: 38% !important;
+    }
+
+    body.tdt-single-product.tdt-single-profile-ink .product-main .row.content-row > .product-info,
+    body.tdt-single-product.tdt-single-profile-ink .product-main .row.content-row > .product-summary {
+        flex-basis: 62% !important;
+        max-width: 62% !important;
+    }
+}
+
+/* Ink gallery: smaller visual footprint, no transform-based scaling. */
+body.tdt-single-product.tdt-single-profile-ink .product-gallery {
+    padding: 14px 14px 12px !important;
+}
+
+body.tdt-single-product.tdt-single-profile-ink .product-gallery .woocommerce-product-gallery__image,
+body.tdt-single-product.tdt-single-profile-ink .product-gallery .product-gallery-slider .slide,
+body.tdt-single-product.tdt-single-profile-ink .product-gallery .flickity-slider > div {
+    min-height: 305px !important;
+}
+
+body.tdt-single-product.tdt-single-profile-ink .product-gallery img.wp-post-image,
+body.tdt-single-product.tdt-single-profile-ink .product-gallery .woocommerce-product-gallery__image img,
+body.tdt-single-product.tdt-single-profile-ink .product-gallery .product-gallery-slider img,
+body.tdt-single-product.tdt-single-profile-ink .product-gallery .product-gallery-slider .slide:first-child img {
+    width: auto !important;
+    height: auto !important;
+    max-width: 92% !important;
+    max-height: 285px !important;
+    transform: none !important;
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+/* Keep the right column compact after removing the title divider. */
+body.tdt-single-product .product-info,
+body.tdt-single-product .product-summary {
+    padding-top: 17px !important;
+}
+
+body.tdt-single-product .product-info .price-wrapper,
+body.tdt-single-product .product-summary .price-wrapper {
+    margin-top: 0 !important;
+    margin-bottom: 8px !important;
+}
+
+@media (max-width: 849px) {
+    body.tdt-single-product .product-main > .row,
+    body.tdt-single-product .product-main .row.content-row,
+    body.tdt-single-product .product-footer {
+        max-width: 100% !important;
+    }
+
+    body.tdt-single-product.tdt-single-profile-ink .product-gallery .woocommerce-product-gallery__image,
+    body.tdt-single-product.tdt-single-profile-ink .product-gallery .product-gallery-slider .slide,
+    body.tdt-single-product.tdt-single-profile-ink .product-gallery .flickity-slider > div {
+        min-height: 245px !important;
+    }
+
+    body.tdt-single-product.tdt-single-profile-ink .product-gallery img.wp-post-image,
+    body.tdt-single-product.tdt-single-profile-ink .product-gallery .woocommerce-product-gallery__image img,
+    body.tdt-single-product.tdt-single-profile-ink .product-gallery .product-gallery-slider img {
+        max-height: 230px !important;
+        transform: none !important;
+    }
+}
