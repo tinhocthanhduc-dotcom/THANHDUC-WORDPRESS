@@ -12,6 +12,10 @@
         'MÁY SCAN': 'Máy scan'
     };
 
+    var viewAllUrls = {
+        'MÁY SCAN': '/may-scan-tai-lieu/'
+    };
+
     function normalizeText(value) {
         return (value || '')
             .replace(/[–—]/g, '-')
@@ -43,7 +47,7 @@
         return titleBar.closest('.section-title-container') || titleBar.parentElement;
     }
 
-    function decorateViewAll(scope) {
+    function decorateViewAll(scope, key) {
         if (!scope) return;
 
         var links = scope.querySelectorAll('a');
@@ -51,6 +55,10 @@
             var text = normalizeText(links[i].textContent);
             if (text.indexOf('XEM THÊM') !== -1) {
                 links[i].classList.add('tdt-product-viewall');
+
+                if (viewAllUrls[key]) {
+                    links[i].setAttribute('href', viewAllUrls[key]);
+                }
             }
         }
     }
@@ -72,7 +80,7 @@
 
             if (titleBar) {
                 titleBar.classList.add('tdt-product-titlebar');
-                decorateViewAll(titleBar);
+                decorateViewAll(titleBar, key);
             }
 
             if (container) {
@@ -80,7 +88,7 @@
                 if (index === 0) {
                     container.classList.add('tdt-product-title-container--first');
                 }
-                decorateViewAll(container);
+                decorateViewAll(container, key);
             }
         });
 
