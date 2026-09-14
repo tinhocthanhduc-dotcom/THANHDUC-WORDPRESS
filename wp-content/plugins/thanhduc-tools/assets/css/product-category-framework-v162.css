@@ -1,0 +1,146 @@
+/* Thanh Duc Tools v1.6.2
+ * Category sizing for Mực in descendants + remaining catalogue roots.
+ * Root /muc-in/ is intentionally excluded and remains on v1.4.6.
+ */
+
+/* Mực-related category cards: compact but still image-first. */
+body.tdt-cat-muc-inkviet .product-small .box-image,
+body.tdt-cat-muc-inkviet li.product .box-image,
+body.tdt-cat-muc-inkmax .product-small .box-image,
+body.tdt-cat-muc-inkmax li.product .box-image,
+body.tdt-cat-muc-chinh-hang .product-small .box-image,
+body.tdt-cat-muc-chinh-hang li.product .box-image,
+body.tdt-cat-muc-gia-re .product-small .box-image,
+body.tdt-cat-muc-gia-re li.product .box-image,
+body.tdt-cat-muc-nap-chai .product-small .box-image,
+body.tdt-cat-muc-nap-chai li.product .box-image,
+body.tdt-cat-muc-thuong-hieu .product-small .box-image,
+body.tdt-cat-muc-thuong-hieu li.product .box-image {
+    height: 190px !important;
+    min-height: 190px !important;
+}
+
+body.tdt-cat-muc-inkviet .product-small .box-image img,
+body.tdt-cat-muc-inkviet li.product .box-image img,
+body.tdt-cat-muc-inkmax .product-small .box-image img,
+body.tdt-cat-muc-inkmax li.product .box-image img,
+body.tdt-cat-muc-chinh-hang .product-small .box-image img,
+body.tdt-cat-muc-chinh-hang li.product .box-image img,
+body.tdt-cat-muc-gia-re .product-small .box-image img,
+body.tdt-cat-muc-gia-re li.product .box-image img,
+body.tdt-cat-muc-nap-chai .product-small .box-image img,
+body.tdt-cat-muc-nap-chai li.product .box-image img,
+body.tdt-cat-muc-thuong-hieu .product-small .box-image img,
+body.tdt-cat-muc-thuong-hieu li.product .box-image img {
+    max-height: 166px !important;
+    max-width: 90% !important;
+}
+
+/* Paper / office supplies stay compact. */
+body.tdt-cat-giay-vpp .product-small .box-image,
+body.tdt-cat-giay-vpp li.product .box-image,
+body.tdt-cat-thiet-bi-tin-hoc .product-small .box-image,
+body.tdt-cat-thiet-bi-tin-hoc li.product .box-image {
+    height: 185px !important;
+    min-height: 185px !important;
+}
+
+body.tdt-cat-giay-vpp .product-small .box-image img,
+body.tdt-cat-giay-vpp li.product .box-image img,
+body.tdt-cat-thiet-bi-tin-hoc .product-small .box-image img,
+body.tdt-cat-thiet-bi-tin-hoc li.product .box-image img {
+    max-height: 160px !important;
+    max-width: 90% !important;
+}
+
+/* Large-format and card printers need more vertical breathing room. */
+body.tdt-cat-may-in-a0 .product-small .box-image,
+body.tdt-cat-may-in-a0 li.product .box-image,
+body.tdt-cat-may-in-the-nhua .product-small .box-image,
+body.tdt-cat-may-in-the-nhua li.product .box-image {
+    height: 220px !important;
+    min-height: 220px !important;
+}
+
+body.tdt-cat-may-in-a0 .product-small .box-image img,
+body.tdt-cat-may-in-a0 li.product .box-image img,
+body.tdt-cat-may-in-the-nhua .product-small .box-image img,
+body.tdt-cat-may-in-the-nhua li.product .box-image img {
+    max-height: 195px !important;
+    max-width: 92% !important;
+}
+
+/* Keep long brand/category names legible without blowing up card height. */
+body.tdt-category-framework-v151.tdt-cat-muc-chinh-hang .product-small .product-title,
+body.tdt-category-framework-v151.tdt-cat-muc-chinh-hang .product-small .name,
+body.tdt-category-framework-v151.tdt-cat-muc-gia-re .product-small .product-title,
+body.tdt-category-framework-v151.tdt-cat-muc-gia-re .product-small .name,
+body.tdt-category-framework-v151.tdt-cat-muc-thuong-hieu .product-small .product-title,
+body.tdt-category-framework-v151.tdt-cat-muc-thuong-hieu .product-small .name {
+    min-height: 42px !important;
+}
+
+/* Archive descriptions on child categories are useful for SEO; make them readable. */
+body.tdt-category-framework .term-description,
+body.tdt-category-framework .woocommerce-products-header__description {
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 14px;
+    line-height: 1.72;
+    color: #374151;
+}
+
+body.tdt-category-framework .term-description h2,
+body.tdt-category-framework .woocommerce-products-header__description h2 {
+    margin-top: 24px;
+    margin-bottom: 10px;
+    font-size: 22px;
+    line-height: 1.3;
+    color: #111827;
+}
+
+body.tdt-category-framework .term-description h3,
+body.tdt-category-framework .woocommerce-products-header__description h3 {
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-size: 18px;
+    line-height: 1.35;
+    color: #1f2937;
+}
+
+@media (max-width: 767px) {
+    body.tdt-cat-muc-inkviet .product-small .box-image,
+    body.tdt-cat-muc-inkviet li.product .box-image,
+    body.tdt-cat-muc-inkmax .product-small .box-image,
+    body.tdt-cat-muc-inkmax li.product .box-image,
+    body.tdt-cat-muc-chinh-hang .product-small .box-image,
+    body.tdt-cat-muc-chinh-hang li.product .box-image,
+    body.tdt-cat-muc-gia-re .product-small .box-image,
+    body.tdt-cat-muc-gia-re li.product .box-image,
+    body.tdt-cat-muc-nap-chai .product-small .box-image,
+    body.tdt-cat-muc-nap-chai li.product .box-image,
+    body.tdt-cat-muc-thuong-hieu .product-small .box-image,
+    body.tdt-cat-muc-thuong-hieu li.product .box-image,
+    body.tdt-cat-giay-vpp .product-small .box-image,
+    body.tdt-cat-giay-vpp li.product .box-image,
+    body.tdt-cat-thiet-bi-tin-hoc .product-small .box-image,
+    body.tdt-cat-thiet-bi-tin-hoc li.product .box-image {
+        height: 150px !important;
+        min-height: 150px !important;
+    }
+
+    body.tdt-cat-may-in-a0 .product-small .box-image,
+    body.tdt-cat-may-in-a0 li.product .box-image,
+    body.tdt-cat-may-in-the-nhua .product-small .box-image,
+    body.tdt-cat-may-in-the-nhua li.product .box-image {
+        height: 165px !important;
+        min-height: 165px !important;
+    }
+
+    body.tdt-category-framework .term-description,
+    body.tdt-category-framework .woocommerce-products-header__description {
+        font-size: 13.5px;
+        line-height: 1.65;
+    }
+}
