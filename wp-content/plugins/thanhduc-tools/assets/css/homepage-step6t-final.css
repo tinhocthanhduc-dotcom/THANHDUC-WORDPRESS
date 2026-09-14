@@ -34,3 +34,21 @@ body.home .add-to-cart-button .button.primary:hover {
     background: #c9151b !important;
     color: #fff !important;
 }
+
+/* News metadata was too pale at 10.5px. */
+body.home .tdt-news-card .post-meta,
+body.home .tdt-news-card .td-home-post-view,
+body.home .tdt-news-card .td-home-view-number {
+    color: #637186 !important;
+}
+
+/* Desktop header contact numbers and current menu item: WCAG AA contrast. */
+body.home .header-wrapper p.thin-font > span > strong > span,
+body.home .header-wrapper .header-inner p > span > strong > span {
+    color: #e31b23 !important;
+}
+
+body.home .header-wrapper .nav > li.current-menu-item > a,
+body.home .header-wrapper #menu-item-49 > a {
+    color: #c9151b !important;
+}
