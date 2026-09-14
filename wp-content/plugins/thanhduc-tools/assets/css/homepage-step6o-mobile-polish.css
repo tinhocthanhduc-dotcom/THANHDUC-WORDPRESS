@@ -1,0 +1,128 @@
+/* Step 6O: mobile polish based on 375 / 390 / 430px production audit. */
+
+@media (max-width: 640px) {
+    /* News heading: keep the CTA on the right instead of letting Flatsome's title markup wrap it below. */
+    body.home .tdt-news-title-wrap.tdt-rich-heading {
+        position: relative !important;
+        grid-template-columns: 44px minmax(0, 1fr) !important;
+        gap: 8px !important;
+        min-height: 82px !important;
+        padding: 9px 96px 9px 10px !important;
+    }
+
+    body.home .tdt-news-title-wrap.tdt-rich-heading .section-title,
+    body.home .tdt-news-title-wrap.tdt-rich-heading .title-wrapper {
+        position: static !important;
+        width: auto !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    body.home .tdt-news-title-wrap.tdt-rich-heading .section-title > b,
+    body.home .tdt-news-title-wrap.tdt-rich-heading .section-title::before,
+    body.home .tdt-news-title-wrap.tdt-rich-heading .section-title::after {
+        display: none !important;
+        content: none !important;
+    }
+
+    body.home .tdt-news-title-wrap.tdt-rich-heading > .tdt-heading-icon {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        border-radius: 11px !important;
+    }
+
+    body.home .tdt-news-title-wrap.tdt-rich-heading > .tdt-heading-icon svg {
+        width: 22px !important;
+        height: 22px !important;
+    }
+
+    body.home .tdt-news-title-wrap.tdt-rich-heading .tdt-news-heading {
+        grid-column: 2 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 0 0 9px !important;
+        font-size: 15.5px !important;
+        line-height: 1.18 !important;
+    }
+
+    body.home .tdt-news-title-wrap.tdt-rich-heading .tdt-news-heading::before {
+        margin-bottom: 3px !important;
+        font-size: 7.8px !important;
+        line-height: 1.1 !important;
+    }
+
+    body.home .tdt-news-title-wrap.tdt-rich-heading .tdt-news-heading::after {
+        max-width: 100% !important;
+        margin-top: 3px !important;
+        overflow: hidden !important;
+        font-size: 9px !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+        text-overflow: ellipsis !important;
+    }
+
+    body.home .tdt-news-title-wrap.tdt-rich-heading .tdt-news-viewall,
+    body.home .tdt-news-title-wrap.tdt-rich-heading a.tdt-rich-heading__more {
+        position: absolute !important;
+        z-index: 6 !important;
+        top: 50% !important;
+        right: 10px !important;
+        left: auto !important;
+        bottom: auto !important;
+        transform: translateY(-50%) !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-width: 76px !important;
+        min-height: 34px !important;
+        margin: 0 !important;
+        padding: 7px 9px !important;
+        border-radius: 9px !important;
+        font-size: 9.5px !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+        box-shadow: none !important;
+    }
+
+    body.home .tdt-news-title-wrap.tdt-rich-heading .tdt-news-viewall:hover,
+    body.home .tdt-news-title-wrap.tdt-rich-heading a.tdt-rich-heading__more:hover {
+        transform: translateY(-50%) !important;
+    }
+
+    /* Keep two-column product cards readable without changing the catalogue density. */
+    body.home .product-small .product-title,
+    body.home .product-small .name {
+        font-size: 12.25px !important;
+        line-height: 1.38 !important;
+    }
+
+    body.home .product-small .price {
+        font-size: 15px !important;
+    }
+
+    /* Compact benefit cards slightly on phones so the footer appears sooner. */
+    body.home .tdt-benefit {
+        min-height: 70px !important;
+    }
+}
+
+@media (max-width: 390px) {
+    body.home .tdt-news-title-wrap.tdt-rich-heading {
+        padding-right: 90px !important;
+    }
+
+    body.home .tdt-news-title-wrap.tdt-rich-heading .tdt-news-viewall,
+    body.home .tdt-news-title-wrap.tdt-rich-heading a.tdt-rich-heading__more {
+        right: 8px !important;
+        min-width: 72px !important;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        font-size: 9px !important;
+    }
+}
