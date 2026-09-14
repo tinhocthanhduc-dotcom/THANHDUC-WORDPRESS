@@ -1,0 +1,213 @@
+/* v1.6.0 - category-specific tuning for shared WooCommerce framework. */
+
+/* Shared rollout refinements */
+body.tdt-category-framework.tdt-cat-may-scan .tdt-category-intro__desc,
+body.tdt-category-framework.tdt-cat-may-in-cu .tdt-category-intro__desc,
+body.tdt-category-framework.tdt-cat-linh-kien-may-in .tdt-category-intro__desc,
+body.tdt-category-framework.tdt-cat-linh-kien-hop-muc .tdt-category-intro__desc,
+body.tdt-category-framework.tdt-cat-vat-tu-photocopy .tdt-category-intro__desc,
+body.tdt-category-framework.tdt-cat-may-in-bill-ma-vach .tdt-category-intro__desc {
+    max-width: 760px;
+}
+
+body.tdt-category-framework.tdt-cat-may-scan .tdt-category-toolbar,
+body.tdt-category-framework.tdt-cat-may-in-cu .tdt-category-toolbar,
+body.tdt-category-framework.tdt-cat-linh-kien-may-in .tdt-category-toolbar,
+body.tdt-category-framework.tdt-cat-linh-kien-hop-muc .tdt-category-toolbar,
+body.tdt-category-framework.tdt-cat-vat-tu-photocopy .tdt-category-toolbar,
+body.tdt-category-framework.tdt-cat-may-in-bill-ma-vach .tdt-category-toolbar {
+    margin-top: 2px;
+}
+
+/* Scanner: taller media area for document scanners and sheet-fed models. */
+body.tdt-cat-may-scan .product-small .box-image,
+body.tdt-cat-may-scan .product .box-image {
+    height: 220px !important;
+    min-height: 220px !important;
+    max-height: 220px !important;
+    padding: 12px 14px 7px !important;
+}
+
+body.tdt-cat-may-scan .product-small .box-image img,
+body.tdt-cat-may-scan .product .box-image img {
+    max-width: 94% !important;
+    max-height: 205px !important;
+}
+
+/* Used printers: keep large photos and make condition/price reading comfortable. */
+body.tdt-cat-may-in-cu .product-small .box-image,
+body.tdt-cat-may-in-cu .product .box-image {
+    height: 210px !important;
+    min-height: 210px !important;
+    max-height: 210px !important;
+    padding: 12px 14px 6px !important;
+}
+
+body.tdt-cat-may-in-cu .product-small .box-image img,
+body.tdt-cat-may-in-cu .product .box-image img {
+    max-width: 94% !important;
+    max-height: 198px !important;
+}
+
+body.tdt-cat-may-in-cu .product-small .price,
+body.tdt-cat-may-in-cu .product .price {
+    font-size: 16px !important;
+}
+
+/* Printer parts: denser cards suit smaller mechanical/electronic parts. */
+body.tdt-cat-linh-kien-may-in .products.row,
+body.tdt-cat-linh-kien-hop-muc .products.row,
+body.tdt-cat-vat-tu-photocopy .products.row {
+    gap: 12px !important;
+}
+
+body.tdt-cat-linh-kien-may-in .product-small .box-image,
+body.tdt-cat-linh-kien-may-in .product .box-image {
+    height: 190px !important;
+    min-height: 190px !important;
+    max-height: 190px !important;
+    padding: 10px 12px 5px !important;
+}
+
+body.tdt-cat-linh-kien-may-in .product-small .box-image img,
+body.tdt-cat-linh-kien-may-in .product .box-image img {
+    max-width: 92% !important;
+    max-height: 178px !important;
+}
+
+/* Cartridge components: compact cards with larger product image relative to frame. */
+body.tdt-cat-linh-kien-hop-muc .product-small .box-image,
+body.tdt-cat-linh-kien-hop-muc .product .box-image {
+    height: 180px !important;
+    min-height: 180px !important;
+    max-height: 180px !important;
+    padding: 8px 10px 4px !important;
+}
+
+body.tdt-cat-linh-kien-hop-muc .product-small .box-image img,
+body.tdt-cat-linh-kien-hop-muc .product .box-image img {
+    max-width: 94% !important;
+    max-height: 170px !important;
+}
+
+body.tdt-cat-linh-kien-hop-muc .product-small .box-text,
+body.tdt-cat-linh-kien-hop-muc .product .box-text {
+    padding-top: 9px !important;
+}
+
+/* Photocopier supplies are mostly bottles/toner tubes, so a medium frame is enough. */
+body.tdt-cat-vat-tu-photocopy .product-small .box-image,
+body.tdt-cat-vat-tu-photocopy .product .box-image {
+    height: 190px !important;
+    min-height: 190px !important;
+    max-height: 190px !important;
+    padding: 9px 11px 5px !important;
+}
+
+body.tdt-cat-vat-tu-photocopy .product-small .box-image img,
+body.tdt-cat-vat-tu-photocopy .product .box-image img {
+    max-width: 92% !important;
+    max-height: 178px !important;
+}
+
+/* Bill/barcode printers: similar visual footprint to desktop printers. */
+body.tdt-cat-may-in-bill-ma-vach .product-small .box-image,
+body.tdt-cat-may-in-bill-ma-vach .product .box-image {
+    height: 205px !important;
+    min-height: 205px !important;
+    max-height: 205px !important;
+    padding: 11px 13px 6px !important;
+}
+
+body.tdt-cat-may-in-bill-ma-vach .product-small .box-image img,
+body.tdt-cat-may-in-bill-ma-vach .product .box-image img {
+    max-width: 93% !important;
+    max-height: 192px !important;
+}
+
+/* Make category descriptions below the grid easier to read without changing SEO content. */
+body.tdt-cat-may-scan .term-description,
+body.tdt-cat-may-in-cu .term-description,
+body.tdt-cat-linh-kien-may-in .term-description,
+body.tdt-cat-linh-kien-hop-muc .term-description,
+body.tdt-cat-vat-tu-photocopy .term-description,
+body.tdt-cat-may-in-bill-ma-vach .term-description,
+body.tdt-cat-may-scan .woocommerce-products-header__description,
+body.tdt-cat-may-in-cu .woocommerce-products-header__description,
+body.tdt-cat-linh-kien-may-in .woocommerce-products-header__description,
+body.tdt-cat-linh-kien-hop-muc .woocommerce-products-header__description,
+body.tdt-cat-vat-tu-photocopy .woocommerce-products-header__description,
+body.tdt-cat-may-in-bill-ma-vach .woocommerce-products-header__description {
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #344154;
+    font-size: 14px;
+    line-height: 1.72;
+}
+
+body.tdt-cat-may-scan .term-description h2,
+body.tdt-cat-may-in-cu .term-description h2,
+body.tdt-cat-linh-kien-may-in .term-description h2,
+body.tdt-cat-linh-kien-hop-muc .term-description h2,
+body.tdt-cat-vat-tu-photocopy .term-description h2,
+body.tdt-cat-may-in-bill-ma-vach .term-description h2 {
+    margin-top: 24px;
+    margin-bottom: 10px;
+    color: #16243a;
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+@media (max-width: 849px) {
+    body.tdt-cat-may-scan .product-small .box-image,
+    body.tdt-cat-may-scan .product .box-image,
+    body.tdt-cat-may-in-cu .product-small .box-image,
+    body.tdt-cat-may-in-cu .product .box-image,
+    body.tdt-cat-may-in-bill-ma-vach .product-small .box-image,
+    body.tdt-cat-may-in-bill-ma-vach .product .box-image {
+        height: 185px !important;
+        min-height: 185px !important;
+        max-height: 185px !important;
+    }
+
+    body.tdt-cat-linh-kien-may-in .product-small .box-image,
+    body.tdt-cat-linh-kien-may-in .product .box-image,
+    body.tdt-cat-vat-tu-photocopy .product-small .box-image,
+    body.tdt-cat-vat-tu-photocopy .product .box-image {
+        height: 170px !important;
+        min-height: 170px !important;
+        max-height: 170px !important;
+    }
+
+    body.tdt-cat-linh-kien-hop-muc .product-small .box-image,
+    body.tdt-cat-linh-kien-hop-muc .product .box-image {
+        height: 160px !important;
+        min-height: 160px !important;
+        max-height: 160px !important;
+    }
+}
+
+@media (max-width: 549px) {
+    body.tdt-cat-may-scan .product-small .box-image,
+    body.tdt-cat-may-scan .product .box-image,
+    body.tdt-cat-may-in-cu .product-small .box-image,
+    body.tdt-cat-may-in-cu .product .box-image,
+    body.tdt-cat-may-in-bill-ma-vach .product-small .box-image,
+    body.tdt-cat-may-in-bill-ma-vach .product .box-image {
+        height: 155px !important;
+        min-height: 155px !important;
+        max-height: 155px !important;
+    }
+
+    body.tdt-cat-linh-kien-may-in .product-small .box-image,
+    body.tdt-cat-linh-kien-may-in .product .box-image,
+    body.tdt-cat-vat-tu-photocopy .product-small .box-image,
+    body.tdt-cat-vat-tu-photocopy .product .box-image,
+    body.tdt-cat-linh-kien-hop-muc .product-small .box-image,
+    body.tdt-cat-linh-kien-hop-muc .product .box-image {
+        height: 145px !important;
+        min-height: 145px !important;
+        max-height: 145px !important;
+    }
+}
