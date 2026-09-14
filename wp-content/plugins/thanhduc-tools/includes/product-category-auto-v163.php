@@ -44,7 +44,7 @@ if (!function_exists('thanhduc_category_auto_v163_is_covered')) {
 
 if (!function_exists('thanhduc_category_auto_v163_subtitle')) {
     function thanhduc_category_auto_v163_subtitle($term) {
-        $description = term_description($term, 'product_cat');
+        $description = term_description((int) $term->term_id, 'product_cat');
         $description = html_entity_decode(wp_strip_all_tags((string) $description), ENT_QUOTES, get_bloginfo('charset'));
         $description = trim(preg_replace('/\s+/u', ' ', $description));
 
@@ -58,9 +58,16 @@ if (!function_exists('thanhduc_category_auto_v163_subtitle')) {
 
 if (!function_exists('thanhduc_category_auto_v163_quick_items')) {
     function thanhduc_category_auto_v163_quick_items($term_id) {
+        static $cache = [];
+
+        $term_id = (int) $term_id;
+        if (array_key_exists($term_id, $cache)) {
+            return $cache[$term_id];
+        }
+
         $children = get_terms([
             'taxonomy'   => 'product_cat',
-            'parent'     => (int) $term_id,
+            'parent'     => $term_id,
             'hide_empty' => true,
             'orderby'    => 'name',
             'order'      => 'ASC',
@@ -68,7 +75,8 @@ if (!function_exists('thanhduc_category_auto_v163_quick_items')) {
         ]);
 
         if (is_wp_error($children) || !$children) {
-            return [];
+            $cache[$term_id] = [];
+            return $cache[$term_id];
         }
 
         $items = [];
@@ -80,11 +88,14 @@ if (!function_exists('thanhduc_category_auto_v163_quick_items')) {
             ];
         }
 
-        return $items;
+        $cache[$term_id] = $items;
+        return $cache[$term_id];
     }
 }
 
 add_filter('thanhduc_category_framework_configs', function ($configs) {
+    static $decision_cache = [];
+
     if (is_admin() || !function_exists('is_product_category') || !is_product_category()) {
         return $configs;
     }
@@ -94,21 +105,33 @@ add_filter('thanhduc_category_framework_configs', function ($configs) {
         return $configs;
     }
 
+    $term_id = (int) $term->term_id;
+
+    if (array_key_exists($term_id, $decision_cache)) {
+        $cached = $decision_cache[$term_id];
+        if (is_array($cached) && !empty($cached['slug']) && !empty($cached['config'])) {
+            $configs[$cached['slug']] = $cached['config'];
+        }
+        return $configs;
+    }
+
     /* Allow future opt-outs without changing the auto engine itself. */
     $excluded_slugs = apply_filters('thanhduc_category_framework_auto_excluded_slugs', ['muc-in']);
     if (in_array((string) $term->slug, array_map('strval', (array) $excluded_slugs), true)) {
+        $decision_cache[$term_id] = false;
         return $configs;
     }
 
     /* Never replace a curated config from v1.5.x / v1.6.x. */
     if (thanhduc_category_auto_v163_is_covered($term, $configs)) {
+        $decision_cache[$term_id] = false;
         return $configs;
     }
 
     $slug = (string) $term->slug;
     $name = (string) $term->name;
 
-    $configs[$slug] = [
+    $auto_config = [
         'body_class' => 'tdt-cat-auto-' . sanitize_html_class($slug),
         'aria_label' => 'Danh mục ' . $name,
         'eyebrow'    => 'Danh mục sản phẩm',
@@ -120,8 +143,14 @@ add_filter('thanhduc_category_framework_configs', function ($configs) {
         'quick_label'=> 'Chọn nhanh:',
         'quick_aria' => 'Chọn nhanh danh mục con của ' . $name,
         'use_current_term_title' => true,
-        'quick_items'=> thanhduc_category_auto_v163_quick_items((int) $term->term_id),
+        'quick_items'=> thanhduc_category_auto_v163_quick_items($term_id),
         'auto_generated' => true,
+    ];
+
+    $configs[$slug] = $auto_config;
+    $decision_cache[$term_id] = [
+        'slug'   => $slug,
+        'config' => $auto_config,
     ];
 
     return $configs;
