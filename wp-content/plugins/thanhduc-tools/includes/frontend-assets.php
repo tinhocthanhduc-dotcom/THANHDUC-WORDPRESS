@@ -18,6 +18,12 @@ if (is_file($thanhduc_blog_category_v1835)) {
     require_once $thanhduc_blog_category_v1835;
 }
 
+// Stable loader bridge for v1.8.3.6 Single Post UI.
+$thanhduc_single_post_v1836 = THANHDUC_TOOLS_DIR . 'includes/single-post-v1836.php';
+if (is_file($thanhduc_single_post_v1836)) {
+    require_once $thanhduc_single_post_v1836;
+}
+
 add_action('wp', function () {
     remove_action('wp_footer', 'chowordpress_readmore_taxonomy_flatsome');
     remove_action('wp_head', 'custom_horizontal_cats_css');
