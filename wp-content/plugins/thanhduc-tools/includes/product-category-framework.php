@@ -244,7 +244,7 @@ add_action('woocommerce_before_shop_loop', function () {
     echo '<span class="tdt-category-intro__hero-icon" aria-hidden="true">' . thanhduc_category_framework_icon($config['icon']) . '</span>';
     echo '<div class="tdt-category-intro__main">';
     echo '<span class="tdt-category-intro__eyebrow">' . esc_html($config['eyebrow']) . '</span>';
-    echo '<div class="tdt-category-intro__title" role="heading" aria-level="1">' . esc_html($config['title']) . '</div>';
+    echo '<h1 class="tdt-category-intro__title">' . esc_html($config['title']) . '</h1>';
     echo '<div class="tdt-category-intro__desc">' . esc_html($config['subtitle']) . '</div>';
     echo '</div>';
     echo '<div class="tdt-category-intro__note">';
