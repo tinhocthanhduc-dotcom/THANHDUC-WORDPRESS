@@ -34,19 +34,26 @@ if (!function_exists('tdt_v1748_repair_heading_markup')) {
             }
         }
 
-        // v1.8.3.6: the legacy child theme renders the visible Single Post title
-        // as <p class="entry-title">, then injects a transparent H1 before every
-        // closing </article>. Related-post cards therefore multiply that hidden H1.
-        // Convert the visible title into the single semantic H1 and remove only
-        // the known transparent legacy H1 pattern.
+        // v1.8.3.6+: Single Post title integrity.
+        // The legacy child theme can render the visible title as <p class="entry-title">
+        // and can also leak a literal {$title}/${title} placeholder into final HTML.
+        // Use a callback instead of named preg_replace replacement strings so the
+        // replacement can never be emitted literally by the late theme/output stack.
         if (function_exists('is_singular') && is_singular('post')) {
             $single_title_pattern = '~<p(?P<attrs>[^>]*class=["\'][^"\']*\bentry-title\b[^"\']*["\'][^>]*)>(?P<title>.*?)</p>~is';
-            $html = preg_replace(
+            $html = preg_replace_callback(
                 $single_title_pattern,
-                '<h1${attrs}>${title}</h1>',
+                static function ($matches) {
+                    return '<h1' . (string) ($matches['attrs'] ?? '') . '>'
+                        . (string) ($matches['title'] ?? '')
+                        . '</h1>';
+                },
                 $html,
                 1
             ) ?: $html;
+
+            // Remove only the exact leaked template placeholders on Single Post pages.
+            $html = str_replace(['{$title}', '${title}'], '', $html);
 
             $legacy_hidden_h1 = '~<h1\b(?P<attrs>[^>]*style=["\'][^"\']*["\'][^>]*)>(?P<title>.*?)</h1>~is';
             $html = preg_replace_callback(
