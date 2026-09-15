@@ -10,15 +10,31 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Inventory public WordPress pages
+      - name: Inspect representative static page DOM
         run: |
           set -e
-          curl --fail --silent --show-error --max-time 30 'https://thanhduc.vn/wp-json/wp/v2/pages?per_page=100&_fields=id,slug,title,link,status' > pages.json
+          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
           python - <<'PY'
-          import json
-          pages=json.load(open('pages.json',encoding='utf-8'))
-          print('COUNT',len(pages))
-          for p in pages:
-              title=(p.get('title') or {}).get('rendered','')
-              print(f"{p.get('id')}\t{p.get('slug')}\t{title}\t{p.get('link')}")
+          import subprocess,re
+          urls=[
+            'https://thanhduc.vn/chinh-sach-ban-hang/?tdt_v1837_audit=1',
+            'https://thanhduc.vn/bang-gia/?tdt_v1837_audit=1',
+            'https://thanhduc.vn/thanh-toan-van-chuyen/?tdt_v1837_audit=1',
+          ]
+          chrome=subprocess.check_output(['bash','-lc','command -v google-chrome || command -v chromium || command -v chromium-browser'],text=True).strip()
+          for url in urls:
+              out=subprocess.check_output([chrome,'--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--virtual-time-budget=8000','--dump-dom',url],text=True,errors='replace')
+              print('\nURL',url)
+              body=re.search(r'<body[^>]*class="([^"]+)"',out,re.I)
+              print('BODY',body.group(1) if body else 'NO_BODY')
+              h1=[re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x)).strip() for x in re.findall(r'<h1\b[^>]*>(.*?)</h1>',out,re.I|re.S)]
+              print('H1',h1)
+              for cls in ['page-title','entry-title','entry-content','page-wrapper','content-area','large-12','large-9']:
+                  print(cls,out.lower().count(cls.lower()))
+              for needle in ['page-title','entry-content','main']:
+                  pos=out.lower().find(needle.lower())
+                  if pos>=0:
+                      frag=out[max(0,pos-700):pos+5000]
+                      print('FRAG',needle,re.sub(r'\s+',' ',frag))
+                      break
           PY
