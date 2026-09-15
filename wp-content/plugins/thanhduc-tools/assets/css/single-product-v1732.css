@@ -1,0 +1,32 @@
+/* ==========================================================
+   v1.7.3.2 - Related image whitespace-aware auto zoom
+   ========================================================== */
+
+body.tdt-single-product.tdt-single-related-v173 .related .box-image,
+body.tdt-single-product.tdt-single-related-v173 .related-products-wrapper .box-image {
+    overflow: hidden !important;
+}
+
+body.tdt-single-product.tdt-single-related-v173 .related .box-image img.tdt-related-image-autocrop,
+body.tdt-single-product.tdt-single-related-v173 .related-products-wrapper .box-image img.tdt-related-image-autocrop {
+    transform: translate(
+        var(--tdt-related-shift-x, 0),
+        var(--tdt-related-shift-y, 0)
+    ) scale(var(--tdt-related-scale, 1)) !important;
+    transform-origin: center center !important;
+    will-change: transform;
+}
+
+/* Safe fallback if a source image cannot be inspected by canvas. */
+body.tdt-single-product.tdt-single-related-v173.tdt-single-profile-ink .related .box-image img.tdt-related-image-fallback-zoom,
+body.tdt-single-product.tdt-single-related-v173.tdt-single-profile-ink .related-products-wrapper .box-image img.tdt-related-image-fallback-zoom {
+    transform: scale(2.4) !important;
+    transform-origin: center center !important;
+}
+
+@media (max-width: 849px) {
+    body.tdt-single-product.tdt-single-related-v173 .related .box-image img.tdt-related-image-autocrop,
+    body.tdt-single-product.tdt-single-related-v173 .related-products-wrapper .box-image img.tdt-related-image-autocrop {
+        --tdt-related-scale-mobile: var(--tdt-related-scale, 1);
+    }
+}
