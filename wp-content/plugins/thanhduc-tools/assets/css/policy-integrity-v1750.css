@@ -1,0 +1,53 @@
+/* v1.7.5.0 - policy integrity contact panel. */
+
+body.tdt-policy-integrity-v1750 .tdt-policy-contact-v1750 {
+    margin: 28px 0 8px;
+    padding: 18px 20px;
+    border: 1px solid #e3e8ef;
+    border-radius: 12px;
+    background: #fafbfc;
+    color: #27364a;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .04);
+}
+
+body.tdt-policy-integrity-v1750 .tdt-policy-contact-v1750__title {
+    margin-bottom: 7px;
+    color: #e31b23;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+}
+
+body.tdt-policy-integrity-v1750 .tdt-policy-contact-v1750 > strong {
+    display: block;
+    margin-bottom: 11px;
+    color: #14243a;
+    font-size: 15px;
+}
+
+body.tdt-policy-integrity-v1750 .tdt-policy-contact-v1750__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 20px;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+body.tdt-policy-integrity-v1750 .tdt-policy-contact-v1750 a {
+    color: #d71920;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+@media (max-width: 649px) {
+    body.tdt-policy-integrity-v1750 .tdt-policy-contact-v1750 {
+        margin-top: 22px;
+        padding: 15px 16px;
+    }
+
+    body.tdt-policy-integrity-v1750 .tdt-policy-contact-v1750__grid {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+}
