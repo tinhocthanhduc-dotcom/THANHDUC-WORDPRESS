@@ -10,28 +10,26 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Inventory public pages and utility states
+      - name: Inspect utility page DOM
         run: |
           set -e
           python - <<'PY'
-          import json, urllib.request, urllib.error, re
+          import urllib.request, urllib.error, re
           base='https://thanhduc.vn'
-          req=urllib.request.Request(base+'/wp-json/wp/v2/pages?per_page=100&_fields=id,slug,link,title,status',headers={'User-Agent':'Mozilla/5.0'})
-          pages=json.load(urllib.request.urlopen(req,timeout=30))
-          print('PUBLIC PAGES',len(pages))
-          for p in pages:
-              title=re.sub('<[^>]+>','',p.get('title',{}).get('rendered',''))
-              print(p['id'],p['slug'],title,p['link'])
-          print('\nCANDIDATES')
-          urls=['/lien-he/','/gioi-thieu/','/tin-tuc/','/wpms-html-sitemap/','/chinh-sach-quy-dinh/','/thanh-toan-van-chuyen/','/bang-gia/','/tai-khoan/','/404-test-thanhduc-v1840/']
-          for path in urls:
+          for path in ['/tin-tuc/','/tai-khoan/','/chinh-sach-ban-hang/','/404-test-thanhduc-v1840/']:
               try:
                   r=urllib.request.urlopen(urllib.request.Request(base+path,headers={'User-Agent':'Mozilla/5.0'}),timeout=30)
-                  html=r.read().decode('utf-8','replace')
-                  code=r.status
+                  html=r.read().decode('utf-8','replace'); code=r.status
               except urllib.error.HTTPError as e:
-                  code=e.code; html=e.read().decode('utf-8','replace')
+                  html=e.read().decode('utf-8','replace'); code=e.code
               body=re.search(r'<body[^>]*class=["\']([^"\']+)',html,re.I)
               h1=[re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x)).strip() for x in re.findall(r'<h1\b[^>]*>(.*?)</h1>',html,re.I|re.S)]
-              print(path,'HTTP',code,'H1',h1[:3],'BODY',(body.group(1)[:220] if body else ''))
+              main=re.search(r'<main\b[^>]*id=["\']main["\'][^>]*>(.*?)</main>',html,re.I|re.S)
+              frag=re.sub(r'\s+',' ',main.group(0) if main else html)
+              print('\n===',path,'HTTP',code,'===')
+              print('BODY',body.group(1) if body else '')
+              print('H1',h1)
+              for token in ['post-list','article-inner','woocommerce-MyAccount-navigation','woocommerce-MyAccount-content','page-title','error-404','searchform','tdt-blog-category-v1835','tdt-static-content-v1837']:
+                  print(token,html.count(token))
+              print('MAIN',frag[:14000])
           PY
