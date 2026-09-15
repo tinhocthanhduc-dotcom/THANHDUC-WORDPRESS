@@ -44,11 +44,23 @@ if (!function_exists('tdt_v1750_normalize_policy_content')) {
             return $content;
         }
 
-        // Only exact/near-exact legacy address forms are rewritten.
+        // Remove the obsolete district/ward suffix only in known address forms.
+        $content = str_ireplace(
+            [
+                'Bình Trị Đông A, Quận Bình Tân',
+                'Bình Trị Đông A, Q. Bình Tân',
+                'Bình Trị Đông A, Q.Bình Tân',
+                'Bình Trị Đông A,Q.Bình Tân',
+            ],
+            'Bình Trị Đông',
+            $content
+        );
+
+        // Normalize full legacy address variants to the canonical company address.
         $patterns = [
-            '/Số\s*58\s*Đường\s*Mã\s*Lò,\s*(?:&nbsp;|\x{00A0}|\s)*(?:Phường|P\.)\s*Bình\s*Trị\s*Đông\s*A,\s*(?:Quận|Q\.)\s*Bình\s*Tân,\s*(?:Thành\s*phố|TP\.?)\s*Hồ\s*Chí\s*Minh/iu',
-            '/58\s*(?:Đường\s*)?Mã\s*Lò,\s*(?:Phường|P\.)\s*Bình\s*Trị\s*Đông\s*A,\s*(?:Quận|Q\.)\s*Bình\s*Tân,\s*TP\.?\s*HCM/iu',
-            '/58\s*Mã\s*Lò,\s*(?:Phường|P\.)\s*Bình\s*Trị\s*Đông\s*A,\s*(?:Quận|Q\.)\s*Bình\s*Tân,\s*TP\.?\s*HCM/iu',
+            '/Số\s*58\s*Đường\s*Mã\s*Lò,\s*(?:&nbsp;|\x{00A0}|\s)*(?:Phường|P\.)\s*Bình\s*Trị\s*Đông(?:\s*A)?,?\s*(?:(?:Quận|Q\.)\s*Bình\s*Tân,?\s*)?(?:Thành\s*phố|TP\.?)\s*Hồ\s*Chí\s*Minh/iu',
+            '/58\s*(?:Đường\s*)?Mã\s*Lò,\s*(?:Phường|P\.)\s*Bình\s*Trị\s*Đông(?:\s*A)?,?\s*(?:(?:Quận|Q\.)\s*Bình\s*Tân,?\s*)?TP\.?\s*HCM/iu',
+            '/58\s*Mã\s*Lò,\s*(?:Phường|P\.)\s*Bình\s*Trị\s*Đông(?:\s*A)?,?\s*(?:(?:Quận|Q\.)\s*Bình\s*Tân,?\s*)?TP\.?\s*HCM/iu',
         ];
 
         foreach ($patterns as $pattern) {
@@ -101,6 +113,22 @@ add_filter('the_content', function ($content) {
 
     return $content;
 }, 120);
+
+/**
+ * Some legacy text can also be copied into schema/meta markup after the_content.
+ * Repair those same address strings at the final HTML boundary, policy pages only.
+ */
+add_action('template_redirect', function () {
+    if (!tdt_v1750_is_policy_post() || is_feed()) {
+        return;
+    }
+
+    if (defined('REST_REQUEST') && REST_REQUEST) {
+        return;
+    }
+
+    ob_start('tdt_v1750_normalize_policy_content');
+}, PHP_INT_MIN + 10);
 
 add_filter('body_class', function ($classes) {
     if (tdt_v1750_is_policy_post()) {
