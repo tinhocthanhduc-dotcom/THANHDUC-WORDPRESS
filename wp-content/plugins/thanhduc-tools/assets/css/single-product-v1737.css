@@ -1,0 +1,122 @@
+/* ==========================================================
+   v1.7.3.7 - Connected-component normalized product images
+   ========================================================== */
+
+/* Main image: use normalized visible derivative, preserve full original for zoom. */
+body.tdt-single-product.tdt-single-product-v1737 .product-gallery .woocommerce-product-gallery__image,
+body.tdt-single-product.tdt-single-product-v1737 .product-gallery .product-gallery-slider .slide,
+body.tdt-single-product.tdt-single-product-v1737 .product-gallery .flickity-slider > div {
+    min-height: 370px !important;
+    overflow: visible !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body.tdt-single-product.tdt-single-product-v1737 .product-gallery img.wp-post-image,
+body.tdt-single-product.tdt-single-product-v1737 .product-gallery .woocommerce-product-gallery__image img,
+body.tdt-single-product.tdt-single-product-v1737 .product-gallery .product-gallery-slider img {
+    display: block !important;
+    width: 100% !important;
+    height: 350px !important;
+    max-width: 100% !important;
+    max-height: 350px !important;
+    margin: 0 auto !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+}
+
+/* Related products: make the visual area large enough for tall ink bottles. */
+body.tdt-single-product.tdt-single-product-v1737 .related .box-image,
+body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image {
+    height: 250px !important;
+    min-height: 250px !important;
+    max-height: 250px !important;
+    padding: 8px 10px 4px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body.tdt-single-product.tdt-single-product-v1737 .related .box-image > div,
+body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image > div,
+body.tdt-single-product.tdt-single-product-v1737 .related .box-image > div > a,
+body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image > div > a {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body.tdt-single-product.tdt-single-product-v1737 .related .box-image img,
+body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image img {
+    display: block !important;
+    width: 100% !important;
+    height: 234px !important;
+    max-width: 100% !important;
+    max-height: 234px !important;
+    margin: 0 auto !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+}
+
+@media (min-width: 850px) {
+    body.tdt-single-product.tdt-single-product-v1737 .product-main .row.content-row > .product-gallery {
+        flex-basis: 40% !important;
+        max-width: 40% !important;
+    }
+    body.tdt-single-product.tdt-single-product-v1737 .product-main .row.content-row > .product-info,
+    body.tdt-single-product.tdt-single-product-v1737 .product-main .row.content-row > .product-summary {
+        flex-basis: 60% !important;
+        max-width: 60% !important;
+    }
+}
+
+@media (max-width: 849px) {
+    body.tdt-single-product.tdt-single-product-v1737 .product-gallery .woocommerce-product-gallery__image,
+    body.tdt-single-product.tdt-single-product-v1737 .product-gallery .product-gallery-slider .slide,
+    body.tdt-single-product.tdt-single-product-v1737 .product-gallery .flickity-slider > div {
+        min-height: 300px !important;
+    }
+
+    body.tdt-single-product.tdt-single-product-v1737 .product-gallery img.wp-post-image,
+    body.tdt-single-product.tdt-single-product-v1737 .product-gallery .woocommerce-product-gallery__image img,
+    body.tdt-single-product.tdt-single-product-v1737 .product-gallery .product-gallery-slider img {
+        height: 285px !important;
+        max-height: 285px !important;
+    }
+
+    body.tdt-single-product.tdt-single-product-v1737 .related .box-image,
+    body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image {
+        height: 170px !important;
+        min-height: 170px !important;
+        max-height: 170px !important;
+        padding: 6px 7px 3px !important;
+    }
+
+    body.tdt-single-product.tdt-single-product-v1737 .related .box-image img,
+    body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image img {
+        height: 158px !important;
+        max-height: 158px !important;
+    }
+}
+
+@media (max-width: 549px) {
+    body.tdt-single-product.tdt-single-product-v1737 .product-gallery .woocommerce-product-gallery__image,
+    body.tdt-single-product.tdt-single-product-v1737 .product-gallery .product-gallery-slider .slide,
+    body.tdt-single-product.tdt-single-product-v1737 .product-gallery .flickity-slider > div {
+        min-height: 255px !important;
+    }
+
+    body.tdt-single-product.tdt-single-product-v1737 .product-gallery img.wp-post-image,
+    body.tdt-single-product.tdt-single-product-v1737 .product-gallery .woocommerce-product-gallery__image img,
+    body.tdt-single-product.tdt-single-product-v1737 .product-gallery .product-gallery-slider img {
+        height: 240px !important;
+        max-height: 240px !important;
+    }
+}
