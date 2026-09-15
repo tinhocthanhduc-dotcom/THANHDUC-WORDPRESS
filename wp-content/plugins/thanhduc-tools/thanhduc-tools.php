@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Thanh Duc Tools
  * Description: Custom functions and compatibility fixes for thanhduc.vn
- * Version: 1.8.3.4
+ * Version: 1.8.3.5
  * Author: Thanh Duc
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('THANHDUC_TOOLS_VERSION', '1.8.3.4');
+define('THANHDUC_TOOLS_VERSION', '1.8.3.5');
 define('THANHDUC_TOOLS_FILE', __FILE__);
 define('THANHDUC_TOOLS_DIR', plugin_dir_path(__FILE__));
 define('THANHDUC_TOOLS_URL', plugin_dir_url(__FILE__));
@@ -49,6 +49,9 @@ $thanhduc_tools_modules = [
 
     // v1.8.3.4: related-post cards + Flickity-to-grid layout fix.
     'includes/category-related-posts-v1833.php',
+
+    // v1.8.3.5: modern grid/card UI for WordPress blog category archives.
+    'includes/blog-category-v1835.php',
 
     'includes/frontend-assets.php',
     'includes/header-ui.php',
