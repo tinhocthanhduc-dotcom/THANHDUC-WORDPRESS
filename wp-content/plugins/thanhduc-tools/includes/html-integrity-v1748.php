@@ -55,6 +55,12 @@ if (!function_exists('tdt_v1748_repair_heading_markup')) {
             // Remove only the exact leaked template placeholders on Single Post pages.
             $html = str_replace(['{$title}', '${title}'], '', $html);
 
+            // v1.8.3.8.2: Flatsome child theme still outputs its own legacy H1
+            // (<h1 class="entry-title course-title1">...) before the canonical
+            // Thành Đức Single Post H1. Remove only that legacy course-title1 node.
+            $legacy_visible_h1 = '~<h1\b(?P<attrs>[^>]*class=["\'][^"\']*\bcourse-title1\b[^"\']*["\'][^>]*)>.*?</h1>~is';
+            $html = preg_replace($legacy_visible_h1, '', $html, 1) ?: $html;
+
             $legacy_hidden_h1 = '~<h1\b(?P<attrs>[^>]*style=["\'][^"\']*["\'][^>]*)>(?P<title>.*?)</h1>~is';
             $html = preg_replace_callback(
                 $legacy_hidden_h1,
