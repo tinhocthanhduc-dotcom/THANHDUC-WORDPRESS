@@ -4,8 +4,8 @@
  *
  * Goals:
  * - one canonical company/contact profile for frontend modules;
- * - enforce one H1 per WooCommerce product/category page by demoting legacy
- *   H1 tags stored inside old product/term descriptions to H2;
+ * - enforce one H1 per WooCommerce product/category page;
+ * - repair the broken Flatsome product-title markup without changing layout;
  * - expose a stable runtime marker for live smoke tests.
  */
 
@@ -67,9 +67,7 @@ if (!function_exists('tdt_v1747_demote_legacy_h1')) {
     }
 }
 
-// Scope normalization to stored WooCommerce description fields only. Do not
-// filter the final `the_content` HTML because Flatsome may render the canonical
-// product title through that pipeline.
+// Scope normalization to stored WooCommerce description fields only.
 add_filter('woocommerce_product_get_description', function ($description, $product) {
     if (is_admin()) {
         return $description;
@@ -92,6 +90,36 @@ add_filter('term_description', function ($description, $term_id = 0) {
     }
     return tdt_v1747_demote_legacy_h1($description);
 }, 9999, 2);
+
+/**
+ * Flatsome's active single-product title template currently emits invalid HTML:
+ * <h1 ...>Title</p>. Replace the standard WooCommerce title callback with a
+ * direct renderer that preserves the same classes and visual CSS hooks while
+ * restoring a valid H1 element.
+ */
+if (!function_exists('tdt_v1747_render_product_title')) {
+    function tdt_v1747_render_product_title() {
+        if (!function_exists('is_product') || !is_product()) {
+            return;
+        }
+
+        $title = get_the_title();
+        if ($title === '') {
+            return;
+        }
+
+        echo '<h1 class="product-title product_title entry-title">' . esc_html($title) . '</h1>';
+    }
+}
+
+add_action('wp', function () {
+    if (is_admin() || !function_exists('is_product') || !is_product()) {
+        return;
+    }
+
+    remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_title', 5);
+    add_action('woocommerce_single_product_summary', 'tdt_v1747_render_product_title', 5);
+}, 100);
 
 add_filter('body_class', function ($classes) {
     if (!is_admin()) {
