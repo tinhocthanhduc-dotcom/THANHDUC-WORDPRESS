@@ -1,0 +1,101 @@
+name: Audit Performance SEO v1.8.5.0
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-performance-seo-v1850-temp.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Measure live performance and technical SEO
+        run: |
+          set -e
+          python - <<'PY'
+          import re, subprocess, urllib.request, urllib.error, html as htmlmod, json, statistics
+
+          base='https://thanhduc.vn'
+          urls={
+            'home':'/',
+            'shop':'/san-pham/',
+            'product':'/may-in-phun-mau-epson-l1310/',
+            'product_cat':'/muc-in/',
+            'blog_cat':'/dich-vu/',
+            'single_post':'/sua-may-in/',
+            'static':'/bang-gia/',
+            'news':'/tin-tuc/',
+          }
+          system_urls={
+            'search':'/?s=canon+2900&post_type=product',
+            'account':'/tai-khoan/',
+            'cart':'/gio-hang/',
+            'checkout':'/thanh-toan/',
+            '404':'/tdt-v1850-not-found/',
+          }
+
+          def curl_metrics(url):
+            cmd=['curl','-L','-sS','-o','/dev/null','-D','-','-w','\n__METRICS__ %{http_code} %{time_starttransfer} %{time_total} %{size_download}\n','--max-time','45','-A','Mozilla/5.0 ThanhDuc-Perf-Audit/1.8.5.0',url]
+            out=subprocess.check_output(cmd,text=True,errors='replace')
+            m=re.search(r'__METRICS__\s+(\d+)\s+([0-9.]+)\s+([0-9.]+)\s+(\d+)',out)
+            headers={}
+            blocks=re.split(r'\r?\n\r?\n',out.split('__METRICS__')[0])
+            for block in blocks:
+              if block.startswith('HTTP/'):
+                h={}
+                for line in block.splitlines()[1:]:
+                  if ':' in line:
+                    k,v=line.split(':',1); h[k.strip().lower()]=v.strip()
+                if h: headers=h
+            return {'code':int(m.group(1)),'ttfb':float(m.group(2)),'total':float(m.group(3)),'bytes':int(m.group(4)),'headers':headers}
+
+          def fetch(path):
+            req=urllib.request.Request(base+path,headers={'User-Agent':'Mozilla/5.0 ThanhDuc-Perf-Audit/1.8.5.0'})
+            try:
+              with urllib.request.urlopen(req,timeout=45) as r:
+                return r.status,r.read().decode('utf-8','replace'),dict(r.headers)
+            except urllib.error.HTTPError as e:
+              return e.code,e.read().decode('utf-8','replace'),dict(e.headers)
+
+          print('===== PERFORMANCE BASELINE =====')
+          perf={}
+          for name,path in urls.items():
+            runs=[curl_metrics(base+path) for _ in range(3)]
+            ttfbs=[x['ttfb'] for x in runs]
+            perf[name]=statistics.median(ttfbs)
+            h=runs[-1]['headers']
+            print(name, 'TTFB', [round(x,3) for x in ttfbs], 'median', round(statistics.median(ttfbs),3), 'total', round(runs[-1]['total'],3), 'bytes', runs[-1]['bytes'], 'cf-cache-status', h.get('cf-cache-status'), 'cache-control', h.get('cache-control'), 'server', h.get('server'))
+
+          print('\n===== PAGE TECHNICAL SEO / ASSETS =====')
+          for name,path in urls.items():
+            status,page,headers=fetch(path)
+            canon=re.findall(r'<link[^>]+rel=["\'][^"\']*canonical[^"\']*["\'][^>]+href=["\']([^"\']+)',page,re.I)
+            if not canon:
+              canon=re.findall(r'<link[^>]+href=["\']([^"\']+)["\'][^>]+rel=["\'][^"\']*canonical',page,re.I)
+            robots=re.findall(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\']([^"\']+)',page,re.I)
+            css=len(re.findall(r'<link\b[^>]+rel=["\'][^"\']*stylesheet',page,re.I))
+            scripts=len(re.findall(r'<script\b[^>]+src=',page,re.I))
+            imgs=len(re.findall(r'<img\b',page,re.I))
+            preload_img=len(re.findall(r'<link\b[^>]+rel=["\']preload["\'][^>]+as=["\']image["\']',page,re.I))
+            ldjson=len(re.findall(r'application/ld\+json',page,re.I))
+            print(name,'HTTP',status,'canonical',canon[:2],'robots',robots[:2],'CSS',css,'JS',scripts,'IMG',imgs,'preload-image',preload_img,'LDJSON',ldjson)
+
+          print('\n===== SYSTEM PAGES INDEXABILITY =====')
+          for name,path in system_urls.items():
+            status,page,headers=fetch(path)
+            robots=[htmlmod.unescape(x).lower() for x in re.findall(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\']([^"\']+)',page,re.I)]
+            canon=re.findall(r'<link[^>]+rel=["\'][^"\']*canonical[^"\']*["\'][^>]+href=["\']([^"\']+)',page,re.I)
+            print(name,'HTTP',status,'robots',robots,'canonical',canon[:2])
+
+          print('\n===== ROBOTS / SITEMAP =====')
+          rstatus,robots_txt,_=fetch('/robots.txt')
+          print('robots HTTP',rstatus)
+          print(robots_txt[:4000])
+          for spath in ['/sitemap_index.xml','/wp-sitemap.xml']:
+            status,xml,_=fetch(spath)
+            locs=re.findall(r'<loc>(.*?)</loc>',xml,re.I|re.S)
+            print(spath,'HTTP',status,'loc-count',len(locs),'sample',locs[:8])
+
+          print('\nPERF_MEDIANS_JSON',json.dumps(perf,ensure_ascii=False))
+          PY
