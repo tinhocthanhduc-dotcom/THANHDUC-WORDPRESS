@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Thanh Duc Tools
  * Description: Custom functions and compatibility fixes for thanhduc.vn
- * Version: 1.7.4.5
+ * Version: 1.7.4.6
  * Author: Thanh Duc
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('THANHDUC_TOOLS_VERSION', '1.7.4.5');
+define('THANHDUC_TOOLS_VERSION', '1.7.4.6');
 define('THANHDUC_TOOLS_FILE', __FILE__);
 define('THANHDUC_TOOLS_DIR', plugin_dir_path(__FILE__));
 define('THANHDUC_TOOLS_URL', plugin_dir_url(__FILE__));
@@ -27,12 +27,14 @@ $thanhduc_tools_modules = [
     'includes/product-category-rollout-v162.php',
     'includes/product-category-auto-v163.php',
 
-    // v1.7.4.x: consolidated single-product runtime + final sizing + smart
-    // gallery image policy. Legacy v170 -> v1737 files remain for rollback only.
+    // SINGLE PRODUCT BASELINE LOCKED AT v1.7.4.6.
+    // Runtime: consolidated UI + smart gallery + conversion + smart related.
+    // Legacy v170 -> v1737 files remain for rollback only. Do not re-enable them.
     'includes/single-product-v1740.php',
     'includes/single-product-v1742-smart-gallery.php',
     'includes/single-product-v1740-final-polish.php',
     'includes/single-product-v1745-conversion.php',
+    'includes/single-product-v1746-smart-related.php',
 
     // Product admin data-entry remains independent from frontend rendering.
     'includes/product-quick-specs-admin-v1723.php',
