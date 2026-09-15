@@ -1,8 +1,8 @@
 <?php
 /**
  * Step 6T: final production audit fixes.
- * Safe, additive fixes only: homepage SEO metadata/semantic headings and
- * a small CSS/JS layer for accessibility + mobile hero stability.
+ * Safe, additive fixes only: homepage SEO metadata plus a small CSS/JS layer
+ * for accessibility + mobile hero stability.
  */
 
 if (!defined('ABSPATH')) {
@@ -47,17 +47,10 @@ add_action('wp_head', function () {
 }, 2);
 
 /*
- * The UX Builder homepage starts its visible catalogue headings at H3.
- * Add a legitimate page-level semantic outline without changing the approved UI.
+ * The homepage content already contains its canonical page-level H1. Earlier
+ * releases injected an additional screen-reader H1/H2 outline via wp_body_open,
+ * which created duplicate H1 markup. Keep semantic ownership in the page content.
  */
-add_action('wp_body_open', function () {
-    if (!is_front_page()) {
-        return;
-    }
-
-    echo '<h1 class="screen-reader-text tdt-homepage-h1">Mực in, máy in và dịch vụ máy in tại TP.HCM - Thành Đức</h1>';
-    echo '<h2 class="screen-reader-text tdt-homepage-outline">Danh mục sản phẩm và dịch vụ Thành Đức</h2>';
-}, 5);
 
 add_action('wp_enqueue_scripts', function () {
     if (!is_front_page()) {
