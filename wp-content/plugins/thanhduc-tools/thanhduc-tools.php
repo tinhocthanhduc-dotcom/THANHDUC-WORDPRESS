@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Thanh Duc Tools
  * Description: Custom functions and compatibility fixes for thanhduc.vn
- * Version: 1.7.3.3
+ * Version: 1.7.3.4
  * Author: Thanh Duc
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('THANHDUC_TOOLS_VERSION', '1.7.3.3');
+define('THANHDUC_TOOLS_VERSION', '1.7.3.4');
 define('THANHDUC_TOOLS_FILE', __FILE__);
 define('THANHDUC_TOOLS_DIR', plugin_dir_path(__FILE__));
 define('THANHDUC_TOOLS_URL', plugin_dir_url(__FILE__));
@@ -34,6 +34,7 @@ $thanhduc_tools_modules = [
     'includes/single-product-v1731.php',
     'includes/single-product-v1732.php',
     'includes/single-product-v1733.php',
+    'includes/single-product-v1734.php',
     'includes/related-image-diagnostics.php',
     'includes/product-quick-specs-admin-v1723.php',
     'includes/product-quick-specs-admin-v1724.php',
@@ -68,15 +69,6 @@ $thanhduc_tools_modules = [
     'includes/homepage-step6t-final.php',
 ];
 
-/**
- * This host currently runs OPcache with validate_timestamps=0.
- * FTP deployments replace files on disk, but PHP can otherwise keep executing
- * stale bytecode indefinitely. Invalidate only this small custom plugin so each
- * request can pick up the latest deployed PHP without resetting server-wide OPcache.
- *
- * The main plugin file invalidates itself for the next request; module files are
- * invalidated immediately before require_once below.
- */
 if (
     function_exists('opcache_invalidate') &&
     filter_var(ini_get('opcache.enable'), FILTER_VALIDATE_BOOLEAN) &&
