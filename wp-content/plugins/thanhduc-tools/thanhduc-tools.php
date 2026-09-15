@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Thanh Duc Tools
  * Description: Custom functions and compatibility fixes for thanhduc.vn
- * Version: 1.7.4.0
+ * Version: 1.7.4.1
  * Author: Thanh Duc
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('THANHDUC_TOOLS_VERSION', '1.7.4.0');
+define('THANHDUC_TOOLS_VERSION', '1.7.4.1');
 define('THANHDUC_TOOLS_FILE', __FILE__);
 define('THANHDUC_TOOLS_DIR', plugin_dir_path(__FILE__));
 define('THANHDUC_TOOLS_URL', plugin_dir_url(__FILE__));
@@ -27,10 +27,11 @@ $thanhduc_tools_modules = [
     'includes/product-category-rollout-v162.php',
     'includes/product-category-auto-v163.php',
 
-    // v1.7.4.0: single authoritative frontend module.
+    // v1.7.4.x: consolidated single-product runtime + one small final sizing pass.
     // Legacy single-product v170 -> v1737 files remain in the repository only
     // for rollback/history and are intentionally NOT loaded.
     'includes/single-product-v1740.php',
+    'includes/single-product-v1740-final-polish.php',
 
     // Product admin data-entry remains independent from frontend rendering.
     'includes/product-quick-specs-admin-v1723.php',
