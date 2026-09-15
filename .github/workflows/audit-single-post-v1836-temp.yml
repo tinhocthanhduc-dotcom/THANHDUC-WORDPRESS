@@ -10,20 +10,36 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect live title markup
+      - name: Final verify Single Post UI
         run: |
           set -e
           CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
-          "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=10000 --dump-dom 'https://thanhduc.vn/hop-muc-nap-bao-nhieu-lan-thi-nen-thay-moi/?tdt_v1836_diag=3' > page.html
+          "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=10000 --dump-dom 'https://thanhduc.vn/hop-muc-nap-bao-nhieu-lan-thi-nen-thay-moi/?tdt_v1836_final=3' > page.html
+          curl --fail --silent --show-error --max-time 20 'https://thanhduc.vn/wp-content/plugins/thanhduc-tools/assets/css/single-post-v1836.css' > style.css
           python - <<'PY'
           import re
           page=open('page.html',encoding='utf-8',errors='replace').read()
-          for m in re.finditer(r'entry-title', page, re.I):
-              frag=page[max(0,m.start()-450):min(len(page),m.start()+1400)]
-              print('\n=== ENTRY TITLE CONTEXT ===')
-              print(re.sub(r'\s+',' ',frag))
-          print('opening h1 entry-title', len(re.findall(r'<h1\b[^>]*class=["\'][^"\']*entry-title',page,re.I)))
-          print('closing h1 total', len(re.findall(r'</h1>',page,re.I)))
-          print('opening p entry-title', len(re.findall(r'<p\b[^>]*class=["\'][^"\']*entry-title',page,re.I)))
-          print('hidden h1', len(re.findall(r'<h1[^>]*#fff0',page,re.I)))
+          css=open('style.css',encoding='utf-8',errors='replace').read()
+          h1s=[re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x)).strip() for x in re.findall(r'<h1\b[^>]*>(.*?)</h1>',page,re.I|re.S)]
+          checks={
+              'body marker': 'tdt-single-post-v1836' in page,
+              'css asset': 'single-post-v1836.css' in page,
+              'one h1': len(h1s) == 1,
+              'visible title is h1': bool(re.search(r'<h1[^>]*class="[^"]*entry-title[^"]*tdt-post-title[^"]*"[^>]*>\s*Hộp mực nạp bao nhiêu lần thì nên thay mới\?\s*</h1>',page,re.I|re.S)),
+              'legacy p title removed': not bool(re.search(r'<p[^>]*class="[^"]*entry-title[^"]*"',page,re.I)),
+              'hidden legacy h1 removed': not bool(re.search(r'<h1[^>]*style=["\'][^"\']*font-size\s*:\s*13px[^"\']*color\s*:\s*#fff0',page,re.I)),
+              'post meta': 'tdt-post-meta' in page and 'phút đọc' in page,
+              'reading wrapper': 'tdt-post-reading' in page,
+              'cta': 'tdt-post-cta' in page and 'Zalo tư vấn' in page,
+              'related section': 'tdt-post-related' in page and 'Bài viết liên quan' in page,
+              'three related cards': page.count('tdt-post-related__card') == 3,
+              'content width CSS': 'max-width: 860px' in css,
+              'related 3-col CSS': 'grid-template-columns: repeat(3, minmax(0, 1fr))' in css,
+          }
+          for k,v in checks.items(): print(k, 'OK' if v else 'FAIL')
+          print('H1S',h1s)
+          print('related cards',page.count('tdt-post-related__card'))
+          if not all(checks.values()):
+              raise SystemExit('v1.8.3.6 Single Post audit failed')
+          print('SINGLE POST v1.8.3.6: PASS')
           PY
