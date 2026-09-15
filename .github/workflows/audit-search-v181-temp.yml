@@ -43,7 +43,7 @@ jobs:
                   inputs.append((name.group(1) if name else '', value.group(1) if value else '', itype.group(1) if itype else ''))
               print('action=',html.unescape(action.group(1)) if action else '', 'inputs=',inputs)
 
-          queries=['L1310','W1510A','TN-B022','M706']
+          queries=['L1310','W1510A','TN-B022','M706','B2080DW','B7535DW','DR-B022']
           for q in queries:
               url=base+'?'+urllib.parse.urlencode({'s':q,'post_type':'product','tdt_v181_audit':'1'})
               status,final,page=get(url)
