@@ -10,11 +10,11 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify blog category UI after loader bridge
+      - name: Final verify blog category UI
         run: |
           set -e
           CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
-          "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=10000 --dump-dom 'https://thanhduc.vn/dich-vu/?tdt_v1835=2' > page.html
+          "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=10000 --dump-dom 'https://thanhduc.vn/dich-vu/?tdt_v1835=3' > page.html
           curl --fail --silent --show-error --max-time 20 'https://thanhduc.vn/wp-content/plugins/thanhduc-tools/assets/css/blog-category-v1835.css' > style.css
           python - <<'PY'
           import re
