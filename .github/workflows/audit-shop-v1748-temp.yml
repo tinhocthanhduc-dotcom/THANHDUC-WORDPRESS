@@ -1,0 +1,46 @@
+name: Audit v1.7.4.8 Shop Catalog
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/audit-shop-v1748-temp.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify live shop catalog
+        run: |
+          sleep 8
+          python - <<'PY'
+          import re
+          import time
+          import urllib.request
+
+          url = 'https://thanhduc.vn/san-pham/?tdt_v1748_audit=' + str(int(time.time()))
+          req = urllib.request.Request(url, headers={
+              'User-Agent': 'Mozilla/5.0 ThanhDuc-Shop-Audit/1.7.4.8',
+              'Cache-Control': 'no-cache',
+              'Pragma': 'no-cache',
+          })
+          with urllib.request.urlopen(req, timeout=30) as response:
+              page = response.read().decode('utf-8', 'replace')
+              print('HTTP:', response.status)
+
+          checks = {
+              'shop body marker': 'tdt-shop-catalog-v1748' in page,
+              'shop title': bool(re.search(r'<h1[^>]*class=["\'][^"\']*tdt-category-intro__title[^"\']*["\'][^>]*>\s*Sản phẩm Thành Đức\s*</h1>', page, flags=re.I|re.S)),
+              'quick nav': 'tdt-shop-quick' in page and 'Chọn nhanh:' in page,
+              'shop css': 'shop-catalog-v1748.css' in page,
+              'shared card js': 'product-category-framework.js' in page,
+              'canonical hotline': '0888.304.668' in page or '0888304668' in page,
+          }
+          for name, ok in checks.items():
+              print(name + ':', 'OK' if ok else 'FAIL')
+              if not ok:
+                  raise SystemExit('Shop audit failed: ' + name)
+
+          print('LIVE SHOP CATALOG v1.7.4.8: PASS')
+          PY
