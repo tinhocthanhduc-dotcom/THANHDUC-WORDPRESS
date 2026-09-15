@@ -51,35 +51,29 @@ jobs:
 
       - name: Product image diagnostics
         run: |
-          echo "===== V1.7.3.5 CANON 046 BLACK ====="
+          echo "===== V1.7.3.5 EPSON 057 ====="
           curl --silent --show-error --max-time 90 \
-            "https://thanhduc.vn/wp-json/thanhduc-tools/v1/product-image-v3-diagnostics?search=046%20BLACK" \
+            "https://thanhduc.vn/wp-json/thanhduc-tools/v1/product-image-v3-diagnostics?slug=epson-057-mau-do-nhat" \
             | python -m json.tool || true
 
-          echo "===== ACTUAL PRODUCT PAGE HTML ====="
+          echo "===== ACTUAL EPSON 057 PAGE HTML ====="
           PROBE=$(date +%s)
           curl --fail --location --silent --show-error --max-time 90 \
-            "https://thanhduc.vn/muc-in-canon-046-black-ep-046bk/?tdt_render_probe=${PROBE}" \
-            -o /tmp/canon046.html
+            "https://thanhduc.vn/epson-057-mau-do-nhat/?tdt_render_probe=${PROBE}" \
+            -o /tmp/epson057.html
           python - <<'PY'
           import re
           from pathlib import Path
-          html = Path('/tmp/canon046.html').read_text('utf-8', errors='replace')
+          html = Path('/tmp/epson057.html').read_text('utf-8', errors='replace')
           tags = re.findall(r'<img\b[^>]*>', html, flags=re.I)
           v3 = [t for t in tags if '/tdt-related-normalized/v3-' in t]
-          normalized = [t for t in tags if '/tdt-related-normalized/' in t]
           print('html_bytes=', len(html))
           print('img_tags=', len(tags))
-          print('normalized_img_tags=', len(normalized))
           print('v3_img_tags=', len(v3))
-          print('main_v3_6472=', '/tdt-related-normalized/v3-6472-' in html)
-          print('old_source_6472=', '6472' in html and '/tdt-related-normalized/v3-6472-' not in html)
           for i, tag in enumerate(v3[:12], 1):
               src = re.search(r'\bsrc=["\']([^"\']+)', tag, flags=re.I)
+              dsrc = re.search(r'\bdata-src=["\']([^"\']+)', tag, flags=re.I)
               cls = re.search(r'\bclass=["\']([^"\']+)', tag, flags=re.I)
-              print(f'V3[{i}] src={src.group(1) if src else ""} class={cls.group(1) if cls else ""}')
-          print('--- MAIN PRODUCT IMAGE TAGS ---')
-          for tag in tags:
-              if 'wp-post-image' in tag or 'v3-6472-' in tag:
-                  print(tag[:1200])
+              wh = re.search(r'\bwidth=["\']([^"\']+)["\'][^>]*\bheight=["\']([^"\']+)', tag, flags=re.I)
+              print(f'V3[{i}] src={src.group(1) if src else ""} data-src={dsrc.group(1) if dsrc else ""} class={cls.group(1) if cls else ""} wh={wh.groups() if wh else ""}')
           PY
