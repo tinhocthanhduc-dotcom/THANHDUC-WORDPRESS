@@ -10,7 +10,7 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect live product search baseline
+      - name: Verify live v1.8.1 smart product search
         run: |
           python - <<'PY'
           import html
@@ -21,7 +21,8 @@ jobs:
           base='https://thanhduc.vn/'
           ua={'User-Agent':'Mozilla/5.0 ThanhDuc-Search-Audit/1.8.1','Cache-Control':'no-cache'}
 
-          def get(url):
+          def get(params):
+              url=base+'?'+urllib.parse.urlencode(params)
               req=urllib.request.Request(url,headers=ua)
               with urllib.request.urlopen(req,timeout=35) as r:
                   return r.status,r.geturl(),r.read().decode('utf-8','replace')
@@ -29,33 +30,11 @@ jobs:
           def clean(raw):
               return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',raw or ''))).strip()
 
-          status,final,home=get(base+'?tdt_v181_form_audit=1')
-          print('HOME',status,final)
-          print('\nSEARCH_FORMS')
-          for form in re.findall(r'<form\b[^>]*role=["\']search["\'][^>]*>.*?</form>',home,re.I|re.S):
-              action=re.search(r'action=["\']([^"\']*)["\']',form,re.I)
-              inputs=[]
-              for m in re.finditer(r'<input\b([^>]*)>',form,re.I|re.S):
-                  attrs=m.group(1)
-                  name=re.search(r'name=["\']([^"\']+)["\']',attrs,re.I)
-                  value=re.search(r'value=["\']([^"\']*)["\']',attrs,re.I)
-                  itype=re.search(r'type=["\']([^"\']+)["\']',attrs,re.I)
-                  inputs.append((name.group(1) if name else '', value.group(1) if value else '', itype.group(1) if itype else ''))
-              print('action=',html.unescape(action.group(1)) if action else '', 'inputs=',inputs)
-
-          queries=['L1310','W1510A','TN-B022','M706','B2080DW','B7535DW','DR-B022']
-          for q in queries:
-              url=base+'?'+urllib.parse.urlencode({'s':q,'post_type':'product','tdt_v181_audit':'1'})
-              status,final,page=get(url)
-              title=''
-              mt=re.search(r'<title>(.*?)</title>',page,re.I|re.S)
-              if mt: title=clean(mt.group(1))
-
+          def product_names(page):
               names=[]
               patterns=[
                   r'<p[^>]*class=["\'][^"\']*product-title[^"\']*["\'][^>]*>.*?<a[^>]*>(.*?)</a>',
                   r'<h2[^>]*class=["\'][^"\']*woocommerce-loop-product__title[^"\']*["\'][^>]*>(.*?)</h2>',
-                  r'<a[^>]*class=["\'][^"\']*woocommerce-LoopProduct-link[^"\']*["\'][^>]*>.*?<h2[^>]*>(.*?)</h2>',
               ]
               for pattern in patterns:
                   for raw in re.findall(pattern,page,re.I|re.S):
@@ -64,15 +43,56 @@ jobs:
                           names.append(name)
                   if names:
                       break
+              return names
 
-              count_text=''
-              mc=re.search(r'<p[^>]*class=["\'][^"\']*woocommerce-result-count[^"\']*["\'][^>]*>(.*?)</p>',page,re.I|re.S)
-              if mc: count_text=clean(mc.group(1))
+          def count_text(page):
+              m=re.search(r'<p[^>]*class=["\'][^"\']*woocommerce-result-count[^"\']*["\'][^>]*>(.*?)</p>',page,re.I|re.S)
+              return clean(m.group(1)) if m else ''
 
+          cases={
+              'L1310':'L1310',
+              'W1510A':'W1510A',
+              'TN-B022':'TN-B022',
+              'B2080DW':'B022',
+          }
+
+          failed=[]
+          for q,first_hint in cases.items():
+              status,final,page=get({'s':q,'post_type':'product','tdt_v181_final':'1'})
+              names=product_names(page)
+              count=count_text(page)
+              checks={
+                  'HTTP 200': status == 200,
+                  'smart body marker': 'tdt-smart-search-v181' in page,
+                  'smart CSS': 'smart-search-v181.css' in page,
+                  'search guide': 'tdt-search-guide-v181' in page,
+                  'default not price-low-high': 'Được sắp xếp theo giá: thấp đến cao' not in count,
+                  'has products': len(names) > 0,
+                  'first result relevant': bool(names) and first_hint.upper() in names[0].upper(),
+              }
               print('\nQUERY',q)
-              print('status=',status,'final=',final)
-              print('title=',title)
-              print('count=',count_text)
-              print('products=',names[:30])
-              print('no_results=',('Không tìm thấy sản phẩm' in page or 'No products were found' in page))
+              print('final=',final)
+              print('count=',count)
+              print('products=',names[:12])
+              for name,ok in checks.items():
+                  print(name+':','OK' if ok else 'FAIL')
+                  if not ok: failed.append(q+' :: '+name)
+
+          # Explicit visitor sorting must still work and must not be replaced by smart rank.
+          status,final,page=get({'s':'W1510A','post_type':'product','orderby':'price','tdt_v181_sort':'1'})
+          sorted_count=count_text(page)
+          sort_ok=(status == 200 and ('giá: thấp đến cao' in sorted_count.lower() or 'orderby=price' in page))
+          print('\nEXPLICIT SORT count=',sorted_count,'OK' if sort_ok else 'FAIL')
+          if not sort_ok: failed.append('explicit price sort not preserved')
+
+          # No-result UX should remain useful.
+          status,final,page=get({'s':'ZZZ-NOTFOUND-181','post_type':'product','tdt_v181_empty':'1'})
+          empty_ok=(status == 200 and 'tdt-smart-search-v181' in page and 'tdt-search-empty-help-v181' in page)
+          print('EMPTY SEARCH', 'OK' if empty_ok else 'FAIL')
+          if not empty_ok: failed.append('empty search help missing')
+
+          if failed:
+              raise SystemExit('v1.8.1 smart search audit failed: '+' | '.join(failed))
+
+          print('\nLIVE SMART SEARCH v1.8.1: PASS')
           PY
