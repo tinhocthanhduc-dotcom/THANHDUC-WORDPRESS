@@ -1,0 +1,21 @@
+name: Diagnose v1.7.4.7 Title Hook
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "wp-content/plugins/thanhduc-tools/includes/global-integrity-v1747.php"
+      - ".github/workflows/diag-title-hook-v1747.yml"
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read live WooCommerce title hook callbacks
+        run: |
+          sleep 10
+          echo "===== TITLE HOOK CALLBACKS ====="
+          curl --retry 3 --retry-delay 2 --fail --silent --show-error --max-time 30 \
+            "https://thanhduc.vn/wp-json/thanhduc-tools/v1/title-hook-diag"
+          echo

@@ -45,7 +45,6 @@ if (!function_exists('tdt_v1747_company')) {
     }
 }
 
-// Keep existing Single Product extension points but source their values centrally.
 add_filter('thanhduc_single_product_phone', function ($phone) {
     return (string) tdt_v1747_company('phone_digits', $phone);
 }, 999);
@@ -67,7 +66,6 @@ if (!function_exists('tdt_v1747_demote_legacy_h1')) {
     }
 }
 
-// Scope normalization to stored WooCommerce description fields only.
 add_filter('woocommerce_product_get_description', function ($description, $product) {
     if (is_admin()) {
         return $description;
@@ -82,8 +80,6 @@ add_filter('woocommerce_product_get_short_description', function ($description, 
     return tdt_v1747_demote_legacy_h1($description);
 }, 9999, 2);
 
-// Product-category archive title remains the only H1; old taxonomy copy may
-// contain pasted H1 tags from legacy SEO content.
 add_filter('term_description', function ($description, $term_id = 0) {
     if (is_admin() || !function_exists('is_tax') || !is_tax('product_cat')) {
         return $description;
@@ -91,12 +87,6 @@ add_filter('term_description', function ($description, $term_id = 0) {
     return tdt_v1747_demote_legacy_h1($description);
 }, 9999, 2);
 
-/**
- * Flatsome's active single-product title template currently emits invalid HTML:
- * <h1 ...>Title</p>. Replace the standard WooCommerce title callback with a
- * direct renderer that preserves the same classes and visual CSS hooks while
- * restoring a valid H1 element.
- */
 if (!function_exists('tdt_v1747_render_product_title')) {
     function tdt_v1747_render_product_title() {
         if (!function_exists('is_product') || !is_product()) {
@@ -120,6 +110,62 @@ add_action('wp', function () {
     remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_title', 5);
     add_action('woocommerce_single_product_summary', 'tdt_v1747_render_product_title', 5);
 }, 100);
+
+/**
+ * TEMPORARY v1.7.4.7 diagnostic. Returns callback names only; remove after the
+ * malformed title callback is identified.
+ */
+if (!function_exists('tdt_v1747_callback_name')) {
+    function tdt_v1747_callback_name($callback) {
+        if (is_string($callback)) {
+            return $callback;
+        }
+        if (is_array($callback) && count($callback) === 2) {
+            $owner = is_object($callback[0]) ? get_class($callback[0]) : (string) $callback[0];
+            return $owner . (is_object($callback[0]) ? '->' : '::') . (string) $callback[1];
+        }
+        if ($callback instanceof Closure) {
+            return 'Closure';
+        }
+        if (is_object($callback) && method_exists($callback, '__invoke')) {
+            return get_class($callback) . '->__invoke';
+        }
+        return gettype($callback);
+    }
+}
+
+add_action('rest_api_init', function () {
+    register_rest_route('thanhduc-tools/v1', '/title-hook-diag', [
+        'methods' => 'GET',
+        'permission_callback' => '__return_true',
+        'callback' => function () {
+            global $wp_filter;
+            $hook = $wp_filter['woocommerce_single_product_summary'] ?? null;
+            $result = [];
+
+            if ($hook instanceof WP_Hook) {
+                foreach ((array) $hook->callbacks as $priority => $callbacks) {
+                    foreach ((array) $callbacks as $data) {
+                        $result[] = [
+                            'priority' => (int) $priority,
+                            'callback' => tdt_v1747_callback_name($data['function'] ?? null),
+                            'accepted_args' => isset($data['accepted_args']) ? (int) $data['accepted_args'] : null,
+                        ];
+                    }
+                }
+            }
+
+            usort($result, function ($a, $b) {
+                return $a['priority'] <=> $b['priority'];
+            });
+
+            return rest_ensure_response([
+                'version' => defined('THANHDUC_TOOLS_VERSION') ? THANHDUC_TOOLS_VERSION : '',
+                'callbacks' => $result,
+            ]);
+        },
+    ]);
+});
 
 add_filter('body_class', function ($classes) {
     if (!is_admin()) {
