@@ -32,11 +32,10 @@ jobs:
 
           def product_names(page):
               names=[]
-              patterns=[
+              for pattern in [
                   r'<p[^>]*class=["\'][^"\']*product-title[^"\']*["\'][^>]*>.*?<a[^>]*>(.*?)</a>',
                   r'<h2[^>]*class=["\'][^"\']*woocommerce-loop-product__title[^"\']*["\'][^>]*>(.*?)</h2>',
-              ]
-              for pattern in patterns:
+              ]:
                   for raw in re.findall(pattern,page,re.I|re.S):
                       name=clean(raw)
                       if name and name not in names:
@@ -49,14 +48,20 @@ jobs:
               m=re.search(r'<p[^>]*class=["\'][^"\']*woocommerce-result-count[^"\']*["\'][^>]*>(.*?)</p>',page,re.I|re.S)
               return clean(m.group(1)) if m else ''
 
+          failed=[]
+
+          # Exact single result may redirect directly to its product page.
+          status,final,page=get({'s':'L1310','post_type':'product','tdt_v181_final':'1'})
+          exact_redirect=(status == 200 and 'may-in-phun-mau-epson-l1310' in final.lower())
+          search_mode=('tdt-smart-search-v181' in page and product_names(page) and 'L1310' in product_names(page)[0].upper())
+          print('L1310 final=',final,'redirect=',exact_redirect,'search_mode=',bool(search_mode))
+          if not (exact_redirect or search_mode): failed.append('L1310 exact match behavior')
+
           cases={
-              'L1310':'L1310',
               'W1510A':'W1510A',
               'TN-B022':'TN-B022',
               'B2080DW':'B022',
           }
-
-          failed=[]
           for q,first_hint in cases.items():
               status,final,page=get({'s':q,'post_type':'product','tdt_v181_final':'1'})
               names=product_names(page)
@@ -70,29 +75,23 @@ jobs:
                   'has products': len(names) > 0,
                   'first result relevant': bool(names) and first_hint.upper() in names[0].upper(),
               }
-              print('\nQUERY',q)
-              print('final=',final)
-              print('count=',count)
-              print('products=',names[:12])
+              print('\nQUERY',q,'count=',count,'products=',names[:10])
               for name,ok in checks.items():
                   print(name+':','OK' if ok else 'FAIL')
                   if not ok: failed.append(q+' :: '+name)
 
-          # Explicit visitor sorting must still work and must not be replaced by smart rank.
           status,final,page=get({'s':'W1510A','post_type':'product','orderby':'price','tdt_v181_sort':'1'})
           sorted_count=count_text(page)
           sort_ok=(status == 200 and ('giá: thấp đến cao' in sorted_count.lower() or 'orderby=price' in page))
-          print('\nEXPLICIT SORT count=',sorted_count,'OK' if sort_ok else 'FAIL')
+          print('\nEXPLICIT SORT',sorted_count,'OK' if sort_ok else 'FAIL')
           if not sort_ok: failed.append('explicit price sort not preserved')
 
-          # No-result UX should remain useful.
           status,final,page=get({'s':'ZZZ-NOTFOUND-181','post_type':'product','tdt_v181_empty':'1'})
           empty_ok=(status == 200 and 'tdt-smart-search-v181' in page and 'tdt-search-empty-help-v181' in page)
-          print('EMPTY SEARCH', 'OK' if empty_ok else 'FAIL')
+          print('EMPTY SEARCH','OK' if empty_ok else 'FAIL')
           if not empty_ok: failed.append('empty search help missing')
 
           if failed:
               raise SystemExit('v1.8.1 smart search audit failed: '+' | '.join(failed))
-
           print('\nLIVE SMART SEARCH v1.8.1: PASS')
           PY
