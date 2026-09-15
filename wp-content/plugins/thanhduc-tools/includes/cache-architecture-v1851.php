@@ -2,7 +2,7 @@
 /**
  * v1.8.5.1 - Safe origin full-page cache writer + CDN cache policy.
  *
- * The early HIT path lives in wp-content/mu-plugins/tdt-origin-cache.php.
+ * The early HIT path is installed as wp-content/mu-plugins/tdt-origin-cache.php.
  * This regular module decides what may be cached, writes final repaired HTML,
  * emits shared-cache headers and invalidates cache on content/catalog changes.
  */
@@ -19,6 +19,60 @@ if (!function_exists('tdt_v1851_cache_dir')) {
         return WP_CONTENT_DIR . '/uploads/tdt-page-cache-v1851';
     }
 }
+
+if (!function_exists('tdt_v1851_mu_target')) {
+    function tdt_v1851_mu_target() {
+        $dir = defined('WPMU_PLUGIN_DIR') ? WPMU_PLUGIN_DIR : WP_CONTENT_DIR . '/mu-plugins';
+        return rtrim($dir, '/\\') . '/tdt-origin-cache.php';
+    }
+}
+
+if (!function_exists('tdt_v1851_install_mu_loader')) {
+    function tdt_v1851_install_mu_loader() {
+        $source = __DIR__ . '/tdt-origin-cache-v1851.mu.php';
+        $target = tdt_v1851_mu_target();
+        $target_dir = dirname($target);
+
+        if (!is_readable($source)) {
+            return false;
+        }
+
+        if (!is_dir($target_dir) && !wp_mkdir_p($target_dir)) {
+            return false;
+        }
+
+        $source_hash = @md5_file($source);
+        $target_hash = is_readable($target) ? @md5_file($target) : false;
+        if ($source_hash && $source_hash === $target_hash) {
+            return true;
+        }
+
+        $contents = @file_get_contents($source);
+        if (!is_string($contents) || $contents === '') {
+            return false;
+        }
+
+        $tmp = $target . '.tmp-' . getmypid();
+        if (@file_put_contents($tmp, $contents, LOCK_EX) === false) {
+            @unlink($tmp);
+            return false;
+        }
+
+        if (!@rename($tmp, $target)) {
+            @unlink($tmp);
+            return false;
+        }
+
+        if (function_exists('opcache_invalidate')) {
+            @opcache_invalidate($target, true);
+        }
+
+        return true;
+    }
+}
+
+/* Install/update the early cache layer from the normally deployed plugin package. */
+add_action('plugins_loaded', 'tdt_v1851_install_mu_loader', 1);
 
 if (!function_exists('tdt_v1851_private_cookie_present')) {
     function tdt_v1851_private_cookie_present() {
@@ -228,8 +282,8 @@ add_action('wp_loaded', function () {
     ob_start('tdt_v1851_store_final_html');
 }, 1);
 
-/* Shared-cache policy. Browser stays revalidating; CDN/origin may cache 10 min. */
-add_action('send_headers', function () {
+/* Query conditionals are valid here; browser revalidates while shared caches may hold 10 min. */
+add_action('template_redirect', function () {
     if (!tdt_v1851_context_allows_cache()) {
         return;
     }
@@ -237,6 +291,7 @@ add_action('send_headers', function () {
     header('Cache-Control: public, max-age=0, s-maxage=' . TDT_V1851_CACHE_TTL . ', stale-while-revalidate=30', true);
     header('Cloudflare-CDN-Cache-Control: public, max-age=' . TDT_V1851_CACHE_TTL . ', stale-while-revalidate=30', true);
     header('X-TDT-Origin-Cache: MISS', true);
+    header('X-TDT-MU-Cache: ' . (is_readable(tdt_v1851_mu_target()) ? 'READY' : 'INSTALL-FAILED'), true);
 }, 999);
 
 if (!function_exists('tdt_v1851_purge_all')) {
@@ -254,7 +309,7 @@ if (!function_exists('tdt_v1851_purge_all')) {
     }
 }
 
-/* Conservative full purge: site is small enough that correctness wins over micro-invalidation. */
+/* Conservative full purge: correctness wins over micro-invalidation. */
 foreach ([
     'save_post',
     'deleted_post',
@@ -272,7 +327,6 @@ foreach ([
     add_action($hook_name, 'tdt_v1851_purge_all', 99);
 }
 
-/* Diagnostic marker for MISS responses; HIT responses are marked by the MU plugin header. */
 add_filter('body_class', function ($classes) {
     $classes[] = 'tdt-cache-v1851';
     return array_values(array_unique($classes));
