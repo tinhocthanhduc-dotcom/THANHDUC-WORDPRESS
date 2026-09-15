@@ -1,3 +1,4 @@
+# Final rerun after semantic H1 guard
 name: Audit v1.8.3 Performance SEO
 
 on:
@@ -72,7 +73,6 @@ jobs:
           muc = results['muc_in']
           may = results['may_in']
 
-          # Semantic H1 ownership.
           if len(h1_texts(home)) != 1:
               failed.append('homepage must have exactly 1 H1')
           if len(h1_texts(muc)) != 1 or h1_texts(muc)[0].strip().lower() != 'mực in':
@@ -80,7 +80,6 @@ jobs:
           if len(h1_texts(may)) != 1 or 'máy in' not in h1_texts(may)[0].lower():
               failed.append('/may-in/ H1')
 
-          # Homepage-only CSS must no longer leak to commerce/category pages.
           for marker in ['homepage-step2c.css', 'homepage-step2d-unmask.css']:
               if marker not in home:
                   failed.append('homepage missing ' + marker)
@@ -91,7 +90,6 @@ jobs:
               if marker in may:
                   failed.append('/may-in/ leaked ' + marker)
 
-          # Compact custom category schema: ItemList only; Yoast owns page-level graph.
           custom_match = re.search(
               r'<script[^>]+id=["\']tdt-v183-category-itemlist["\'][^>]*>(.*?)</script>',
               muc,
@@ -117,7 +115,6 @@ jobs:
                   if forbidden in raw:
                       failed.append('custom ItemList contains ' + forbidden)
 
-          # Product schema remains intact after category-only override.
           product_nodes = 0
           for raw in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', product, re.I | re.S):
               try:
@@ -139,7 +136,6 @@ jobs:
           if product_nodes != 1:
               failed.append('product schema node count')
 
-          # Report current compressed transfer for comparison; do not gate network variance.
           for name, url in [('home', pages['home']), ('product', pages['product']), ('muc_in', pages['muc_in'])]:
               out = subprocess.check_output([
                   'curl', '--compressed', '-sS', '-L', '--max-time', '40', '-A', ua,
