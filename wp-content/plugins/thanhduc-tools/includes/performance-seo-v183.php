@@ -5,7 +5,7 @@
  * Scope:
  * - keep Yoast as the owner of page-level category schema;
  * - replace the legacy category graph with a compact ItemList only;
- * - normalize the real Muc in H1 margin without changing its approved layout.
+ * - normalize category H1 semantics without changing approved layouts.
  */
 
 if (!defined('ABSPATH')) {
@@ -126,6 +126,39 @@ if (!function_exists('tdt_v183_category_itemlist_schema')) {
     }
 }
 add_action('wp_head', 'tdt_v183_category_itemlist_schema', 20);
+
+/*
+ * The repository v140 renderer now emits a real H1. This narrow hook-level
+ * fallback also upgrades an older synced renderer if FTP state still serves the
+ * legacy div/ARIA heading. Only priority-1 archive output is buffered.
+ */
+add_action('woocommerce_before_shop_loop', function () {
+    if (!function_exists('thanhduc_is_muc_in_archive') || !thanhduc_is_muc_in_archive()) {
+        return;
+    }
+
+    $GLOBALS['tdt_v183_muc_heading_buffer_level'] = ob_get_level();
+    ob_start();
+}, 0);
+
+add_action('woocommerce_before_shop_loop', function () {
+    if (!array_key_exists('tdt_v183_muc_heading_buffer_level', $GLOBALS)) {
+        return;
+    }
+
+    $start_level = (int) $GLOBALS['tdt_v183_muc_heading_buffer_level'];
+    unset($GLOBALS['tdt_v183_muc_heading_buffer_level']);
+
+    if (ob_get_level() <= $start_level) {
+        return;
+    }
+
+    $buffer = ob_get_clean();
+    $legacy = '<div class="tdt-muc-in-intro__title" role="heading" aria-level="1">Mực in</div>';
+    $semantic = '<h1 class="tdt-muc-in-intro__title">Mực in</h1>';
+
+    echo str_replace($legacy, $semantic, $buffer);
+}, 2);
 
 /* A div became a semantic H1 in v1.8.3; keep the approved visual spacing. */
 add_action('wp_enqueue_scripts', function () {
