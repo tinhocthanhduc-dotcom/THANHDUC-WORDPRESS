@@ -10,31 +10,31 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect representative static page DOM
+      - name: Inspect static page main DOM
         run: |
           set -e
-          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
           python - <<'PY'
           import subprocess,re
           urls=[
-            'https://thanhduc.vn/chinh-sach-ban-hang/?tdt_v1837_audit=1',
-            'https://thanhduc.vn/bang-gia/?tdt_v1837_audit=1',
-            'https://thanhduc.vn/thanh-toan-van-chuyen/?tdt_v1837_audit=1',
+            'https://thanhduc.vn/bang-gia/?tdt_v1837_main=1',
+            'https://thanhduc.vn/thanh-toan-van-chuyen/?tdt_v1837_main=1',
+            'https://thanhduc.vn/chinh-sach-quy-dinh/?tdt_v1837_main=1',
+            'https://thanhduc.vn/tin-tuc/?tdt_v1837_main=1',
           ]
           chrome=subprocess.check_output(['bash','-lc','command -v google-chrome || command -v chromium || command -v chromium-browser'],text=True).strip()
           for url in urls:
-              out=subprocess.check_output([chrome,'--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--virtual-time-budget=8000','--dump-dom',url],text=True,errors='replace')
+              out=subprocess.check_output([chrome,'--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--virtual-time-budget=7000','--dump-dom',url],text=True,errors='replace')
               print('\nURL',url)
               body=re.search(r'<body[^>]*class="([^"]+)"',out,re.I)
               print('BODY',body.group(1) if body else 'NO_BODY')
               h1=[re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x)).strip() for x in re.findall(r'<h1\b[^>]*>(.*?)</h1>',out,re.I|re.S)]
               print('H1',h1)
-              for cls in ['page-title','entry-title','entry-content','page-wrapper','content-area','large-12','large-9']:
-                  print(cls,out.lower().count(cls.lower()))
-              for needle in ['page-title','entry-content','main']:
-                  pos=out.lower().find(needle.lower())
-                  if pos>=0:
-                      frag=out[max(0,pos-700):pos+5000]
-                      print('FRAG',needle,re.sub(r'\s+',' ',frag))
-                      break
+              main=re.search(r'<main\b[^>]*id="main"[^>]*>(.*?)</main>',out,re.I|re.S)
+              if main:
+                  frag=re.sub(r'\s+',' ',main.group(0))
+                  print('MAIN',frag[:18000])
+              else:
+                  pos=out.lower().find('<main')
+                  frag=out[pos:pos+18000] if pos>=0 else ''
+                  print('MAIN_FALLBACK',re.sub(r'\s+',' ',frag))
           PY
