@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Thanh Duc Tools
  * Description: Custom functions and compatibility fixes for thanhduc.vn
- * Version: 1.8.3
+ * Version: 1.8.3.1
  * Author: Thanh Duc
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('THANHDUC_TOOLS_VERSION', '1.8.3');
+define('THANHDUC_TOOLS_VERSION', '1.8.3.1');
 define('THANHDUC_TOOLS_FILE', __FILE__);
 define('THANHDUC_TOOLS_DIR', plugin_dir_path(__FILE__));
 define('THANHDUC_TOOLS_URL', plugin_dir_url(__FILE__));
@@ -72,6 +72,10 @@ $thanhduc_tools_modules = [
     'includes/archive-muc-in-v144.php',
     'includes/archive-muc-in-v145.php',
     'includes/archive-muc-in-v146.php',
+
+    // v1.8.3.1: final semantic H1 guard loaded after legacy Muc in modules.
+    'includes/category-heading-hotfix-v1831.php',
+
     'includes/homepage-step2b.php',
     'includes/homepage-step4c-structural-cleanup.php',
     'includes/homepage-step4d.php',
