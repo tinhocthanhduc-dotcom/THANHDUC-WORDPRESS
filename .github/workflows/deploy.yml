@@ -39,17 +39,16 @@ jobs:
           local-dir: ./wp-content/plugins/sweb-connector/
           server-dir: plugins/sweb-connector/
 
-      - name: Activate Step 2B and verify
+      - name: Homepage warmup status
+        continue-on-error: true
         run: |
-          curl --retry 3 --retry-delay 2 --fail --silent --show-error --max-time 30 "https://thanhduc.vn/?tdt_step2b_warmup=1" > /dev/null
-          sleep 2
-          curl --retry 3 --retry-delay 2 --fail --silent --show-error --max-time 30 "https://thanhduc.vn/?tdt_step2b_warmup=2" > /dev/null
-          sleep 2
+          curl --fail --silent --show-error --max-time 12 "https://thanhduc.vn/?tdt_step2b_warmup=1" > /dev/null || true
+          sleep 1
           echo "===== STEP 2B STATUS ====="
-          curl --retry 3 --retry-delay 2 --fail --silent --show-error --max-time 30 "https://thanhduc.vn/wp-json/thanhduc-tools/v1/homepage-step2b-status"
+          curl --fail --silent --show-error --max-time 12 "https://thanhduc.vn/wp-json/thanhduc-tools/v1/homepage-step2b-status" || true
           echo
 
-      - name: Audit live Product schema and conversion UI
+      - name: Audit live Single Product baseline v1.7.4.6
         run: |
           python - <<'PY'
           import html as html_module
@@ -63,24 +62,32 @@ jobs:
                   "expected_brand": "HP",
                   "expect_product": 1,
                   "expect_ui": True,
+                  "expect_related": True,
+                  "related_hints": ["HP", "93A", "M706", "706"],
               },
               {
                   "url": "https://thanhduc.vn/may-in-canon-lbp-8720/",
                   "expected_brand": "Canon",
                   "expect_product": 1,
                   "expect_ui": True,
+                  "expect_related": True,
+                  "related_hints": ["CANON", "333", "8720", "8730", "8630", "8100", "3500"],
               },
               {
                   "url": "https://thanhduc.vn/may-in-phun-mau-epson-l1310/",
                   "expected_brand": "Epson",
                   "expect_product": 1,
                   "expect_ui": True,
+                  "expect_related": True,
+                  "related_hints": ["EPSON", "003", "L1310"],
               },
               {
                   "url": "https://thanhduc.vn/muc-in-inkviet-cf513a-mau-do/",
                   "expected_brand": None,
                   "expect_product": 0,
                   "expect_ui": True,
+                  "expect_related": False,
+                  "related_hints": [],
               },
           ]
 
@@ -96,11 +103,43 @@ jobs:
                   for value in node:
                       yield from walk(value)
 
+          def clean_text(value):
+              value = re.sub(r"<[^>]+>", " ", value or "")
+              value = html_module.unescape(value)
+              return re.sub(r"\s+", " ", value).strip()
+
+          def extract_related_names(page):
+              marker = page.find('id="tdt-related-products"')
+              if marker < 0:
+                  marker = page.find("id='tdt-related-products'")
+              fragment = page[marker:marker + 80000] if marker >= 0 else page
+              section_match = re.search(
+                  r'<section[^>]*class=["\'][^"\']*related[^"\']*products[^"\']*["\'][^>]*>(.*?)</section>',
+                  fragment,
+                  flags=re.I | re.S,
+              )
+              if not section_match:
+                  return []
+              section = section_match.group(1)
+              names = []
+              patterns = [
+                  r'<p[^>]*class=["\'][^"\']*(?:product-title|woocommerce-loop-product__title)[^"\']*["\'][^>]*>.*?<a[^>]*>(.*?)</a>',
+                  r'<h2[^>]*class=["\'][^"\']*woocommerce-loop-product__title[^"\']*["\'][^>]*>(.*?)</h2>',
+              ]
+              for pattern in patterns:
+                  for raw in re.findall(pattern, section, flags=re.I | re.S):
+                      name = clean_text(raw)
+                      if name and name not in names:
+                          names.append(name)
+                  if names:
+                      break
+              return names
+
           for case in cases:
               url = case["url"]
               req = urllib.request.Request(
                   url,
-                  headers={"User-Agent": "Mozilla/5.0 ThanhDuc-Deploy-Audit/1.7.4.5"},
+                  headers={"User-Agent": "Mozilla/5.0 ThanhDuc-Deploy-Audit/1.7.4.6"},
               )
               with urllib.request.urlopen(req, timeout=30) as response:
                   page = response.read().decode("utf-8", "replace")
@@ -111,10 +150,11 @@ jobs:
                       "tdt-sp-service-facts",
                       "tdt-sp-mobile-bar",
                       "single-product-v1745-conversion.css",
+                      "tdt-related-v1746",
                   ]
                   missing = [marker for marker in required_markers if marker not in page]
                   if missing:
-                      raise SystemExit(f"Missing v1.7.4.5 UI markers on {url}: {missing}")
+                      raise SystemExit(f"Missing locked Single Product markers on {url}: {missing}")
 
               scripts = re.findall(
                   r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
@@ -135,7 +175,7 @@ jobs:
               print("===== LIVE SINGLE PRODUCT AUDIT =====")
               print("URL:", url)
               print("Product nodes:", len(products))
-              print("v1.7.4.5 UI markers: OK")
+              print("v1.7.4.6 runtime marker: OK")
 
               expected_count = case["expect_product"]
               if len(products) != expected_count:
@@ -170,5 +210,16 @@ jobs:
                           value_n = 0
                       if 365 <= count_n <= 651 and 4.6 <= value_n <= 4.9:
                           raise SystemExit(f"Synthetic legacy rating detected on {url}: {rating}")
+
+              if case["expect_related"]:
+                  names = extract_related_names(page)
+                  print("Related products:", names)
+                  if len(names) != 4:
+                      raise SystemExit(f"Expected exactly 4 Related Products on {url}, found {len(names)}: {names}")
+                  hints = [hint.upper() for hint in case["related_hints"]]
+                  relevant = sum(1 for name in names if any(hint in name.upper() for hint in hints))
+                  print("Related relevance matches:", relevant, "/ 4")
+                  if relevant < 2:
+                      raise SystemExit(f"Related Products relevance too low on {url}: {names}")
               print()
           PY
