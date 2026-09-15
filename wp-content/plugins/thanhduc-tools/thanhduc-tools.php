@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Thanh Duc Tools
  * Description: Custom functions and compatibility fixes for thanhduc.vn
- * Version: 1.8.5.0
+ * Version: 1.8.5.1
  * Author: Thanh Duc
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('THANHDUC_TOOLS_VERSION', '1.8.5.0');
+define('THANHDUC_TOOLS_VERSION', '1.8.5.1');
 define('THANHDUC_TOOLS_FILE', __FILE__);
 define('THANHDUC_TOOLS_DIR', plugin_dir_path(__FILE__));
 define('THANHDUC_TOOLS_URL', plugin_dir_url(__FILE__));
@@ -73,6 +73,9 @@ $thanhduc_tools_modules = [
 
     // v1.8.5.0: measured performance + Technical SEO cleanup.
     'includes/performance-seo-v1850.php',
+
+    // v1.8.5.1: anonymous origin full-page cache writer + shared-cache policy.
+    'includes/cache-architecture-v1851.php',
 
     'includes/frontend-assets.php',
     'includes/header-ui.php',
