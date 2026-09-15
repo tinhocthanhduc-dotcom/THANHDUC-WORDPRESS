@@ -14,7 +14,7 @@ jobs:
         run: |
           set -e
           CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
-          "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=10000 --dump-dom 'https://thanhduc.vn/hop-muc-nap-bao-nhieu-lan-thi-nen-thay-moi/?tdt_v1836_final=1' > page.html
+          "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=10000 --dump-dom 'https://thanhduc.vn/hop-muc-nap-bao-nhieu-lan-thi-nen-thay-moi/?tdt_v1836_final=2' > page.html
           curl --fail --silent --show-error --max-time 20 'https://thanhduc.vn/wp-content/plugins/thanhduc-tools/assets/css/single-post-v1836.css' > style.css
           python - <<'PY'
           import re
