@@ -1,0 +1,49 @@
+name: Audit Cache Architecture v1.8.5.1
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-cache-v1851-temp.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Measure live cache headers and TTFB
+        run: |
+          set -e
+          UA='Mozilla/5.0 ThanhDuc-Cache-Audit/1.8.5.1'
+          probe() {
+            name="$1"; url="$2"; cookie_file="${3:-}"
+            echo "=== $name ==="
+            for i in 1 2 3; do
+              rm -f headers.txt
+              if [ -n "$cookie_file" ]; then
+                curl -L -sS --retry 2 --max-time 60 -A "$UA" -b "$cookie_file" -c "$cookie_file" -D headers.txt -o /dev/null \
+                  -w "run=$i code=%{http_code} ttfb=%{time_starttransfer} total=%{time_total} effective=%{url_effective}\n" "$url"
+              else
+                curl -L -sS --retry 2 --max-time 60 -A "$UA" -D headers.txt -o /dev/null \
+                  -w "run=$i code=%{http_code} ttfb=%{time_starttransfer} total=%{time_total} effective=%{url_effective}\n" "$url"
+              fi
+              grep -Ei '^(HTTP/|cf-cache-status:|cache-control:|age:|set-cookie:|server:|x-cache|x-litespeed-cache|x-wp-cf-super-cache|x-proxy-cache|vary:)' headers.txt || true
+            done
+            echo
+          }
+
+          probe HOME https://thanhduc.vn/
+          probe PRODUCT https://thanhduc.vn/may-in-phun-mau-epson-l1310/
+          probe PRODUCT_CAT https://thanhduc.vn/muc-in/
+          probe POST https://thanhduc.vn/sua-may-in/
+          probe STATIC_PAGE https://thanhduc.vn/thanh-toan-van-chuyen/
+          probe SEARCH 'https://thanhduc.vn/?s=canon+2900&post_type=product'
+          probe ACCOUNT https://thanhduc.vn/tai-khoan/
+          probe CART https://thanhduc.vn/gio-hang/
+
+          rm -f woo.txt
+          echo '=== CREATE WOO SESSION ==='
+          curl -L -sS --retry 2 --max-time 60 -A "$UA" -c woo.txt -b woo.txt -o /dev/null \
+            -w 'add_to_cart code=%{http_code} ttfb=%{time_starttransfer} effective=%{url_effective}\n' \
+            'https://thanhduc.vn/?add-to-cart=11999&tdt_cache_audit=1'
+          probe HOME_WITH_WOO_SESSION https://thanhduc.vn/ woo.txt
+          probe CHECKOUT_WITH_WOO_SESSION https://thanhduc.vn/thanh-toan/ woo.txt
