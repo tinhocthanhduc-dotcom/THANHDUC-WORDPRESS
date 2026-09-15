@@ -1,0 +1,39 @@
+name: Audit Cart Checkout v1.8.3.9
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-cart-checkout-v1839-temp.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect cart and checkout DOM
+        run: |
+          set -e
+          rm -f cookies.txt
+          curl -L --fail --silent --show-error --max-time 30 -c cookies.txt -b cookies.txt 'https://thanhduc.vn/?add-to-cart=11999&tdt_v1839=1' >/dev/null
+          curl -L --fail --silent --show-error --max-time 30 -c cookies.txt -b cookies.txt 'https://thanhduc.vn/gio-hang/?tdt_v1839=1' > cart.html
+          curl -L --fail --silent --show-error --max-time 30 -c cookies.txt -b cookies.txt 'https://thanhduc.vn/thanh-toan/?tdt_v1839=1' > checkout.html
+          curl -L --fail --silent --show-error --max-time 30 'https://thanhduc.vn/gio-hang/?tdt_v1839_empty=1' > empty.html
+          python - <<'PY'
+          import re
+          for name in ['cart','checkout','empty']:
+              page=open(name+'.html',encoding='utf-8',errors='replace').read()
+              body=re.search(r'<body[^>]*class=["\']([^"\']+)',page,re.I)
+              h1=[re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x)).strip() for x in re.findall(r'<h1\b[^>]*>(.*?)</h1>',page,re.I|re.S)]
+              print('\nSTATE',name)
+              print('BODY',body.group(1) if body else '')
+              print('H1',h1)
+              for token in [
+                  'tdt-commerce-steps','woocommerce-cart-form','cart_totals','wc-proceed-to-checkout',
+                  'checkout.woocommerce-checkout','customer_details','order_review','payment_method_bacs',
+                  'payment_method_cod','place_order','woocommerce-error','wc-empty-cart-message','return-to-shop'
+              ]:
+                  print(token,page.count(token))
+              main=re.search(r'<main\b[^>]*id=["\']main["\'][^>]*>(.*?)</main>',page,re.I|re.S)
+              frag=re.sub(r'\s+',' ',main.group(0) if main else page)
+              print('MAIN',frag[:18000])
+          PY
