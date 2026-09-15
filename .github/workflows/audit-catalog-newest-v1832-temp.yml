@@ -1,0 +1,73 @@
+name: Audit v1.8.3.2 Newest Catalog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-catalog-newest-v1832-temp.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify newest products are default on catalog archives
+        run: |
+          python - <<'PY'
+          import html
+          import re
+          import urllib.request
+          import urllib.parse
+
+          ua='Mozilla/5.0 ThanhDuc-Catalog-Newest-Audit/1.8.3.2'
+          failed=[]
+
+          def fetch(url):
+              req=urllib.request.Request(url,headers={'User-Agent':ua,'Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=40) as r:
+                  return r.status,r.geturl(),r.read().decode('utf-8','replace')
+
+          def product_links(page):
+              links=[]
+              for m in re.finditer(r'<a\b[^>]+href=["\'](https://thanhduc\.vn/[^"\']+/)["\'][^>]*>',page,re.I):
+                  url=html.unescape(m.group(1))
+                  if any(x in url for x in ['/san-pham/','/muc-in/','/may-in/','/gio-hang/','/thanh-toan/']):
+                      continue
+                  if url not in links:
+                      links.append(url)
+              return links
+
+          archives=[
+              ('shop','https://thanhduc.vn/san-pham/'),
+              ('muc_in','https://thanhduc.vn/muc-in/'),
+              ('may_in','https://thanhduc.vn/may-in/'),
+          ]
+
+          for name,base in archives:
+              s0,u0,p0=fetch(base)
+              sd,ud,pd=fetch(base+'?orderby=date')
+              sp,up,pp=fetch(base+'?orderby=price')
+              a=product_links(p0)[:16]
+              b=product_links(pd)[:16]
+              c=product_links(pp)[:16]
+              marker='tdt-catalog-newest-first-v1832' in p0
+              selected_date=bool(re.search(r'<option[^>]+value=["\']date["\'][^>]*selected|<option[^>]+selected[^>]+value=["\']date["\']',p0,re.I))
+              print('\n====',name,'====')
+              print('HTTP',s0,sd,sp,'marker',marker,'selected_date',selected_date)
+              print('DEFAULT',a[:8])
+              print('DATE   ',b[:8])
+              print('PRICE  ',c[:8])
+              if s0!=200 or sd!=200 or sp!=200: failed.append(name+' HTTP')
+              if not marker: failed.append(name+' marker')
+              if a[:12] != b[:12]: failed.append(name+' default != date')
+              if a[:8] == c[:8]: failed.append(name+' explicit price not respected')
+
+          # Search must retain relevance module and must not receive catalog-newest marker.
+          ss,us,ps=fetch('https://thanhduc.vn/?s=W1510A&post_type=product')
+          print('\nSEARCH HTTP',ss,'newest marker', 'tdt-catalog-newest-first-v1832' in ps, 'search marker', 'tdt-smart-search-v181' in ps)
+          if ss!=200: failed.append('search HTTP')
+          if 'tdt-catalog-newest-first-v1832' in ps: failed.append('search incorrectly newest-sorted')
+
+          if failed:
+              raise SystemExit('v1.8.3.2 audit failed: '+' | '.join(failed))
+          print('\nCATALOG NEWEST-FIRST v1.8.3.2: PASS')
+          PY
