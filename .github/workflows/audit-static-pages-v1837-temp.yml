@@ -1,0 +1,24 @@
+name: Audit Static Pages v1.8.3.7
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-static-pages-v1837-temp.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inventory public WordPress pages
+        run: |
+          set -e
+          curl --fail --silent --show-error --max-time 30 'https://thanhduc.vn/wp-json/wp/v2/pages?per_page=100&_fields=id,slug,title,link,status' > pages.json
+          python - <<'PY'
+          import json
+          pages=json.load(open('pages.json',encoding='utf-8'))
+          print('COUNT',len(pages))
+          for p in pages:
+              title=(p.get('title') or {}).get('rendered','')
+              print(f"{p.get('id')}\t{p.get('slug')}\t{title}\t{p.get('link')}")
+          PY
