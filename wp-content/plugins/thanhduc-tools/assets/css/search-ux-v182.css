@@ -1,0 +1,108 @@
+/* v1.8.2 - Header live-search UX polish. */
+
+#masthead form.tdt-live-search-v182 .live-search-results {
+    position: relative;
+    z-index: 50;
+}
+
+#masthead form.tdt-live-search-v182 .autocomplete-suggestions {
+    top: 4px;
+    width: 100% !important;
+    max-height: 420px !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #e2e7ed;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 14px 36px rgba(16, 42, 76, 0.16);
+}
+
+#masthead form.tdt-live-search-v182 .autocomplete-suggestion {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 11px;
+    min-height: 66px;
+    padding: 8px 11px;
+    border-bottom: 1px solid #eef1f4;
+    background: #fff;
+    color: #26364a;
+    cursor: pointer;
+}
+
+#masthead form.tdt-live-search-v182 .autocomplete-suggestion:last-child {
+    border-bottom: 0;
+}
+
+#masthead form.tdt-live-search-v182 .autocomplete-suggestion:hover,
+#masthead form.tdt-live-search-v182 .autocomplete-suggestion.autocomplete-selected {
+    background: #f7f9fc;
+}
+
+#masthead form.tdt-live-search-v182 .autocomplete-suggestion .search-image {
+    grid-row: 1 / span 2;
+    width: 52px;
+    height: 52px;
+    padding: 3px;
+    object-fit: contain;
+    border: 1px solid #edf0f3;
+    border-radius: 7px;
+    background: #fff;
+}
+
+#masthead form.tdt-live-search-v182 .autocomplete-suggestion .search-name {
+    min-width: 0;
+    overflow: hidden;
+    color: #1f2d3d;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+}
+
+#masthead form.tdt-live-search-v182 .autocomplete-suggestion .search-name strong {
+    color: #d71920;
+    font-weight: 800;
+}
+
+#masthead form.tdt-live-search-v182 .autocomplete-suggestion .search-price {
+    grid-column: 3;
+    white-space: nowrap;
+    color: #d71920;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#masthead form.tdt-live-search-v182 .autocomplete-no-suggestion {
+    padding: 14px;
+    color: #667085;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 849px) {
+    #masthead form.tdt-live-search-v182 .search-field {
+        font-size: 16px;
+    }
+
+    #masthead form.tdt-live-search-v182 .autocomplete-suggestions {
+        max-height: 360px !important;
+    }
+
+    #masthead form.tdt-live-search-v182 .autocomplete-suggestion {
+        grid-template-columns: 46px minmax(0, 1fr);
+        min-height: 58px;
+        column-gap: 9px;
+        padding: 7px 9px;
+    }
+
+    #masthead form.tdt-live-search-v182 .autocomplete-suggestion .search-image {
+        width: 44px;
+        height: 44px;
+    }
+
+    #masthead form.tdt-live-search-v182 .autocomplete-suggestion .search-price {
+        grid-column: 2;
+        margin-top: 2px;
+    }
+}
