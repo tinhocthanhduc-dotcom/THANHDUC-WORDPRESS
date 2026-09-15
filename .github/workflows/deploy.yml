@@ -48,3 +48,10 @@ jobs:
           echo "===== STEP 2B STATUS ====="
           curl --fail --silent --show-error --max-time 30 "https://thanhduc.vn/wp-json/thanhduc-tools/v1/homepage-step2b-status"
           echo
+
+      - name: Related image root-cause diagnostics
+        run: |
+          echo "===== RELATED IMAGE DIAGNOSTICS ====="
+          curl --fail --silent --show-error --max-time 60 \
+            "https://thanhduc.vn/wp-json/thanhduc-tools/v1/related-image-diagnostics?slug=epson-057-mau-do-nhat" \
+            | python -m json.tool
