@@ -23,7 +23,7 @@
 
         for (var i = 0; i < nodes.length; i += 1) {
             var text = normalizeText(nodes[i].textContent);
-            if (text.indexOf('BAI VIET DA TIM THAY') !== -1) {
+            if (text.indexOf('BAI VIET DA TIM THAY') !== -1 || text.indexOf('BAI VIET LIEN QUAN') !== -1) {
                 return nodes[i];
             }
         }
@@ -67,6 +67,37 @@
         return posts[0].parentElement;
     }
 
+    function disableFlickity(grid) {
+        if (!grid) return;
+
+        try {
+            if (window.jQuery && window.jQuery.fn && window.jQuery.fn.flickity) {
+                var $grid = window.jQuery(grid);
+                var instance = $grid.data('flickity');
+                if (instance) {
+                    $grid.flickity('destroy');
+                }
+            }
+        } catch (error) {
+            /* CSS fallback below neutralizes leftover Flickity wrappers. */
+        }
+
+        [
+            'slider',
+            'row-slider',
+            'slider-nav-reveal',
+            'slider-nav-push',
+            'flickity-enabled',
+            'is-draggable'
+        ].forEach(function (className) {
+            grid.classList.remove(className);
+        });
+
+        grid.removeAttribute('data-flickity-options');
+        grid.removeAttribute('tabindex');
+        grid.style.height = '';
+    }
+
     function decorateReadMore(post) {
         var inner = post.querySelector('.blog-post-inner');
         var titleLink = post.querySelector('.post-title a, h1 a, h2 a, h3 a, h4 a, h5 a');
@@ -89,13 +120,14 @@
 
     function decorate() {
         if (!document.body.classList.contains('tdt-category-related-posts-v1833')) return false;
-        if (document.querySelector('.tdt-category-related-posts-grid')) return true;
 
         var heading = findHeading();
         if (!heading) return false;
 
-        var grid = findGrid(heading);
+        var grid = document.querySelector('.tdt-category-related-posts-grid') || findGrid(heading);
         if (!grid) return false;
+
+        disableFlickity(grid);
 
         heading.textContent = 'Bài viết liên quan';
         heading.classList.add('tdt-category-related-posts__title');
@@ -119,6 +151,9 @@
             if (!isAfterHeading(heading, post)) return;
 
             post.classList.add('tdt-category-related-post-card');
+            post.style.width = '';
+            post.style.left = '';
+            post.style.transform = '';
             decorateReadMore(post);
         });
 
@@ -141,6 +176,7 @@
     }
 
     window.addEventListener('load', function () {
-        if (!document.querySelector('.tdt-category-related-posts-grid')) run();
+        run();
+        window.setTimeout(run, 250);
     }, { once: true });
 }());
