@@ -36,6 +36,7 @@ $thanhduc_tools_modules = [
     'includes/single-product-v1733.php',
     'includes/single-product-v1734.php',
     'includes/related-image-diagnostics.php',
+    'includes/related-image-v2-diagnostics.php',
     'includes/product-quick-specs-admin-v1723.php',
     'includes/product-quick-specs-admin-v1724.php',
     'includes/archive-muc-in-v140.php',
@@ -75,7 +76,6 @@ if (
     (string) ini_get('opcache.validate_timestamps') === '0'
 ) {
     @opcache_invalidate(__FILE__, true);
-
     foreach ($thanhduc_tools_modules as $relative_path) {
         $module_path = THANHDUC_TOOLS_DIR . $relative_path;
         if (is_file($module_path)) {
