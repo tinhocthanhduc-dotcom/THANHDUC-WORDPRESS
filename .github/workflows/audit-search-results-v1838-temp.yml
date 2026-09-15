@@ -10,29 +10,49 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect product search DOM
+      - name: Final verify product search UI
         run: |
           set -e
           CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          curl --fail --silent --show-error --max-time 20 'https://thanhduc.vn/wp-content/plugins/thanhduc-tools/assets/css/search-results-v1838.css' > style.css
           python - <<'PY'
-          import subprocess,re
+          import subprocess,re,html as htmllib
           chrome=subprocess.check_output(['bash','-lc','command -v google-chrome || command -v chromium || command -v chromium-browser'],text=True).strip()
-          urls=[
-            ('has','https://thanhduc.vn/?s=canon+2900&post_type=product&tdt_v1838=1'),
-            ('none','https://thanhduc.vn/?s=zzzztdtnomatch999&post_type=product&tdt_v1838=1'),
+          cases=[
+            ('has','https://thanhduc.vn/?s=canon+2900&post_type=product&tdt_v1838_final=1','canon 2900'),
+            ('none','https://thanhduc.vn/?s=zzzztdtnomatch999&post_type=product&tdt_v1838_final=1','zzzztdtnomatch999'),
           ]
-          for key,url in urls:
-              page=subprocess.check_output([chrome,'--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--virtual-time-budget=7000','--dump-dom',url],text=True,errors='replace')
-              body=re.search(r'<body[^>]*class="([^"]+)"',page,re.I)
-              h1=[re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x)).strip() for x in re.findall(r'<h1\b[^>]*>(.*?)</h1>',page,re.I|re.S)]
-              print('\nSTATE',key)
-              print('BODY',body.group(1) if body else '')
-              print('H1',h1)
-              print('products',page.count('woocommerce-loop-product__title'))
-              print('result-count',page.count('woocommerce-result-count'))
-              print('ordering',page.count('woocommerce-ordering'))
-              print('no-products',page.count('woocommerce-info'))
-              main=re.search(r'<main\b[^>]*id="main"[^>]*>(.*?)</main>',page,re.I|re.S)
-              frag=re.sub(r'\s+',' ',main.group(0) if main else page)
-              print('MAIN',frag[:15000])
+          css=open('style.css',encoding='utf-8',errors='replace').read()
+          all_ok=True
+          for state,url,query in cases:
+              page=subprocess.check_output([chrome,'--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--virtual-time-budget=8000','--dump-dom',url],text=True,errors='replace')
+              h1=[htmllib.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x)).strip()) for x in re.findall(r'<h1\b[^>]*>(.*?)</h1>',page,re.I|re.S)]
+              checks={
+                'body marker':'tdt-product-search-v1838' in page,
+                'css asset':'search-results-v1838.css' in page,
+                'search hero':'tdt-search-results-intro' in page,
+                'one h1':len(h1)==1,
+                'query h1':len(h1)==1 and h1[0]==f'Kết quả tìm kiếm: “{query}”',
+                'legacy hidden title removed':'You searched for' not in ''.join(h1),
+                'legacy cats removed':'custom-horizontal-cats' not in page,
+              }
+              if state=='has':
+                  checks['products preserved']=page.count('woocommerce-loop-product__title') > 0
+                  checks['result toolbar']='tdt-category-toolbar' in page and 'woocommerce-ordering' in page
+                  checks['related posts preserved']='Bài viết liên quan' in page
+              else:
+                  checks['no-result message']='woocommerce-no-products-found' in page
+                  checks['empty helper']='tdt-search-empty-help-v181' in page
+              print('\nSTATE',state,'H1',h1)
+              for name,val in checks.items(): print(name,'OK' if val else 'FAIL')
+              all_ok=all_ok and all(checks.values())
+          css_checks={
+            'no-result card CSS':'.woocommerce-no-products-found' in css,
+            'toolbar CSS':'.tdt-category-toolbar' in css,
+            'legacy cats fallback CSS':'.custom-horizontal-cats' in css,
+          }
+          for name,val in css_checks.items(): print(name,'OK' if val else 'FAIL')
+          all_ok=all_ok and all(css_checks.values())
+          if not all_ok: raise SystemExit('v1.8.3.8 search UI audit failed')
+          print('SEARCH RESULTS UI v1.8.3.8: PASS')
           PY
