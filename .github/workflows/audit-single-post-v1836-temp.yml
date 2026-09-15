@@ -10,36 +10,22 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify live Single Post UI
+      - name: Diagnose duplicate H1 markup
         run: |
           set -e
           CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
-          "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=10000 --dump-dom 'https://thanhduc.vn/hop-muc-nap-bao-nhieu-lan-thi-nen-thay-moi/?tdt_v1836_verify=1' > page.html
-          curl --fail --silent --show-error --max-time 20 'https://thanhduc.vn/wp-content/plugins/thanhduc-tools/assets/css/single-post-v1836.css' > style.css
+          "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=10000 --dump-dom 'https://thanhduc.vn/hop-muc-nap-bao-nhieu-lan-thi-nen-thay-moi/?tdt_v1836_diag=1' > page.html
           python - <<'PY'
           import re
           page=open('page.html',encoding='utf-8',errors='replace').read()
-          css=open('style.css',encoding='utf-8',errors='replace').read()
-          h1s=[re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x)).strip() for x in re.findall(r'<h1\b[^>]*>(.*?)</h1>',page,re.I|re.S)]
-          checks={
-              'body marker': 'tdt-single-post-v1836' in page,
-              'css asset': 'single-post-v1836.css' in page,
-              'one h1': len(h1s) == 1,
-              'visible title is h1': bool(re.search(r'<h1[^>]*class="[^"]*entry-title[^"]*"[^>]*>\s*Hộp mực nạp bao nhiêu lần thì nên thay mới\?\s*</h1>',page,re.I|re.S)),
-              'legacy visible p title removed': not bool(re.search(r'<p[^>]*class="[^"]*entry-title[^"]*"',page,re.I)),
-              'hidden legacy h1 removed': '#fff0' not in ''.join(re.findall(r'<h1\b[^>]*style=["\'][^"\']*["\'][^>]*>.*?</h1>',page,re.I|re.S)).lower(),
-              'post meta': 'tdt-post-meta' in page and 'phút đọc' in page,
-              'reading wrapper': 'tdt-post-reading' in page,
-              'cta': 'tdt-post-cta' in page and 'Zalo tư vấn' in page,
-              'related section': 'tdt-post-related' in page and 'Bài viết liên quan' in page,
-              'three related cards': page.count('tdt-post-related__card') == 3,
-              'content width CSS': 'max-width: 860px' in css,
-              'related 3-col CSS': 'grid-template-columns: repeat(3, minmax(0, 1fr))' in css,
-          }
-          for k,v in checks.items(): print(k, 'OK' if v else 'FAIL')
-          print('H1S',h1s)
-          print('related cards',page.count('tdt-post-related__card'))
-          if not all(checks.values()):
-              raise SystemExit('v1.8.3.6 Single Post audit failed')
-          print('SINGLE POST v1.8.3.6: PASS')
+          matches=list(re.finditer(r'<h1\b[^>]*>.*?</h1>',page,re.I|re.S))
+          print('H1 count',len(matches))
+          for i,m in enumerate(matches,1):
+              frag=page[max(0,m.start()-650):min(len(page),m.end()+900)]
+              print('\n=== H1',i,'===')
+              print(re.sub(r'\s+',' ',frag))
+          pmatches=list(re.finditer(r'<p\b[^>]*class=["\'][^"\']*entry-title[^"\']*["\'][^>]*>.*?</p>',page,re.I|re.S))
+          print('\nP entry-title count',len(pmatches))
+          for i,m in enumerate(pmatches,1):
+              print(i,re.sub(r'\s+',' ',m.group(0)))
           PY
