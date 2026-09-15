@@ -10,40 +10,90 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect asset sources and sitemap scope
+      - name: Final verify performance and Technical SEO
         run: |
           set -e
           python - <<'PY'
-          import re, urllib.request, urllib.error, html as htmlmod
+          import re, urllib.request, urllib.error, html as htmlmod, sys
           base='https://thanhduc.vn'
           ua={'User-Agent':'Mozilla/5.0 ThanhDuc-Perf-Audit/1.8.5.0'}
-          def fetch(url):
-            req=urllib.request.Request(url if url.startswith('http') else base+url,headers=ua)
+          def fetch(path):
+            url=path if path.startswith('http') else base+path
+            req=urllib.request.Request(url,headers=ua)
             try:
               with urllib.request.urlopen(req,timeout=45) as r:
                 return r.status,r.read().decode('utf-8','replace')
             except urllib.error.HTTPError as e:
               return e.code,e.read().decode('utf-8','replace')
+          def assets(page):
+            css=len(re.findall(r'<link\b[^>]+rel=["\'][^"\']*stylesheet',page,re.I))
+            js=len(re.findall(r'<script\b[^>]+src=',page,re.I))
+            return css,js
+          def canon(page):
+            x=re.findall(r'<link[^>]+rel=["\'][^"\']*canonical[^"\']*["\'][^>]+href=["\']([^"\']+)',page,re.I)
+            if not x: x=re.findall(r'<link[^>]+href=["\']([^"\']+)["\'][^>]+rel=["\'][^"\']*canonical',page,re.I)
+            return [htmlmod.unescape(v) for v in x]
+          def robots(page):
+            return [htmlmod.unescape(x).lower() for x in re.findall(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\']([^"\']+)',page,re.I)]
 
-          for name,path in [('home','/'),('product','/may-in-phun-mau-epson-l1310/'),('product_cat','/muc-in/'),('post','/sua-may-in/')]:
-            status,page=fetch(path)
-            css=re.findall(r'<link\b[^>]+rel=["\'][^"\']*stylesheet[^"\']*["\'][^>]+href=["\']([^"\']+)',page,re.I)
-            if not css:
-              css=re.findall(r'<link\b[^>]+href=["\']([^"\']+)["\'][^>]+rel=["\'][^"\']*stylesheet',page,re.I)
-            js=re.findall(r'<script\b[^>]+src=["\']([^"\']+)',page,re.I)
-            print('\n===',name,'HTTP',status,'===')
-            print('CSS',len(css))
-            for u in css: print(' CSS',htmlmod.unescape(u))
-            print('JS',len(js))
-            for u in js: print(' JS',htmlmod.unescape(u))
+          checks={}
+          samples={
+            'home':'/',
+            'product':'/may-in-phun-mau-epson-l1310/',
+            'product_cat':'/muc-in/',
+            'post':'/sua-may-in/',
+          }
+          limits={
+            'home':(33,38),
+            'product':(18,30),
+            'product_cat':(20,31),
+            'post':(13,24),
+          }
+          for name,path in samples.items():
+            st,page=fetch(path+'?tdt_v1850_final=1' if '?' not in path else path+'&tdt_v1850_final=1')
+            css,js=assets(page)
+            print(name,'HTTP',st,'CSS',css,'JS',js,'marker','tdt-performance-seo-v1850' in page)
+            checks[name+' http']=st==200
+            checks[name+' marker']='tdt-performance-seo-v1850' in page
+            checks[name+' assets']=css<=limits[name][0] and js<=limits[name][1]
+            if name=='product':
+              high=bool(re.search(r'<img\b[^>]*fetchpriority=["\']high["\']',page,re.I))
+              eager=bool(re.search(r'<img\b[^>]*loading=["\']eager["\'][^>]*fetchpriority=["\']high["\']|<img\b[^>]*fetchpriority=["\']high["\'][^>]*loading=["\']eager["\']',page,re.I))
+              print('product fetchpriority high',high,'eager+high',eager)
+              checks['product lcp priority']=high
 
-          print('\n=== SITEMAP INDEX ===')
-          status,index=fetch('/sitemap_index.xml')
-          locs=re.findall(r'<loc>(.*?)</loc>',index,re.I|re.S)
-          print('index HTTP',status,'entries',len(locs))
-          for loc in locs:
-            st,xml=fetch(htmlmod.unescape(loc))
-            children=re.findall(r'<loc>(.*?)</loc>',xml,re.I|re.S)
-            print(loc,'HTTP',st,'URLS',len(children))
-            for x in children[:8]: print(' ',htmlmod.unescape(x))
+          st,checkout=fetch('/thanh-toan/?tdt_v1850_final=1')
+          checkout_c=canon(checkout)
+          print('checkout canonical',checkout_c,'robots',robots(checkout))
+          checks['checkout canonical']=checkout_c==['https://thanhduc.vn/thanh-toan/']
+          checks['checkout noindex']=any('noindex' in x for x in robots(checkout))
+
+          st,tag=fetch('/tag/brother-lc563bk/?tdt_v1850_final=1')
+          print('tag HTTP',st,'robots',robots(tag))
+          checks['post tag noindex']=st==200 and any('noindex' in x for x in robots(tag))
+
+          st,ptag=fetch('/tu-khoa/hp-335a/?tdt_v1850_final=1')
+          print('product tag HTTP',st,'robots',robots(ptag))
+          checks['product tag noindex']=st==200 and any('noindex' in x for x in robots(ptag))
+
+          st,index=fetch('/sitemap_index.xml?tdt_v1850_final=1')
+          sitemap_locs=[htmlmod.unescape(x) for x in re.findall(r'<loc>(.*?)</loc>',index,re.I|re.S)]
+          print('sitemap entries',sitemap_locs)
+          checks['sitemap blocks removed']=not any('blocks-sitemap' in x for x in sitemap_locs)
+          checks['sitemap post tags removed']=not any('post_tag-sitemap' in x for x in sitemap_locs)
+          checks['sitemap product tags removed']=not any('product_tag-sitemap' in x for x in sitemap_locs)
+
+          st,pages=fetch('/page-sitemap.xml?tdt_v1850_final=1')
+          page_locs=[htmlmod.unescape(x) for x in re.findall(r'<loc>(.*?)</loc>',pages,re.I|re.S)]
+          print('page sitemap',page_locs)
+          blocked=['/gio-hang/','/thanh-toan/','/tai-khoan/','/404-error-page/']
+          checks['system pages removed']=all(not any(b in x for x in page_locs) for b in blocked)
+
+          failed=[]
+          for k,v in checks.items():
+            print(k, 'OK' if v else 'FAIL')
+            if not v: failed.append(k)
+          if failed:
+            raise SystemExit('v1.8.5.0 verification failed: '+', '.join(failed))
+          print('PERFORMANCE SEO v1.8.5.0: PASS')
           PY
