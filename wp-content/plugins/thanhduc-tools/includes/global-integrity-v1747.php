@@ -21,16 +21,18 @@ if (!function_exists('tdt_v1747_company_profile')) {
         }
 
         $profile = [
-            'name'          => 'CÔNG TY TNHH TM - DV TIN HỌC THÀNH ĐỨC',
-            'tax_id'        => '0313015734',
-            'address_line1' => '58 Đường Mã Lò',
-            'ward'          => 'P. Bình Trị Đông',
-            'city'          => 'TP. Hồ Chí Minh',
-            'address'       => '58 Đường Mã Lò, P. Bình Trị Đông, TP. Hồ Chí Minh',
-            'phone_display' => '0888 304 668',
-            'phone_digits'  => '0888304668',
-            'email'         => 'info@thanhduc.vn',
-            'zalo_url'      => 'https://zalo.me/0888304668',
+            'name'               => 'CÔNG TY TNHH TM - DV TIN HỌC THÀNH ĐỨC',
+            'tax_id'             => '0313015734',
+            'address_line1'      => '58 Đường Mã Lò',
+            'ward'               => 'P. Bình Trị Đông',
+            'city'               => 'TP. Hồ Chí Minh',
+            'address'            => '58 Đường Mã Lò, P. Bình Trị Đông, TP. Hồ Chí Minh',
+            'phone_display'      => '0888 304 668',
+            'phone_digits'       => '0888304668',
+            'tech_phone_display' => '0888 799 559',
+            'tech_phone_digits'  => '0888799559',
+            'email'              => 'info@thanhduc.vn',
+            'zalo_url'           => 'https://zalo.me/0888304668',
         ];
 
         $profile = (array) apply_filters('tdt_company_profile', $profile);
