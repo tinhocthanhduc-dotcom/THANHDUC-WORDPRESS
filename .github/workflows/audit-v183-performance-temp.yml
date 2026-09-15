@@ -10,82 +10,145 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify clean URL performance and semantic SEO
+      - name: Verify live v1.8.3 performance and technical SEO
         run: |
           python - <<'PY'
           import html
           import json
           import re
-          import statistics
           import subprocess
           import urllib.request
 
-          ua='Mozilla/5.0 ThanhDuc-Performance-Audit/1.8.3-clean'
-          urls={
-              'home':'https://thanhduc.vn/',
-              'product':'https://thanhduc.vn/may-in-phun-mau-epson-l1310/',
-              'category':'https://thanhduc.vn/muc-in/',
+          ua = 'Mozilla/5.0 ThanhDuc-v1.8.3-Final-Audit'
+          failed = []
+
+          pages = {
+              'home': 'https://thanhduc.vn/',
+              'product': 'https://thanhduc.vn/may-in-phun-mau-epson-l1310/',
+              'muc_in': 'https://thanhduc.vn/muc-in/',
+              'may_in': 'https://thanhduc.vn/may-in/',
           }
 
-          def curl_once(url):
-              fmt='%{http_code}|%{time_starttransfer}|%{time_total}|%{size_download}|%{url_effective}'
-              proc=subprocess.run([
-                  'curl','--compressed','-L','-sS','--max-time','40','-A',ua,
-                  '-D','-','-o','/dev/null','-w','\nMETRICS:'+fmt,url
-              ],text=True,capture_output=True,check=True)
-              out=proc.stdout
-              head,metrics=out.rsplit('\nMETRICS:',1)
-              code,ttfb,total,size,effective=metrics.strip().split('|',4)
-              h={}
-              for line in head.splitlines():
-                  if ':' in line:
-                      k,v=line.split(':',1); h[k.strip().lower()]=v.strip()
-              return {
-                  'code':int(code),'ttfb':float(ttfb),'total':float(total),'size':int(float(size)),
-                  'effective':effective,'headers':h,
-              }
-
           def fetch(url):
-              req=urllib.request.Request(url,headers={'User-Agent':ua})
-              with urllib.request.urlopen(req,timeout=40) as r:
-                  return r.status,r.geturl(),dict(r.headers.items()),r.read().decode('utf-8','replace')
+              req = urllib.request.Request(url, headers={'User-Agent': ua, 'Cache-Control': 'no-cache'})
+              with urllib.request.urlopen(req, timeout=40) as r:
+                  return r.status, r.geturl(), dict(r.headers.items()), r.read().decode('utf-8', 'replace')
 
           def clean(raw):
-              return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',raw or ''))).strip()
+              return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', raw or ''))).strip()
 
-          for name,url in urls.items():
-              samples=[curl_once(url) for _ in range(5)]
-              print('\n==== CLEAN',name.upper(),'====')
-              print('TTFB',[round(x['ttfb'],3) for x in samples],'median',round(statistics.median(x['ttfb'] for x in samples),3))
-              print('TOTAL',[round(x['total'],3) for x in samples],'median',round(statistics.median(x['total'] for x in samples),3))
-              print('SIZE',[x['size'] for x in samples])
-              for i,x in enumerate(samples,1):
-                  h=x['headers']
-                  print('sample',i,'cf-cache-status=',h.get('cf-cache-status'),'age=',h.get('age'),'cache-control=',h.get('cache-control'),'content-encoding=',h.get('content-encoding'))
+          def attrs(page, tag, attr):
+              results = []
+              for raw in re.findall(r'<' + tag + r'\b[^>]*>', page, re.I):
+                  m = re.search(r'\b' + re.escape(attr) + r'=["\']([^"\']+)["\']', raw, re.I)
+                  if m:
+                      results.append(html.unescape(m.group(1)))
+              return results
 
-              status,final,headers,page=fetch(url)
-              head=page.split('</head>',1)[0] if '</head>' in page else page
-              head_scripts=re.findall(r'<script\b[^>]*src=["\'][^"\']+["\'][^>]*>',head,re.I)
-              head_blocking=[]
-              for tag in head_scripts:
-                  low=tag.lower()
-                  if ' defer' not in low and ' async' not in low and 'type="module"' not in low and "type='module'" not in low:
-                      src=re.search(r'src=["\']([^"\']+)',tag,re.I)
-                      head_blocking.append(src.group(1) if src else '')
-              print('HEAD external scripts',len(head_scripts),'blocking',len(head_blocking),head_blocking)
+          def h1_texts(page):
+              return [clean(x) for x in re.findall(r'<h1\b[^>]*>(.*?)</h1>', page, re.I | re.S)]
 
-              h1matches=list(re.finditer(r'<h1\b[^>]*>.*?</h1>',page,re.I|re.S))
-              print('H1 count',len(h1matches))
-              for idx,m in enumerate(h1matches,1):
-                  print('H1',idx,'TEXT',clean(m.group(0)))
-                  print('H1',idx,'HTML',re.sub(r'\s+',' ',m.group(0))[:1000])
+          results = {}
+          for name, url in pages.items():
+              status, final, headers, page = fetch(url)
+              results[name] = page
+              css = [x for x in attrs(page, 'link', 'href') if '.css' in x]
+              js = attrs(page, 'script', 'src')
+              h1s = h1_texts(page)
+              print('\n====', name.upper(), '====')
+              print('HTTP', status, 'FINAL', final)
+              print('HTML chars', len(page), 'CSS', len(css), 'JS', len(js))
+              print('H1', len(h1s), h1s)
+              print('v1.8.3 marker', 'tdt-performance-seo-v183' in page)
+              print('step2c', 'homepage-step2c.css' in page, 'step2d', 'homepage-step2d-unmask.css' in page)
 
-              if name=='category':
-                  intro=re.search(r'<section[^>]+tdt-muc-in-intro.*?</section>',page,re.I|re.S)
-                  print('CATEGORY INTRO',re.sub(r'\s+',' ',intro.group(0))[:2500] if intro else 'NOT FOUND')
-                  raws=re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',page,re.I|re.S)
-                  for idx,raw in enumerate(raws,1):
-                      txt=html.unescape(raw.strip())
-                      if '#article' in txt or 'datePublished' in txt or 'dateModified' in txt:
-                          print('CATEGORY SCHEMA BLOCK',idx,txt[:7000])
+              if status != 200:
+                  failed.append(name + ' HTTP')
+              if 'tdt-performance-seo-v183' not in page:
+                  failed.append(name + ' v1.8.3 body marker')
+
+          home = results['home']
+          product = results['product']
+          muc = results['muc_in']
+          may = results['may_in']
+
+          # Semantic H1 ownership.
+          if len(h1_texts(home)) != 1:
+              failed.append('homepage must have exactly 1 H1')
+          if len(h1_texts(muc)) != 1 or h1_texts(muc)[0].strip().lower() != 'mực in':
+              failed.append('/muc-in/ H1')
+          if len(h1_texts(may)) != 1 or 'máy in' not in h1_texts(may)[0].lower():
+              failed.append('/may-in/ H1')
+
+          # Homepage-only CSS must no longer leak to commerce/category pages.
+          for marker in ['homepage-step2c.css', 'homepage-step2d-unmask.css']:
+              if marker not in home:
+                  failed.append('homepage missing ' + marker)
+              if marker in product:
+                  failed.append('product leaked ' + marker)
+              if marker in muc:
+                  failed.append('/muc-in/ leaked ' + marker)
+              if marker in may:
+                  failed.append('/may-in/ leaked ' + marker)
+
+          # Compact custom category schema: ItemList only; Yoast owns page-level graph.
+          custom_match = re.search(
+              r'<script[^>]+id=["\']tdt-v183-category-itemlist["\'][^>]*>(.*?)</script>',
+              muc,
+              re.I | re.S,
+          )
+          if not custom_match:
+              failed.append('v1.8.3 category ItemList missing')
+          else:
+              raw = html.unescape(custom_match.group(1).strip())
+              print('\nCUSTOM ITEMLIST CHARS', len(raw))
+              print('CUSTOM ITEMLIST HEAD', raw[:800])
+              try:
+                  payload = json.loads(raw)
+              except Exception as error:
+                  failed.append('category ItemList invalid JSON: ' + repr(error))
+                  payload = {}
+
+              if payload.get('@type') != 'ItemList':
+                  failed.append('custom schema type is not ItemList')
+              if not payload.get('itemListElement'):
+                  failed.append('custom ItemList has no items')
+              for forbidden in ['#article', 'datePublished', 'dateModified', 'CollectionPage', 'WebSite']:
+                  if forbidden in raw:
+                      failed.append('custom ItemList contains ' + forbidden)
+
+          # Product schema remains intact after category-only override.
+          product_nodes = 0
+          for raw in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', product, re.I | re.S):
+              try:
+                  payload = json.loads(html.unescape(raw.strip()))
+              except Exception:
+                  continue
+              stack = [payload]
+              while stack:
+                  node = stack.pop()
+                  if isinstance(node, dict):
+                      t = node.get('@type')
+                      types = t if isinstance(t, list) else [t]
+                      if 'Product' in types:
+                          product_nodes += 1
+                      stack.extend(node.values())
+                  elif isinstance(node, list):
+                      stack.extend(node)
+          print('PRODUCT schema nodes', product_nodes)
+          if product_nodes != 1:
+              failed.append('product schema node count')
+
+          # Report current compressed transfer for comparison; do not gate network variance.
+          for name, url in [('home', pages['home']), ('product', pages['product']), ('muc_in', pages['muc_in'])]:
+              out = subprocess.check_output([
+                  'curl', '--compressed', '-sS', '-L', '--max-time', '40', '-A', ua,
+                  '-o', '/dev/null', '-w', '%{time_starttransfer}|%{size_download}|%{http_code}', url
+              ], text=True).strip()
+              print('METRIC', name, out)
+
+          if failed:
+              raise SystemExit('v1.8.3 final audit failed: ' + ' | '.join(failed))
+
+          print('\nLIVE PERFORMANCE / TECHNICAL SEO v1.8.3: PASS')
           PY
