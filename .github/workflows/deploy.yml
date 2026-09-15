@@ -346,3 +346,114 @@ jobs:
           print("Cart/Checkout v1.8.0: PASS")
           print("No order submitted.")
           PY
+
+      - name: Audit Search baseline v1.8.2
+        run: |
+          python - <<'PY'
+          import html
+          import json
+          import re
+          import urllib.parse
+          import urllib.request
+
+          ua = {
+              "User-Agent": "Mozilla/5.0 ThanhDuc-Deploy-Audit/1.8.2",
+              "Cache-Control": "no-cache",
+          }
+          base = "https://thanhduc.vn/"
+          ajax = "https://thanhduc.vn/wp-admin/admin-ajax.php"
+          failed = []
+
+          def fetch(url):
+              req = urllib.request.Request(url, headers=ua)
+              with urllib.request.urlopen(req, timeout=35) as response:
+                  return response.status, response.geturl(), response.read().decode("utf-8", "replace")
+
+          def clean(raw):
+              return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw or ""))).strip()
+
+          def product_names(page):
+              names = []
+              for pattern in [
+                  r'<p[^>]*class=["\'][^"\']*product-title[^"\']*["\'][^>]*>.*?<a[^>]*>(.*?)</a>',
+                  r'<h2[^>]*class=["\'][^"\']*woocommerce-loop-product__title[^"\']*["\'][^>]*>(.*?)</h2>',
+              ]:
+                  for raw in re.findall(pattern, page, re.I | re.S):
+                      name = clean(raw)
+                      if name and name not in names:
+                          names.append(name)
+                  if names:
+                      break
+              return names
+
+          status, _, home = fetch(base + "?tdt_search_deploy=1")
+          home_checks = {
+              "homepage HTTP": status == 200,
+              "search UX marker": "tdt-search-ux-v182" in home,
+              "search UX CSS": "search-ux-v182.css" in home,
+              "search UX JS": "search-ux-v182.js" in home,
+              "Flatsome live search": "flatsome-live-search.js" in home,
+              "live result containers": home.count("live-search-results") >= 2,
+          }
+          for name, ok in home_checks.items():
+              print(name + ":", "OK" if ok else "FAIL")
+              if not ok:
+                  failed.append(name)
+
+          cases = {
+              "4003DW": ("4003DW", "MÁY IN"),
+              "W1510A": ("W1510A", None),
+              "TN-B022": ("TN-B022", None),
+              "B2080DW": ("B022", None),
+          }
+
+          for query, (hint, required_type) in cases.items():
+              url = ajax + "?" + urllib.parse.urlencode({
+                  "action": "flatsome_ajax_search_products",
+                  "query": query,
+                  "tdt_search_deploy": "1",
+              })
+              status, _, raw = fetch(url)
+              try:
+                  payload = json.loads(raw)
+              except Exception as error:
+                  failed.append(query + " invalid JSON: " + repr(error))
+                  continue
+
+              suggestions = payload.get("suggestions", []) if isinstance(payload, dict) else []
+              products = [item for item in suggestions if isinstance(item, dict) and item.get("type") == "Product"]
+              pages = [item for item in suggestions if isinstance(item, dict) and item.get("type") == "Page"]
+              ids = [item.get("id") for item in products]
+              first = products[0].get("value", "") if products else ""
+
+              checks = {
+                  "HTTP": status == 200,
+                  "has products": bool(products),
+                  "products <= 8": len(products) <= 8,
+                  "pages <= 2": len(pages) <= 2,
+                  "unique IDs": len(ids) == len(set(ids)),
+                  "first relevant": hint.upper() in first.upper(),
+                  "first type": required_type is None or required_type in first.upper(),
+              }
+              print("AJAX", query, "first=", first, "products=", len(products), "pages=", len(pages))
+              for name, ok in checks.items():
+                  print("  " + name + ":", "OK" if ok else "FAIL")
+                  if not ok:
+                      failed.append(query + " :: " + name)
+
+          status, _, page = fetch(base + "?" + urllib.parse.urlencode({
+              "s": "4003DW",
+              "post_type": "product",
+              "tdt_search_deploy": "1",
+          }))
+          names = product_names(page)
+          full_ok = status == 200 and bool(names) and "4003DW" in names[0].upper() and "MÁY IN" in names[0].upper()
+          print("FULL SEARCH 4003DW:", names[:4], "OK" if full_ok else "FAIL")
+          if not full_ok:
+              failed.append("full search 4003DW model-first ranking")
+
+          if failed:
+              raise SystemExit("Search v1.8.2 regression: " + " | ".join(failed))
+
+          print("Search v1.8.2: PASS")
+          PY
