@@ -72,6 +72,17 @@ function thanhduc_tools_render_footer_v1() {
     $privacy_url = get_privacy_policy_url();
     $year = wp_date('Y');
 
+    $company_name = function_exists('tdt_v1747_company') ? (string) tdt_v1747_company('name', 'CÔNG TY TNHH TM - DV TIN HỌC THÀNH ĐỨC') : 'CÔNG TY TNHH TM - DV TIN HỌC THÀNH ĐỨC';
+    $tax_id = function_exists('tdt_v1747_company') ? (string) tdt_v1747_company('tax_id', '0313015734') : '0313015734';
+    $address_line1 = function_exists('tdt_v1747_company') ? (string) tdt_v1747_company('address_line1', '58 Đường Mã Lò') : '58 Đường Mã Lò';
+    $ward = function_exists('tdt_v1747_company') ? (string) tdt_v1747_company('ward', 'P. Bình Trị Đông') : 'P. Bình Trị Đông';
+    $city = function_exists('tdt_v1747_company') ? (string) tdt_v1747_company('city', 'TP. Hồ Chí Minh') : 'TP. Hồ Chí Minh';
+    $address = function_exists('tdt_v1747_company') ? (string) tdt_v1747_company('address', '58 Đường Mã Lò, P. Bình Trị Đông, TP. Hồ Chí Minh') : '58 Đường Mã Lò, P. Bình Trị Đông, TP. Hồ Chí Minh';
+    $phone_display = function_exists('tdt_v1747_company') ? (string) tdt_v1747_company('phone_display', '0888 304 668') : '0888 304 668';
+    $phone_digits = function_exists('tdt_v1747_company') ? (string) tdt_v1747_company('phone_digits', '0888304668') : '0888304668';
+    $email = function_exists('tdt_v1747_company') ? (string) tdt_v1747_company('email', 'info@thanhduc.vn') : 'info@thanhduc.vn';
+    $zalo_url = function_exists('tdt_v1747_company') ? (string) tdt_v1747_company('zalo_url', 'https://zalo.me/0888304668') : 'https://zalo.me/0888304668';
+
     $products = [
         ['Mực in', home_url('/muc-in/')],
         ['Máy in', home_url('/may-in/')],
@@ -83,10 +94,10 @@ function thanhduc_tools_render_footer_v1() {
         ['Nạp mực tận nơi', home_url('/nap-muc-may-in/')],
         ['Sửa máy in', home_url('/dich-vu/dich-vu-may-in/')],
         ['Bảo trì máy in', home_url('/dich-vu/')],
-        ['Hỗ trợ kỹ thuật', 'tel:0888799559'],
+        ['Hỗ trợ kỹ thuật', 'tel:' . $phone_digits],
     ];
 
-    $map_query = rawurlencode('58 Đường Mã Lò, Phường Bình Trị Đông, TP Hồ Chí Minh');
+    $map_query = rawurlencode($address);
     $map_embed = 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2692.7232226904753!2d106.60502053209035!3d10.759792588606066!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752c37d7000629%3A0xa47909b4fd53373b!2zTeG7sWMgaW4gVGjDoG5oIMSQ4bupYyAtIFPhu61hIGNo4buvYSwgbuG6oXAgbeG7sWMgbcOheSBpbg!5e0!3m2!1svi!2s!4v1789377097942!5m2!1svi!2s';
     $map_link  = 'https://www.google.com/maps/search/?api=1&query=' . $map_query;
     ?>
@@ -101,12 +112,12 @@ function thanhduc_tools_render_footer_v1() {
                             <strong>THÀNH ĐỨC</strong>
                         <?php endif; ?>
                     </a>
-                    <h2>CÔNG TY TNHH TM - DV TIN HỌC THÀNH ĐỨC</h2>
+                    <h2><?php echo esc_html($company_name); ?></h2>
                     <ul class="tdt-site-footer__info">
-                        <li><span class="tdt-site-footer__info-icon"><?php echo thanhduc_tools_footer_v1_icon('pin'); ?></span><span>58 Đường Mã Lò, P. Bình Trị Đông,<br>TP. Hồ Chí Minh</span></li>
-                        <li><span class="tdt-site-footer__info-icon"><?php echo thanhduc_tools_footer_v1_icon('doc'); ?></span><span>MST: 0313015734</span></li>
-                        <li><span class="tdt-site-footer__info-icon"><?php echo thanhduc_tools_footer_v1_icon('phone'); ?></span><span>Hotline: <a href="tel:0888304668">0888 304 668</a></span></li>
-                        <li><span class="tdt-site-footer__info-icon"><?php echo thanhduc_tools_footer_v1_icon('mail'); ?></span><span>Email: <a href="mailto:info@thanhduc.vn">info@thanhduc.vn</a></span></li>
+                        <li><span class="tdt-site-footer__info-icon"><?php echo thanhduc_tools_footer_v1_icon('pin'); ?></span><span><?php echo esc_html($address_line1 . ', ' . $ward); ?>,<br><?php echo esc_html($city); ?></span></li>
+                        <li><span class="tdt-site-footer__info-icon"><?php echo thanhduc_tools_footer_v1_icon('doc'); ?></span><span>MST: <?php echo esc_html($tax_id); ?></span></li>
+                        <li><span class="tdt-site-footer__info-icon"><?php echo thanhduc_tools_footer_v1_icon('phone'); ?></span><span>Hotline: <a href="tel:<?php echo esc_attr($phone_digits); ?>"><?php echo esc_html($phone_display); ?></a></span></li>
+                        <li><span class="tdt-site-footer__info-icon"><?php echo thanhduc_tools_footer_v1_icon('mail'); ?></span><span>Email: <a href="mailto:<?php echo esc_attr($email); ?>"><?php echo esc_html($email); ?></a></span></li>
                     </ul>
                     <div class="tdt-site-footer__slogan">Đồng hành cùng hiệu suất của bạn!</div>
                 </div>
@@ -131,12 +142,12 @@ function thanhduc_tools_render_footer_v1() {
 
                 <div class="tdt-site-footer__contact">
                     <h3>Liên hệ nhanh</h3>
-                    <a class="tdt-site-footer__call" href="tel:0888304668">
+                    <a class="tdt-site-footer__call" href="tel:<?php echo esc_attr($phone_digits); ?>">
                         <span class="tdt-site-footer__contact-icon"><?php echo thanhduc_tools_footer_v1_icon('phone'); ?></span>
-                        <span><small>Gọi ngay</small><strong>0888 304 668</strong></span>
+                        <span><small>Gọi ngay</small><strong><?php echo esc_html($phone_display); ?></strong></span>
                         <?php echo thanhduc_tools_footer_v1_icon('arrow'); ?>
                     </a>
-                    <a class="tdt-site-footer__zalo" href="https://zalo.me/0888304668" target="_blank" rel="noopener">
+                    <a class="tdt-site-footer__zalo" href="<?php echo esc_url($zalo_url); ?>" target="_blank" rel="noopener">
                         <span class="tdt-site-footer__contact-icon"><?php echo thanhduc_tools_footer_v1_icon('zalo'); ?></span>
                         <strong>Zalo tư vấn</strong>
                         <?php echo thanhduc_tools_footer_v1_icon('arrow'); ?>
@@ -155,7 +166,7 @@ function thanhduc_tools_render_footer_v1() {
                     </div>
                     <div class="tdt-site-footer__map-copy">
                         <h3>Địa chỉ cửa hàng</h3>
-                        <p>58 Đường Mã Lò,<br>P. Bình Trị Đông, TP.HCM</p>
+                        <p><?php echo esc_html($address_line1); ?>,<br><?php echo esc_html($ward . ', ' . $city); ?></p>
                         <a href="<?php echo esc_url($map_link); ?>" target="_blank" rel="noopener">Xem đường đi <?php echo thanhduc_tools_footer_v1_icon('external'); ?></a>
                     </div>
                 </div>
@@ -168,7 +179,7 @@ function thanhduc_tools_render_footer_v1() {
                             <span class="tdt-site-footer__social-icon tdt-site-footer__social-icon--fb"><?php echo thanhduc_tools_footer_v1_icon('facebook'); ?></span>
                             <span><strong>Facebook Thành Đức</strong><small>Theo dõi để cập nhật ưu đãi</small></span>
                         </a>
-                        <a href="https://zalo.me/0888304668" target="_blank" rel="noopener">
+                        <a href="<?php echo esc_url($zalo_url); ?>" target="_blank" rel="noopener">
                             <span class="tdt-site-footer__social-icon tdt-site-footer__social-icon--zalo"><?php echo thanhduc_tools_footer_v1_icon('zalo'); ?></span>
                             <span><strong>Zalo OA / Tư vấn</strong><small>Nhắn tin nhanh</small></span>
                         </a>
