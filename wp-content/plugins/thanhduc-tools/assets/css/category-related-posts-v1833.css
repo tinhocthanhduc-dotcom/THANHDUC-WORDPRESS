@@ -1,10 +1,12 @@
 /* ==========================================================
-   v1.8.3.3 - Product category related posts
-   Scope: product_cat only; data/query remain unchanged.
+   v1.8.3.4 - Category/search related posts layout fix
+   Flatsome Flickity is disabled for this block; CSS also has a
+   fallback for any leftover Flickity wrappers.
    ========================================================== */
 
 body.tdt-category-related-posts-v1833 .tdt-category-related-posts__header {
     width: 100% !important;
+    max-width: none !important;
     margin: 36px 0 18px !important;
     padding: 24px 0 0 !important;
     border-top: 1px solid #e8edf3 !important;
@@ -38,17 +40,42 @@ body.tdt-category-related-posts-v1833 .tdt-category-related-posts__title::before
 body.tdt-category-related-posts-v1833 .tdt-category-related-posts-grid {
     width: 100% !important;
     max-width: none !important;
+    min-width: 0 !important;
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 20px !important;
+    gap: 18px !important;
     align-items: stretch !important;
     margin: 0 !important;
     padding: 0 !important;
     left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    overflow: visible !important;
+    height: auto !important;
+}
+
+/* Neutralize any Flickity structure that survives a late theme init. */
+body.tdt-category-related-posts-v1833 .tdt-category-related-posts-grid > .flickity-viewport {
+    display: contents !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+body.tdt-category-related-posts-v1833 .tdt-category-related-posts-grid .flickity-slider {
+    display: contents !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    left: auto !important;
     transform: none !important;
 }
 
-body.tdt-category-related-posts-v1833 .tdt-category-related-posts-grid > .tdt-category-related-post-card {
+body.tdt-category-related-posts-v1833 .tdt-category-related-posts-grid .flickity-button,
+body.tdt-category-related-posts-v1833 .tdt-category-related-posts-grid .flickity-page-dots {
+    display: none !important;
+}
+
+body.tdt-category-related-posts-v1833 .tdt-category-related-post-card {
     width: auto !important;
     max-width: none !important;
     min-width: 0 !important;
@@ -56,6 +83,10 @@ body.tdt-category-related-posts-v1833 .tdt-category-related-posts-grid > .tdt-ca
     flex-basis: auto !important;
     margin: 0 !important;
     padding: 0 !important;
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
     grid-column: auto !important;
     grid-row: auto !important;
 }
