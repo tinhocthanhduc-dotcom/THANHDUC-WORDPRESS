@@ -85,7 +85,7 @@ add_action('woocommerce_before_shop_loop', function () {
     echo '</span>';
     echo '<div class="tdt-muc-in-intro__main">';
     echo '<span class="tdt-muc-in-intro__eyebrow">Danh mục sản phẩm</span>';
-    echo '<div class="tdt-muc-in-intro__title" role="heading" aria-level="1">Mực in</div>';
+    echo '<h1 class="tdt-muc-in-intro__title">Mực in</h1>';
     echo '<span class="tdt-muc-in-intro__underline" aria-hidden="true"></span>';
     echo '<div class="tdt-muc-in-intro__desc">Mực chính hãng &amp; tương thích · Chọn nhanh theo hãng và mã mực</div>';
     echo '</div>';
