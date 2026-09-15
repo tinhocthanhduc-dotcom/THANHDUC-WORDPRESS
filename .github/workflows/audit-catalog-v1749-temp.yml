@@ -10,99 +10,16 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Scan public WooCommerce catalog
+      - name: Confirm catalog category slugs
         run: |
           python - <<'PY'
-          import collections
-          import json
-          import re
-          import time
-          import urllib.parse
-          import urllib.request
-
-          base = 'https://thanhduc.vn/wp-json/wc/store/v1/products'
-          products = []
-          page = 1
-          while True:
-              url = base + '?' + urllib.parse.urlencode({'per_page': 100, 'page': page, '_fields': 'id,name,permalink,prices,images,categories,is_purchasable,is_in_stock'})
-              req = urllib.request.Request(url, headers={'User-Agent': 'ThanhDuc-Catalog-Audit/1.7.4.9'})
-              try:
-                  with urllib.request.urlopen(req, timeout=30) as r:
-                      batch = json.loads(r.read().decode('utf-8'))
-              except Exception as e:
-                  if page == 1:
-                      raise
-                  print('stop page', page, repr(e))
-                  break
-              if not batch:
-                  break
-              products.extend(batch)
-              print('page', page, 'count', len(batch))
-              if len(batch) < 100:
-                  break
-              page += 1
-              if page > 30:
-                  break
-              time.sleep(.2)
-
-          print('\nTOTAL_PRODUCTS', len(products))
-
-          cat_counts = collections.Counter()
-          for p in products:
-              for c in p.get('categories') or []:
-                  cat_counts[c.get('name','')] += 1
-          print('\nTOP_CATEGORIES')
-          for name, count in cat_counts.most_common(80):
-              print(f'{count:4} | {name}')
-
-          core_terms = [
-              'máy in','may in','printer','mực','muc ','toner','cartridge','drum','trống','trong ',
-              'scan','scanner','linh kiện','linh kien','photocopy','photo copy','bill','mã vạch','ma vach',
-              'ruy băng','ruy bang','ribbon','giấy in','giay in','văn phòng phẩm','van phong pham','máy fax','may fax'
-          ]
-          suspect_terms = [
-              'máy tính','may tinh','gaming','laptop','cpu','mainboard','bo mạch chủ','ram ','ssd','hdd','vga',
-              'card màn hình','card man hinh','case ','nguồn máy tính','nguon may tinh','màn hình','man hinh',
-              'bàn phím','ban phim','chuột','chuot ','wifi usb','router','camera','điện thoại','dien thoai'
-          ]
-          def text(p):
-              cats = ' '.join(c.get('name','') for c in (p.get('categories') or []))
-              return (p.get('name','') + ' ' + cats).lower()
-
-          suspects=[]; missing_image=[]; no_price=[]; uncategorized=[]
-          for p in products:
-              t=text(p)
-              is_core=any(k in t for k in core_terms)
-              is_suspect=any(k in t for k in suspect_terms)
-              if is_suspect and not is_core:
-                  suspects.append(p)
-              if not p.get('images'):
-                  missing_image.append(p)
-              price=((p.get('prices') or {}).get('price') or '').strip()
-              if not price or set(price) <= {'0'}:
-                  no_price.append(p)
-              cats=p.get('categories') or []
-              if not cats:
-                  uncategorized.append(p)
-
-          def show(title, items, limit=120):
-              print('\n'+title, len(items))
-              for p in items[:limit]:
-                  cats=', '.join(c.get('name','') for c in (p.get('categories') or []))
-                  price=(p.get('prices') or {}).get('price')
-                  print(f"{p.get('id')} | {p.get('name')} | cats=[{cats}] | price={price} | {p.get('permalink')}")
-
-          show('SUSPECT_NON_CORE', suspects)
-          show('MISSING_IMAGE', missing_image)
-          show('NO_PRICE_OR_ZERO', no_price, 80)
-          show('UNCATEGORIZED', uncategorized)
-
-          print('\nSUMMARY')
-          print(json.dumps({
-              'total': len(products),
-              'suspect_non_core': len(suspects),
-              'missing_image': len(missing_image),
-              'no_price_or_zero': len(no_price),
-              'uncategorized': len(uncategorized),
-          }, ensure_ascii=False))
+          import json, urllib.request
+          url='https://thanhduc.vn/wp-json/wc/store/v1/products/categories?per_page=100'
+          req=urllib.request.Request(url,headers={'User-Agent':'ThanhDuc-Catalog-Audit/1.7.4.9'})
+          with urllib.request.urlopen(req,timeout=30) as r:
+              data=json.loads(r.read().decode('utf-8'))
+          for c in data:
+              name=(c.get('name') or '')
+              if name in ['Thiết bị tin học','Chuột máy tính','Bàn phím','Màn hình'] or 'tin học' in name.lower():
+                  print(c.get('id'), '|', c.get('slug'), '|', name, '| count=', c.get('count'))
           PY
