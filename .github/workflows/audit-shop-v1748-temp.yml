@@ -11,7 +11,7 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify live shop catalog
+      - name: Verify raw live shop HTML
         run: |
           sleep 6
           python - <<'PY'
@@ -34,18 +34,11 @@ jobs:
               value = re.sub(r'<[^>]+>', ' ', value or '')
               return re.sub(r'\s+', ' ', html_module.unescape(value)).strip()
 
-          h1s = re.findall(r'<h1\b[^>]*>(.*?)</h1>', page, flags=re.I|re.S)
-          print('H1S:', [clean(v) for v in h1s])
-          for needle in ['tdt-shop-catalog-v1748', 'tdt-shop-intro', 'Sản phẩm Thành Đức', 'Chọn nhanh:']:
-              idx = page.find(needle)
-              print('NEEDLE', needle, 'INDEX', idx)
-              if idx >= 0:
-                  print('SNIP:', re.sub(r'\s+', ' ', page[max(0, idx-500):idx+1200]))
-
+          h1s = [clean(v) for v in re.findall(r'<h1\b[^>]*>(.*?)</h1>', page, flags=re.I|re.S)]
+          print('H1S:', h1s)
           checks = {
               'shop body marker': 'tdt-shop-catalog-v1748' in page,
-              'shop intro': 'tdt-shop-intro' in page,
-              'shop title text': 'Sản phẩm Thành Đức' in page,
+              'one canonical H1': h1s == ['Sản phẩm Thành Đức'],
               'quick nav': 'tdt-shop-quick' in page and 'Chọn nhanh:' in page,
               'shop css': 'shop-catalog-v1748.css' in page,
               'shared card js': 'product-category-framework.js' in page,
@@ -57,7 +50,38 @@ jobs:
               if not ok:
                   failed.append(name)
           if failed:
-              raise SystemExit('Shop audit failed: ' + ', '.join(failed))
+              raise SystemExit('Raw shop audit failed: ' + ', '.join(failed))
+          PY
 
-          print('LIVE SHOP CATALOG v1.7.4.8: PASS')
+      - name: Verify rendered DOM in Chrome
+        run: |
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
+          echo "Chrome: $CHROME"
+          test -n "$CHROME"
+          "$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=6000 \
+            --dump-dom "https://thanhduc.vn/san-pham/?tdt_v1748_browser=${GITHUB_RUN_ID}" > /tmp/shop-v1748.html
+
+          python - <<'PY'
+          import re
+          page = open('/tmp/shop-v1748.html', 'r', encoding='utf-8', errors='replace').read()
+
+          card_ready = len(re.findall(r'\btdt-category-card-ready\b', page))
+          print('decorated cards:', card_ready)
+          checks = {
+              'framework ready': 'tdt-category-framework-ready' in page,
+              'cards decorated': card_ready >= 8,
+              'legacy category nav tagged': 'tdt-category-legacy-nav' in page,
+              'desktop tech support tagged': 'tdt-step4a-tech-support' in page,
+              'canonical hotline tagged': 'tdt-step4a-hotline' in page,
+              'new CTA text': ('Liên hệ giá' in page or 'Xem chi tiết' in page),
+          }
+          failed = []
+          for name, ok in checks.items():
+              print(name + ':', 'OK' if ok else 'FAIL')
+              if not ok:
+                  failed.append(name)
+          if failed:
+              raise SystemExit('Rendered shop audit failed: ' + ', '.join(failed))
+
+          print('LIVE SHOP CATALOG v1.7.4.8 BROWSER AUDIT: PASS')
           PY
