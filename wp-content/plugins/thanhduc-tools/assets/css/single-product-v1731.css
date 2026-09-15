@@ -1,0 +1,53 @@
+/* ==========================================================
+   v1.7.3.1 - Related product image sizing fix
+   Flatsome can leave the image anchor shrink-wrapped to the
+   intrinsic thumbnail size. Force every image wrapper to fill
+   the visual box so object-fit can scale products correctly.
+   ========================================================== */
+
+body.tdt-single-product.tdt-single-related-v173 .related .box-image,
+body.tdt-single-product.tdt-single-related-v173 .related-products-wrapper .box-image {
+    overflow: hidden !important;
+}
+
+body.tdt-single-product.tdt-single-related-v173 .related .box-image > div,
+body.tdt-single-product.tdt-single-related-v173 .related .box-image .image-fade_in_back,
+body.tdt-single-product.tdt-single-related-v173 .related .box-image .image-none,
+body.tdt-single-product.tdt-single-related-v173 .related .box-image > a,
+body.tdt-single-product.tdt-single-related-v173 .related .box-image div > a,
+body.tdt-single-product.tdt-single-related-v173 .related-products-wrapper .box-image > div,
+body.tdt-single-product.tdt-single-related-v173 .related-products-wrapper .box-image .image-fade_in_back,
+body.tdt-single-product.tdt-single-related-v173 .related-products-wrapper .box-image .image-none,
+body.tdt-single-product.tdt-single-related-v173 .related-products-wrapper .box-image > a,
+body.tdt-single-product.tdt-single-related-v173 .related-products-wrapper .box-image div > a {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body.tdt-single-product.tdt-single-related-v173 .related .box-image img:not(.tdt-related-secondary-image),
+body.tdt-single-product.tdt-single-related-v173 .related-products-wrapper .box-image img:not(.tdt-related-secondary-image) {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 92% !important;
+    max-height: 164px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: auto !important;
+    padding: 0 !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+}
+
+@media (max-width: 849px) {
+    body.tdt-single-product.tdt-single-related-v173 .related .box-image img:not(.tdt-related-secondary-image),
+    body.tdt-single-product.tdt-single-related-v173 .related-products-wrapper .box-image img:not(.tdt-related-secondary-image) {
+        max-width: 94% !important;
+        max-height: 128px !important;
+    }
+}
