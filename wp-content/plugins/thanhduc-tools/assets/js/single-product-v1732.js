@@ -43,7 +43,7 @@
             ctx.drawImage(img, 0, 0, w, h);
             var data = ctx.getImageData(0, 0, w, h).data;
             var minX = w, minY = h, maxX = -1, maxY = -1;
-            var threshold = 246;
+            var threshold = 240;
             var alphaThreshold = 20;
 
             for (var y = 0; y < h; y += 1) {
@@ -72,12 +72,12 @@
 
             if (occupancy >= 0.58) return;
 
-            var target = 0.78;
-            var scale = clamp(target / Math.max(occupancy, 0.08), 1.25, 5.5);
+            var target = 0.80;
+            var scale = clamp(target / Math.max(occupancy, 0.06), 1.25, 7.2);
             var centerX = ((minX + maxX) / 2) / w;
             var centerY = ((minY + maxY) / 2) / h;
-            var shiftX = (0.5 - centerX) * 100;
-            var shiftY = (0.5 - centerY) * 100;
+            var shiftX = (0.5 - centerX) * 100 * scale;
+            var shiftY = (0.5 - centerY) * 100 * scale;
 
             img.style.setProperty('--tdt-related-scale', scale.toFixed(3));
             img.style.setProperty('--tdt-related-shift-x', shiftX.toFixed(2) + '%');
