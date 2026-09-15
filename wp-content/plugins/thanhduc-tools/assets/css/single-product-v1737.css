@@ -1,8 +1,8 @@
 /* ==========================================================
-   v1.7.3.7 - Connected-component normalized product images
+   v1.7.3.8 - Flatsome image-cover / Flexbox correction
    ========================================================== */
 
-/* Main image: use normalized visible derivative, preserve full original for zoom. */
+/* Main image: keep the visible derivative centered without cropping. */
 body.tdt-single-product.tdt-single-product-v1737 .product-gallery .woocommerce-product-gallery__image,
 body.tdt-single-product.tdt-single-product-v1737 .product-gallery .product-gallery-slider .slide,
 body.tdt-single-product.tdt-single-product-v1737 .product-gallery .flickity-slider > div {
@@ -17,9 +17,9 @@ body.tdt-single-product.tdt-single-product-v1737 .product-gallery img.wp-post-im
 body.tdt-single-product.tdt-single-product-v1737 .product-gallery .woocommerce-product-gallery__image img,
 body.tdt-single-product.tdt-single-product-v1737 .product-gallery .product-gallery-slider img {
     display: block !important;
-    width: 100% !important;
-    height: 350px !important;
-    max-width: 100% !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 94% !important;
     max-height: 350px !important;
     margin: 0 auto !important;
     object-fit: contain !important;
@@ -27,42 +27,100 @@ body.tdt-single-product.tdt-single-product-v1737 .product-gallery .product-galle
     transform: none !important;
 }
 
-/* Related products: make the visual area large enough for tall ink bottles. */
+/* ==========================================================
+   RELATED PRODUCTS
+   Important: Flatsome's .image-cover normally uses padding-top + absolutely
+   positioned images. Do NOT turn every direct div in .box-image into flex;
+   that also catches .image-tools and breaks the image stack.
+   ========================================================== */
 body.tdt-single-product.tdt-single-product-v1737 .related .box-image,
 body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image {
+    position: relative !important;
     height: 250px !important;
     min-height: 250px !important;
     max-height: 250px !important;
     padding: 8px 10px 4px !important;
+    overflow: hidden !important;
+    display: block !important;
+    background: #fff !important;
+}
+
+/* Reset Flatsome's ratio-box mechanism only on the actual image wrapper. */
+body.tdt-single-product.tdt-single-product-v1737 .related .box-image > .image-cover,
+body.tdt-single-product.tdt-single-product-v1737 .related .box-image > .image-zoom,
+body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image > .image-cover,
+body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image > .image-zoom {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding-top: 0 !important;
+    margin: 0 !important;
     overflow: hidden !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
 }
 
-body.tdt-single-product.tdt-single-product-v1737 .related .box-image > div,
-body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image > div,
-body.tdt-single-product.tdt-single-product-v1737 .related .box-image > div > a,
-body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image > div > a {
+body.tdt-single-product.tdt-single-product-v1737 .related .box-image > .image-cover > a,
+body.tdt-single-product.tdt-single-product-v1737 .related .box-image > .image-zoom > a,
+body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image > .image-cover > a,
+body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image > .image-zoom > a {
+    position: relative !important;
+    inset: auto !important;
     width: 100% !important;
     height: 100% !important;
     min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
     display: flex !important;
+    flex: 1 1 100% !important;
     align-items: center !important;
     justify-content: center !important;
 }
 
-body.tdt-single-product.tdt-single-product-v1737 .related .box-image img,
-body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image img {
+/* Critical reset: Flatsome often positions .image-cover img absolutely. */
+body.tdt-single-product.tdt-single-product-v1737 .related .box-image .image-cover img,
+body.tdt-single-product.tdt-single-product-v1737 .related .box-image .image-zoom img,
+body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image .image-cover img,
+body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image .image-zoom img {
+    position: static !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
     display: block !important;
-    width: 100% !important;
-    height: 234px !important;
-    max-width: 100% !important;
-    max-height: 234px !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 92% !important;
+    max-height: 226px !important;
     margin: 0 auto !important;
+    padding: 0 !important;
     object-fit: contain !important;
     object-position: center !important;
     transform: none !important;
+}
+
+/* Undo old v1.7.3.6/v1.7.3.7 broad flex rules on Flatsome overlays. */
+body.tdt-single-product.tdt-single-product-v1737 .related .box-image > .image-tools,
+body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image > .image-tools {
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    display: block !important;
+    flex: none !important;
+}
+
+body.tdt-single-product.tdt-single-product-v1737 .related .box-image > .badge-container,
+body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image > .badge-container {
+    width: auto !important;
+    height: auto !important;
+    display: block !important;
+    flex: none !important;
 }
 
 @media (min-width: 850px) {
@@ -70,6 +128,7 @@ body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-
         flex-basis: 40% !important;
         max-width: 40% !important;
     }
+
     body.tdt-single-product.tdt-single-product-v1737 .product-main .row.content-row > .product-info,
     body.tdt-single-product.tdt-single-product-v1737 .product-main .row.content-row > .product-summary {
         flex-basis: 60% !important;
@@ -87,7 +146,6 @@ body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-
     body.tdt-single-product.tdt-single-product-v1737 .product-gallery img.wp-post-image,
     body.tdt-single-product.tdt-single-product-v1737 .product-gallery .woocommerce-product-gallery__image img,
     body.tdt-single-product.tdt-single-product-v1737 .product-gallery .product-gallery-slider img {
-        height: 285px !important;
         max-height: 285px !important;
     }
 
@@ -99,9 +157,11 @@ body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-
         padding: 6px 7px 3px !important;
     }
 
-    body.tdt-single-product.tdt-single-product-v1737 .related .box-image img,
-    body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image img {
-        height: 158px !important;
+    body.tdt-single-product.tdt-single-product-v1737 .related .box-image .image-cover img,
+    body.tdt-single-product.tdt-single-product-v1737 .related .box-image .image-zoom img,
+    body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image .image-cover img,
+    body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-image .image-zoom img {
+        max-width: 94% !important;
         max-height: 158px !important;
     }
 }
@@ -116,7 +176,6 @@ body.tdt-single-product.tdt-single-product-v1737 .related-products-wrapper .box-
     body.tdt-single-product.tdt-single-product-v1737 .product-gallery img.wp-post-image,
     body.tdt-single-product.tdt-single-product-v1737 .product-gallery .woocommerce-product-gallery__image img,
     body.tdt-single-product.tdt-single-product-v1737 .product-gallery .product-gallery-slider img {
-        height: 240px !important;
         max-height: 240px !important;
     }
 }
