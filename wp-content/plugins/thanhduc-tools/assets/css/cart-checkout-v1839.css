@@ -1,0 +1,421 @@
+/* v1.8.3.9 - Cart / Checkout visual polish */
+
+body.tdt-commerce-v1839 {
+    background: #f6f7f9;
+}
+
+body.tdt-commerce-v1839 .row-main {
+    max-width: 1180px;
+}
+
+.tdt-commerce-page-head {
+    margin: 0 0 16px;
+    padding: 18px 20px;
+    border: 1px solid #e4e7ec;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, .035);
+}
+
+.tdt-commerce-page-head__eyebrow {
+    display: block;
+    margin-bottom: 4px;
+    color: #d71920;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .045em;
+}
+
+.tdt-commerce-page-head h1 {
+    margin: 0;
+    color: #172033;
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.tdt-commerce-page-head p {
+    margin: 7px 0 0;
+    max-width: 760px;
+    color: #667085;
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+body.tdt-commerce-v1839 .tdt-commerce-intro {
+    margin-bottom: 18px;
+}
+
+body.tdt-commerce-v1839 .tdt-commerce-steps {
+    gap: 8px;
+}
+
+body.tdt-commerce-v1839 .tdt-commerce-step {
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .025);
+}
+
+body.tdt-commerce-v1839 .tdt-commerce-intro__text {
+    border: 1px solid #eceff3;
+    border-left: 3px solid #e31b23;
+    border-radius: 8px;
+}
+
+/* Notices and validation */
+body.tdt-commerce-v1839 .woocommerce-info.message-wrapper,
+body.tdt-commerce-v1839 .woocommerce-message.message-wrapper,
+body.tdt-commerce-v1839 .woocommerce-error.message-wrapper {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+body.tdt-commerce-v1839 .woocommerce-error,
+body.tdt-commerce-v1839 .woocommerce-NoticeGroup-checkout {
+    margin-bottom: 14px;
+}
+
+body.tdt-commerce-v1839 .woocommerce-invalid input.input-text,
+body.tdt-commerce-v1839 .woocommerce-invalid textarea,
+body.tdt-commerce-v1839 .woocommerce-invalid .select2-selection--single {
+    border-color: #d92d20 !important;
+    box-shadow: 0 0 0 3px rgba(217, 45, 32, .08) !important;
+}
+
+/* Cart */
+body.tdt-cart-v180.tdt-commerce-v1839 .woocommerce-cart-form,
+body.tdt-cart-v180.tdt-commerce-v1839 .cart_totals,
+body.tdt-cart-v180.tdt-commerce-v1839 .ux-cart-coupon {
+    border-radius: 14px;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .woocommerce-cart-form {
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .04);
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .cart-wrapper {
+    padding: 8px 18px 16px;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 table.shop_table thead th {
+    padding-top: 16px;
+    color: #475467;
+    font-size: 11px;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 table.shop_table tbody td {
+    padding-top: 17px;
+    padding-bottom: 17px;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .product-thumbnail img {
+    width: 84px;
+    height: 84px;
+    border-radius: 10px;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .product-name a {
+    color: #1d2939;
+    font-size: 13.5px;
+    line-height: 1.45;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .ux-quantity {
+    display: inline-flex;
+    align-items: stretch;
+    border: 1px solid #dfe4ea;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .ux-quantity .button,
+body.tdt-cart-v180.tdt-commerce-v1839 .ux-quantity .qty {
+    min-height: 38px;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .ux-quantity .button {
+    min-width: 34px;
+    padding: 0;
+    background: #f8fafc;
+    color: #344054;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .ux-quantity .qty {
+    width: 44px;
+    background: #fff;
+}
+
+/* Flatsome already injects its own continue-shopping button. Keep one CTA only. */
+body.tdt-cart-v180.tdt-commerce-v1839 .actions .continue-shopping {
+    display: none !important;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .tdt-continue-shopping {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .cart_totals > table:first-child {
+    display: none;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .cart_totals {
+    padding: 20px 22px 22px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .04);
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .cart_totals h2 {
+    margin: 0 0 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eef1f4;
+    font-size: 19px;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .wc-proceed-to-checkout .checkout-button {
+    min-height: 50px;
+    border-radius: 10px;
+    line-height: 50px;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .ux-cart-coupon {
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid #e4e7ec;
+    background: #fff;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .ux-cart-coupon .widget-title {
+    margin-bottom: 9px;
+    color: #344054;
+    font-size: 12.5px;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .coupon {
+    margin-bottom: 0;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .coupon input.input-text,
+body.tdt-cart-v180.tdt-commerce-v1839 .coupon .button {
+    min-height: 42px;
+}
+
+/* Checkout */
+body.tdt-checkout-v180.tdt-commerce-v1839 #customer_details,
+body.tdt-checkout-v180.tdt-commerce-v1839 .checkout-sidebar {
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .04);
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 #customer_details {
+    padding: 22px 22px 10px;
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 #customer_details h3,
+body.tdt-checkout-v180.tdt-commerce-v1839 #order_review_heading {
+    margin-bottom: 16px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid #eef1f4;
+    font-size: 19px;
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 .form-row {
+    margin-bottom: 13px;
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 .form-row label {
+    margin-bottom: 6px;
+    color: #344054;
+    font-size: 12.5px;
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 .form-row input.input-text,
+body.tdt-checkout-v180.tdt-commerce-v1839 .form-row textarea,
+body.tdt-checkout-v180.tdt-commerce-v1839 .form-row select,
+body.tdt-checkout-v180.tdt-commerce-v1839 .select2-container .select2-selection--single {
+    min-height: 46px;
+    border-radius: 9px;
+    font-size: 13.5px;
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 .select2-container .select2-selection--single .select2-selection__rendered {
+    line-height: 44px;
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 .select2-container .select2-selection--single .select2-selection__arrow {
+    height: 44px;
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 .checkout-sidebar {
+    padding: 20px 22px 22px !important;
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 #order_review table.shop_table th,
+body.tdt-checkout-v180.tdt-commerce-v1839 #order_review table.shop_table td {
+    padding-top: 11px;
+    padding-bottom: 11px;
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 #payment {
+    background: transparent;
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 #payment .wc_payment_methods {
+    display: grid;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 #payment .wc_payment_method {
+    margin: 0;
+    padding: 11px 12px;
+    border: 1px solid #e1e6ed;
+    border-radius: 10px;
+    background: #fff;
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 #payment .wc_payment_method:has(input:checked) {
+    border-color: #efb3b5;
+    background: #fff8f8;
+    box-shadow: 0 0 0 2px rgba(227, 27, 35, .05);
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 #payment .wc_payment_method label {
+    color: #1d2939;
+    font-size: 13px;
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 #payment .payment_box {
+    margin: 8px 0 0 24px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 #payment .place-order {
+    margin-top: 10px;
+    padding: 12px 0 0;
+    border: 0;
+    background: transparent;
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 #place_order {
+    min-height: 50px;
+    border-radius: 10px;
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 .woocommerce-form-coupon-toggle .message-wrapper {
+    margin-bottom: 12px;
+    border: 1px dashed #d9e0e8;
+    border-radius: 10px;
+    background: #fff;
+}
+
+body.tdt-checkout-v180.tdt-commerce-v1839 form.checkout_coupon {
+    margin: 0 0 14px;
+    border-radius: 10px;
+    background: #fff;
+}
+
+/* Empty cart */
+body.tdt-cart-v180.tdt-commerce-v1839 .woocommerce > .text-center.pt.pb {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 22px 20px 26px !important;
+    border: 1px solid #e4e7ec;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .035);
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .wc-empty-cart-message .message-wrapper {
+    margin: 0 0 14px;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+body.tdt-cart-v180.tdt-commerce-v1839 .return-to-shop .button {
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 9px;
+    line-height: 46px;
+    text-transform: none;
+}
+
+@media (min-width: 850px) {
+    body.tdt-cart-v180.tdt-commerce-v1839 .cart-sidebar {
+        position: sticky;
+        top: 96px;
+    }
+
+    body.tdt-checkout-v180.tdt-commerce-v1839 .checkout-sidebar {
+        top: 96px;
+    }
+}
+
+@media (max-width: 849px) {
+    .tdt-commerce-page-head {
+        padding: 16px;
+        margin-bottom: 13px;
+    }
+
+    .tdt-commerce-page-head h1 {
+        font-size: 25px;
+    }
+
+    body.tdt-cart-v180.tdt-commerce-v1839 .cart_totals,
+    body.tdt-checkout-v180.tdt-commerce-v1839 #customer_details,
+    body.tdt-checkout-v180.tdt-commerce-v1839 .checkout-sidebar {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+}
+
+@media (max-width: 549px) {
+    .tdt-commerce-page-head {
+        border-radius: 12px;
+    }
+
+    .tdt-commerce-page-head p {
+        font-size: 12.5px;
+    }
+
+    body.tdt-commerce-v1839 .tdt-commerce-step {
+        min-height: 50px;
+        padding: 7px 6px;
+    }
+
+    body.tdt-commerce-v1839 .tdt-commerce-step__label {
+        font-size: 10.5px;
+    }
+
+    body.tdt-cart-v180.tdt-commerce-v1839 .cart-wrapper {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    body.tdt-cart-v180.tdt-commerce-v1839 .product-thumbnail img {
+        width: 64px;
+        height: 64px;
+    }
+
+    body.tdt-cart-v180.tdt-commerce-v1839 .product-name a {
+        font-size: 12.5px;
+    }
+
+    body.tdt-cart-v180.tdt-commerce-v1839 .actions .button,
+    body.tdt-cart-v180.tdt-commerce-v1839 .tdt-continue-shopping {
+        min-height: 43px;
+    }
+
+    body.tdt-checkout-v180.tdt-commerce-v1839 .form-row input.input-text,
+    body.tdt-checkout-v180.tdt-commerce-v1839 .form-row textarea,
+    body.tdt-checkout-v180.tdt-commerce-v1839 .form-row select,
+    body.tdt-checkout-v180.tdt-commerce-v1839 .select2-container .select2-selection--single {
+        font-size: 16px;
+    }
+}
