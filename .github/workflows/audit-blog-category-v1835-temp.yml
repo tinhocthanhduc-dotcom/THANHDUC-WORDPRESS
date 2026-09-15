@@ -10,22 +10,30 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Dump blog category DOM
+      - name: Verify blog category UI
         run: |
           set -e
           CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
           "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=10000 --dump-dom 'https://thanhduc.vn/dich-vu/' > page.html
+          curl --fail --silent --show-error --max-time 20 'https://thanhduc.vn/wp-content/plugins/thanhduc-tools/assets/css/blog-category-v1835.css' > style.css
           python - <<'PY'
           import re
           page=open('page.html',encoding='utf-8',errors='replace').read()
-          m=re.search(r'<body[^>]*class="([^"]+)"',page,re.I)
-          print('BODY',m.group(1) if m else 'NO_BODY_CLASS')
-          for needle in ['LƯU TRỮ DANH MỤC', 'Những sai lầm khiến hộp mực nhanh hỏng sau khi nạp', 'Vi Sao Nên Báo Đúng Model Máy In Trước Khi Gọi Kỹ Thuật?']:
-              pos=page.lower().find(needle.lower())
-              print('\nNEEDLE',needle,'POS',pos)
-              if pos>=0:
-                  print(re.sub(r'\s+',' ',page[max(0,pos-1500):pos+5500]))
-          print('article tags', len(re.findall(r'<article\b',page,re.I)))
-          print('post-item classes', len(re.findall(r'post-item',page,re.I)))
-          print('large-columns', sorted(set(re.findall(r'large-columns-\d+',page,re.I)))[:20])
+          css=open('style.css',encoding='utf-8',errors='replace').read()
+          checks={
+              'body marker': 'tdt-blog-category-v1835' in page,
+              'css asset': 'blog-category-v1835.css' in page,
+              'js asset': 'blog-category-v1835.js' in page,
+              'clean h1 title': bool(re.search(r'<h1[^>]*class="[^"]*page-title[^"]*"[^>]*>\s*Dịch vụ tin học\s*</h1>', page, re.I|re.S)),
+              'legacy archive prefix removed': 'Lưu trữ danh mục:' not in page,
+              'new CTA': 'Xem bài viết →' in page,
+              'desktop 3-col CSS': 'grid-template-columns: repeat(3, minmax(0, 1fr))' in css,
+              '16:9 image CSS': 'aspect-ratio: 16 / 9' in css,
+          }
+          for k,v in checks.items(): print(k, 'OK' if v else 'FAIL')
+          articles=len(re.findall(r'<article\b',page,re.I))
+          print('articles',articles)
+          if not all(checks.values()) or articles < 6:
+              raise SystemExit('v1.8.3.5 blog category audit failed')
+          print('BLOG CATEGORY v1.8.3.5: PASS')
           PY
