@@ -1,0 +1,117 @@
+/* v1.7.4.8 - /san-pham/ catalog polish using the approved category framework. */
+
+body.tdt-shop-catalog .shop-container {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body.tdt-shop-catalog .tdt-shop-intro .tdt-category-intro__title {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body.tdt-shop-catalog .tdt-shop-quick {
+    margin-bottom: 12px;
+}
+
+body.tdt-shop-catalog .tdt-shop-quick .tdt-category-chip {
+    min-height: 34px;
+    padding-left: 13px;
+    padding-right: 13px;
+}
+
+body.tdt-shop-catalog .tdt-shop-quick .tdt-category-chip.is-active {
+    border-color: #e31b23;
+    background: #fff1f2;
+    color: #d71920;
+}
+
+body.tdt-shop-catalog .products.row {
+    align-items: stretch !important;
+}
+
+body.tdt-shop-catalog .product-small .box-image,
+body.tdt-shop-catalog .product .box-image {
+    height: 210px !important;
+    min-height: 210px !important;
+    max-height: 210px !important;
+    padding: 12px 14px 8px !important;
+}
+
+body.tdt-shop-catalog .product-small .box-image img,
+body.tdt-shop-catalog .product .box-image img {
+    max-width: 92% !important;
+    max-height: 192px !important;
+}
+
+body.tdt-shop-catalog .product-small .product-title,
+body.tdt-shop-catalog .product-small .name,
+body.tdt-shop-catalog .product .product-title,
+body.tdt-shop-catalog .product .name {
+    color: #172033 !important;
+}
+
+body.tdt-shop-catalog .product-small .button,
+body.tdt-shop-catalog .product .button {
+    border-radius: 7px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+}
+
+body.tdt-shop-catalog .woocommerce-pagination {
+    margin-top: 22px;
+}
+
+@media (max-width: 849px) {
+    body.tdt-shop-catalog .tdt-shop-intro {
+        grid-template-columns: 54px minmax(0, 1fr) !important;
+    }
+
+    body.tdt-shop-catalog .tdt-shop-intro .tdt-category-intro__note {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    body.tdt-shop-catalog .tdt-shop-quick {
+        align-items: flex-start;
+    }
+
+    body.tdt-shop-catalog .product-small .box-image,
+    body.tdt-shop-catalog .product .box-image {
+        height: 175px !important;
+        min-height: 175px !important;
+        max-height: 175px !important;
+    }
+
+    body.tdt-shop-catalog .product-small .box-image img,
+    body.tdt-shop-catalog .product .box-image img {
+        max-height: 160px !important;
+    }
+}
+
+@media (max-width: 549px) {
+    body.tdt-shop-catalog .tdt-category-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    body.tdt-shop-catalog .tdt-category-toolbar__sort,
+    body.tdt-shop-catalog .tdt-category-toolbar .woocommerce-ordering,
+    body.tdt-shop-catalog .tdt-category-toolbar select.orderby {
+        width: 100% !important;
+    }
+
+    body.tdt-shop-catalog .product-small .box-image,
+    body.tdt-shop-catalog .product .box-image {
+        height: 150px !important;
+        min-height: 150px !important;
+        max-height: 150px !important;
+    }
+
+    body.tdt-shop-catalog .product-small .box-image img,
+    body.tdt-shop-catalog .product .box-image img {
+        max-height: 138px !important;
+    }
+}
