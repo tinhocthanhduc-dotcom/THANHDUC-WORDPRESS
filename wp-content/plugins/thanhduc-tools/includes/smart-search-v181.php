@@ -179,6 +179,10 @@ if (!function_exists('tdt_v181_lookup_product_ids')) {
     }
 }
 
+/**
+ * WooCommerce prepares catalogue visibility/order filters on pre_get_posts.
+ * Run late so its setup cannot overwrite our final candidate `post__in` list.
+ */
 add_action('pre_get_posts', function ($query) {
     if (!tdt_v181_query_is_product_search($query, true)) {
         return;
@@ -194,7 +198,7 @@ add_action('pre_get_posts', function ($query) {
     $query->set('post__in', $ids ?: [0]);
     $query->set('tdt_v181_smart_search', 1);
     $query->set('tdt_v181_search_ids', $ids);
-}, 5);
+}, 9999);
 
 /**
  * The smart lookup already resolves the candidate product IDs. Keep the
