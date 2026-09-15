@@ -2,9 +2,9 @@
 /**
  * v1.7.4.6 - Smart Related Products.
  *
- * Keeps the existing 4-card UI but ranks related products deterministically by
- * model reference, brand, product group and shared categories. A bounded search
- * can surface compatible consumables even when they live in another category.
+ * Final locked baseline: keep exactly 4 related cards, rank deterministically by
+ * model reference, brand, product group and shared categories, and keep the
+ * candidate pool bounded so first-hit TTFB stays predictable.
  */
 
 if (!defined('ABSPATH')) exit;
@@ -151,7 +151,7 @@ if (!function_exists('tdt_v1746_pool')) {
         $cats = tdt_v1746_categories($source_id);
         if ($cats['slugs'] && function_exists('wc_get_products')) {
             foreach ((array) wc_get_products([
-                'status'=>'publish', 'limit'=>40, 'return'=>'ids', 'category'=>$cats['slugs'],
+                'status'=>'publish', 'limit'=>24, 'return'=>'ids', 'category'=>$cats['slugs'],
                 'exclude'=>[$source_id], 'orderby'=>'date', 'order'=>'DESC',
             ]) as $id) {
                 $id = absint($id);
@@ -165,9 +165,9 @@ if (!function_exists('tdt_v1746_pool')) {
                 if (strlen((string) $term) >= 3) $searches[] = (string) $term;
             }
         }
-        foreach (array_slice(array_values(array_unique($searches)), 0, 5) as $search) {
+        foreach (array_slice(array_values(array_unique($searches)), 0, 3) as $search) {
             $query = new WP_Query([
-                'post_type'=>'product', 'post_status'=>'publish', 'posts_per_page'=>14, 'fields'=>'ids',
+                'post_type'=>'product', 'post_status'=>'publish', 'posts_per_page'=>8, 'fields'=>'ids',
                 's'=>$search, 'post__not_in'=>[$source_id], 'ignore_sticky_posts'=>true,
                 'no_found_rows'=>true, 'orderby'=>'relevance date', 'order'=>'DESC',
             ]);
@@ -229,7 +229,7 @@ if (!function_exists('tdt_v1746_rank_related')) {
         if (!$source || !is_a($source, 'WC_Product')) return $native_ids;
 
         $modified = $source->get_date_modified();
-        $sig = substr(md5($product_id . '|' . ($modified ? $modified->getTimestamp() : 0) . '|' . THANHDUC_TOOLS_VERSION), 0, 12);
+        $sig = substr(md5($product_id . '|' . ($modified ? $modified->getTimestamp() : 0) . '|' . THANHDUC_TOOLS_VERSION . '|rank2'), 0, 12);
         $key = 'tdt1746_rel_' . $product_id . '_' . $sig;
         $cached = get_transient($key);
         if (is_array($cached) && $cached) return array_values(array_unique(array_merge($cached, (array) $native_ids)));
@@ -247,7 +247,7 @@ if (!function_exists('tdt_v1746_rank_related')) {
             if ($a['native'] !== $b['native']) return $a['native'] <=> $b['native'];
             return $b['id'] <=> $a['id'];
         });
-        $ids = array_slice(array_values(array_unique(array_column($rows, 'id'))), 0, 20);
+        $ids = array_slice(array_values(array_unique(array_column($rows, 'id'))), 0, 12);
         foreach ((array) $native_ids as $id) {
             $id = absint($id);
             if ($id && $id !== $product_id && !in_array($id, $ids, true)) $ids[] = $id;
@@ -257,9 +257,17 @@ if (!function_exists('tdt_v1746_rank_related')) {
     }
 }
 
+add_filter('body_class', function($classes) {
+    if (function_exists('is_product') && is_product()) $classes[] = 'tdt-related-v1746';
+    return $classes;
+}, 90);
+
 add_filter('woocommerce_related_products', function($ids, $product_id, $args) {
     if (is_admin() || !function_exists('is_product') || !is_product()) return $ids;
-    return tdt_v1746_rank_related($product_id, $ids);
+    $ranked = tdt_v1746_rank_related($product_id, $ids);
+    $limit = isset($args['limit']) ? absint($args['limit']) : 4;
+    $limit = max(1, min(12, $limit ?: 4));
+    return array_slice(array_values(array_unique(array_map('absint', (array) $ranked))), 0, $limit);
 }, 80, 3);
 
 add_filter('woocommerce_product_related_posts_shuffle', function($shuffle) {
