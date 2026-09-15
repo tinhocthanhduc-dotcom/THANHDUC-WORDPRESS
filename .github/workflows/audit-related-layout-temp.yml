@@ -1,0 +1,24 @@
+name: Diagnose Related Posts Layout
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-related-layout-temp.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dump related posts DOM context
+        run: |
+          set -e
+          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=12000 --dump-dom 'https://thanhduc.vn/?s=canon+2900&post_type=product' > page.html
+          python - <<'PY'
+          import re
+          page=open('page.html',encoding='utf-8',errors='replace').read()
+          pos=page.find('Bài viết liên quan')
+          print('pos',pos)
+          print(re.sub(r'\s+',' ',page[max(0,pos-1800):pos+10000]))
+          PY
