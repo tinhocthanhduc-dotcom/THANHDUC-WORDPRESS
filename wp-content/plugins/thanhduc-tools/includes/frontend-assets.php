@@ -30,6 +30,12 @@ if (is_file($thanhduc_static_content_v1837)) {
     require_once $thanhduc_static_content_v1837;
 }
 
+// Stable loader bridge for v1.8.3.8 Product Search Results UI.
+$thanhduc_search_results_v1838 = THANHDUC_TOOLS_DIR . 'includes/search-results-ui-v1838.php';
+if (is_file($thanhduc_search_results_v1838)) {
+    require_once $thanhduc_search_results_v1838;
+}
+
 add_action('wp', function () {
     remove_action('wp_footer', 'chowordpress_readmore_taxonomy_flatsome');
     remove_action('wp_head', 'custom_horizontal_cats_css');
