@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Thanh Duc Tools
  * Description: Custom functions and compatibility fixes for thanhduc.vn
- * Version: 1.7.3.8
+ * Version: 1.7.4.0
  * Author: Thanh Duc
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('THANHDUC_TOOLS_VERSION', '1.7.3.8');
+define('THANHDUC_TOOLS_VERSION', '1.7.4.0');
 define('THANHDUC_TOOLS_FILE', __FILE__);
 define('THANHDUC_TOOLS_DIR', plugin_dir_path(__FILE__));
 define('THANHDUC_TOOLS_URL', plugin_dir_url(__FILE__));
@@ -26,23 +26,16 @@ $thanhduc_tools_modules = [
     'includes/product-category-fixes-v161.php',
     'includes/product-category-rollout-v162.php',
     'includes/product-category-auto-v163.php',
-    'includes/single-product-v170.php',
-    'includes/single-product-v171.php',
-    'includes/single-product-v172.php',
-    'includes/single-product-v1721.php',
-    'includes/single-product-v173.php',
-    'includes/single-product-v1731.php',
-    'includes/single-product-v1732.php',
-    'includes/single-product-v1733.php',
-    'includes/single-product-v1734.php',
-    'includes/single-product-v1735.php',
-    'includes/single-product-v1736.php',
-    'includes/single-product-v1737.php',
-    'includes/related-image-diagnostics.php',
-    'includes/related-image-v2-diagnostics.php',
-    'includes/product-image-v3-diagnostics.php',
+
+    // v1.7.4.0: single authoritative frontend module.
+    // Legacy single-product v170 -> v1737 files remain in the repository only
+    // for rollback/history and are intentionally NOT loaded.
+    'includes/single-product-v1740.php',
+
+    // Product admin data-entry remains independent from frontend rendering.
     'includes/product-quick-specs-admin-v1723.php',
     'includes/product-quick-specs-admin-v1724.php',
+
     'includes/archive-muc-in-v140.php',
     'includes/archive-muc-in-v142.php',
     'includes/archive-muc-in-v144.php',
