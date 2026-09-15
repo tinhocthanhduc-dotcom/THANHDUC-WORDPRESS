@@ -25,6 +25,33 @@ if (!function_exists('tdt_v1850_is_password_context')) {
     }
 }
 
+if (!function_exists('tdt_v1850_is_commerce_system_context')) {
+    function tdt_v1850_is_commerce_system_context() {
+        return
+            (function_exists('is_cart') && is_cart()) ||
+            (function_exists('is_checkout') && is_checkout()) ||
+            (function_exists('is_account_page') && is_account_page());
+    }
+}
+
+if (!function_exists('tdt_v1850_is_main_checkout_request')) {
+    function tdt_v1850_is_main_checkout_request() {
+        if (is_admin()) {
+            return false;
+        }
+
+        if (function_exists('is_wc_endpoint_url') && is_wc_endpoint_url()) {
+            return false;
+        }
+
+        if (function_exists('is_checkout') && is_checkout()) {
+            return true;
+        }
+
+        return function_exists('is_page') && is_page('thanh-toan');
+    }
+}
+
 /*
  * Asset cleanup is intentionally narrow. Do not touch cart fragments, Woo core,
  * sourcebuster/order attribution, Flatsome core or the locked custom runtimes.
@@ -41,12 +68,7 @@ add_action('wp_enqueue_scripts', function () {
 
     // The live site uses classic Woo templates/shortcodes, not frontend WC Blocks,
     // outside commerce system pages. Preserve those pages conservatively.
-    $commerce_system =
-        (function_exists('is_cart') && is_cart()) ||
-        (function_exists('is_checkout') && is_checkout()) ||
-        (function_exists('is_account_page') && is_account_page());
-
-    if (!$commerce_system) {
+    if (!tdt_v1850_is_commerce_system_context()) {
         foreach ([
             'wc-blocks-style',
             'wc-blocks-packages-style',
@@ -71,7 +93,7 @@ add_action('wp_enqueue_scripts', function () {
     $needs_swatches =
         is_front_page() ||
         (function_exists('is_woocommerce') && is_woocommerce()) ||
-        $commerce_system;
+        tdt_v1850_is_commerce_system_context();
 
     if (!$needs_swatches) {
         wp_dequeue_style('flatsome-swatches-frontend');
@@ -79,14 +101,62 @@ add_action('wp_enqueue_scripts', function () {
     }
 }, 9999);
 
-/* Fix the main checkout canonical. Endpoint/order URLs remain noindex and get no forced canonical. */
-add_filter('wpseo_canonical', function ($canonical) {
-    if (!function_exists('is_checkout') || !is_checkout()) {
-        return $canonical;
+/* Woo may enqueue its password bundle late; dequeue again immediately before footer printing. */
+add_action('wp_print_footer_scripts', function () {
+    if (is_admin() || tdt_v1850_is_password_context()) {
+        return;
     }
 
-    if (function_exists('is_wc_endpoint_url') && is_wc_endpoint_url()) {
-        return false;
+    foreach ([
+        'wc-password-strength-meter',
+        'password-strength-meter',
+        'zxcvbn-async',
+    ] as $handle) {
+        wp_dequeue_script($handle);
+    }
+}, 0);
+
+/*
+ * Final output guards for two assets measured as late/global enqueues.
+ * Exact URL matching keeps the scope narrow even if their WordPress handles change.
+ */
+add_filter('style_loader_tag', function ($html, $handle, $href) {
+    if (
+        !tdt_v1850_is_commerce_system_context() &&
+        is_string($href) &&
+        strpos($href, '/woocommerce/assets/client/blocks/wc-blocks.css') !== false
+    ) {
+        return '';
+    }
+
+    return $html;
+}, 9999, 3);
+
+add_filter('script_loader_tag', function ($tag, $handle, $src) {
+    if (tdt_v1850_is_password_context()) {
+        return $tag;
+    }
+
+    $source = is_string($src) && $src !== '' ? $src : $tag;
+    $needles = [
+        '/wp-includes/js/zxcvbn-async',
+        '/wp-admin/js/password-strength-meter',
+        '/woocommerce/assets/js/frontend/password-strength-meter',
+    ];
+
+    foreach ($needles as $needle) {
+        if (strpos($source, $needle) !== false) {
+            return '';
+        }
+    }
+
+    return $tag;
+}, 9999, 3);
+
+/* Fix the main checkout canonical. Endpoint/order URLs remain noindex and get no forced canonical. */
+add_filter('wpseo_canonical', function ($canonical) {
+    if (!tdt_v1850_is_main_checkout_request()) {
+        return $canonical;
     }
 
     if (function_exists('wc_get_page_id')) {
@@ -100,7 +170,55 @@ add_filter('wpseo_canonical', function ($canonical) {
     }
 
     return $canonical;
-}, 50);
+}, 99999);
+
+/*
+ * Some legacy/theme layer rewrites the canonical after Yoast. Repair the final HTML
+ * only on the main checkout page so the emitted canonical is always self-referential.
+ */
+add_action('template_redirect', function () {
+    if (!tdt_v1850_is_main_checkout_request()) {
+        return;
+    }
+
+    $checkout_id = function_exists('wc_get_page_id') ? (int) wc_get_page_id('checkout') : 0;
+    $checkout_url = $checkout_id > 0 ? get_permalink($checkout_id) : '';
+    if (!$checkout_url) {
+        return;
+    }
+
+    ob_start(function ($html) use ($checkout_url) {
+        $done = false;
+        $repaired = preg_replace_callback('/<link\b[^>]*>/i', function ($match) use ($checkout_url, &$done) {
+            $tag = $match[0];
+            if ($done || !preg_match('/\brel\s*=\s*(["\'])[^"\']*\bcanonical\b[^"\']*\1/i', $tag)) {
+                return $tag;
+            }
+
+            $safe_url = esc_url($checkout_url);
+            if (preg_match('/\bhref\s*=\s*(["\']).*?\1/i', $tag)) {
+                $tag = preg_replace_callback(
+                    '/\bhref\s*=\s*(["\']).*?\1/i',
+                    function ($href_match) use ($safe_url) {
+                        return 'href=' . $href_match[1] . $safe_url . $href_match[1];
+                    },
+                    $tag,
+                    1
+                );
+            } else {
+                $tag = preg_replace('/\s*\/>$/', ' href="' . $safe_url . '" />', $tag, 1);
+                if (strpos($tag, 'href=') === false) {
+                    $tag = preg_replace('/>$/', ' href="' . $safe_url . '">', $tag, 1);
+                }
+            }
+
+            $done = true;
+            return $tag;
+        }, $html);
+
+        return is_string($repaired) ? $repaired : $html;
+    });
+}, PHP_INT_MAX);
 
 /* Exclude system pages that are already noindex from the XML sitemap. */
 add_filter('wpseo_exclude_from_sitemap_by_post_ids', function ($ids) {
