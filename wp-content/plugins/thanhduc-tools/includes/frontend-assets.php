@@ -10,6 +10,14 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// Stable loader bridge for v1.8.3.5.
+// This existing module is already present in older cached bootstraps, so it safely
+// activates the new blog-category module even during an OPcache transition.
+$thanhduc_blog_category_v1835 = THANHDUC_TOOLS_DIR . 'includes/blog-category-v1835.php';
+if (is_file($thanhduc_blog_category_v1835)) {
+    require_once $thanhduc_blog_category_v1835;
+}
+
 add_action('wp', function () {
     remove_action('wp_footer', 'chowordpress_readmore_taxonomy_flatsome');
     remove_action('wp_head', 'custom_horizontal_cats_css');
