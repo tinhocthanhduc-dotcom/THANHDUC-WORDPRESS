@@ -1,253 +1,237 @@
 <?php
 /**
- * Safe compatibility fixes for legacy schema callbacks in the SIEUTOCVIET child theme.
+ * v1.7.4.4 - Schema Safe.
  *
- * These callbacks intentionally preserve the current public schema structure as much as
- * possible while fixing clear runtime/scope/loop bugs. Broader schema consolidation with
- * Yoast will be handled separately.
+ * Single-product schema policy:
+ * - WooCommerce is the single Product JSON-LD source.
+ * - Legacy/custom Product schema callbacks are disabled to avoid duplicates.
+ * - Fake persisted aggregate-rating metadata from the old implementation is removed.
+ * - Product brand is enriched only when a real brand can be detected.
+ * - AggregateRating is allowed only when WooCommerce has real, visible ratings.
+ *
+ * Category schema remains unchanged in this release.
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
+/* -------------------------------------------------------------------------
+ * Disable legacy/custom schema callbacks that overlap WooCommerce.
+ * ---------------------------------------------------------------------- */
 add_action('wp', function () {
     remove_action('wp_head', 'schema_product_without_price_advanced', 30);
     remove_action('wp_head', 'product_schema_universal_final_with_rating', 20);
     remove_action('wp_head', 'category_content_and_product_schema_graph', 20);
+
+    // Safety for installs that previously loaded the Thanh Duc custom product schema.
+    remove_action('wp_head', 'tdt_schema_product_without_price', 30);
+    remove_action('wp_head', 'tdt_product_schema_with_price', 20);
 }, 1);
 
-add_action('wp_head', 'tdt_schema_product_without_price', 30);
-function tdt_schema_product_without_price() {
-    if (!function_exists('is_product') || !is_product() || !function_exists('wc_get_product')) {
+/* -------------------------------------------------------------------------
+ * One-time cleanup: remove synthetic rating data created by the old schema.
+ * ---------------------------------------------------------------------- */
+add_action('init', function () {
+    $cleanup_key = 'tdt_v1744_fake_rating_cleanup_done';
+    if (get_option($cleanup_key)) {
         return;
     }
 
-    $post_id = get_queried_object_id();
-    $product = wc_get_product($post_id);
-    if (!$product) {
-        return;
+    if (function_exists('delete_post_meta_by_key')) {
+        delete_post_meta_by_key('_fixed_product_rating_value');
+        delete_post_meta_by_key('_fixed_product_rating_count');
     }
 
-    $price = $product->get_price();
-    if ($price !== '' && is_numeric($price)) {
-        return;
+    update_option($cleanup_key, gmdate('c'), false);
+}, 20);
+
+/* -------------------------------------------------------------------------
+ * Product brand helpers.
+ * ---------------------------------------------------------------------- */
+if (!function_exists('tdt_v1744_schema_key')) {
+    function tdt_v1744_schema_key($value) {
+        $value = wp_strip_all_tags((string) $value);
+        $value = remove_accents($value);
+        $value = function_exists('mb_strtolower')
+            ? mb_strtolower($value, 'UTF-8')
+            : strtolower($value);
+        $value = preg_replace('/[^a-z0-9]+/u', ' ', $value);
+        return trim(preg_replace('/\s+/u', ' ', $value));
     }
-
-    $post = get_post($post_id);
-    if (!$post) {
-        return;
-    }
-
-    $url  = get_permalink($post_id);
-    $name = get_the_title($post_id);
-    $desc = get_the_excerpt($post_id);
-    if (!$desc) {
-        $desc = wp_trim_words(wp_strip_all_tags($post->post_content), 55);
-    }
-
-    $image     = get_the_post_thumbnail_url($post_id, 'full');
-    $site_name = get_bloginfo('name');
-    $site_url  = home_url('/');
-    $logo      = get_site_icon_url();
-    $language  = get_bloginfo('language');
-
-    $breadcrumb = [
-        '@type' => 'BreadcrumbList',
-        'itemListElement' => [
-            [
-                '@type' => 'ListItem',
-                'position' => 1,
-                'name' => 'Trang chủ',
-                'item' => $site_url,
-            ],
-            [
-                '@type' => 'ListItem',
-                'position' => 2,
-                'name' => $name,
-                'item' => $url,
-            ],
-        ],
-    ];
-
-    $schema = [
-        '@context' => 'https://schema.org',
-        '@graph' => [
-            [
-                '@type' => 'Article',
-                '@id' => $url . '#article',
-                'headline' => $name,
-                'description' => $desc,
-                'image' => $image ? [$image] : null,
-                'about' => [
-                    '@type' => 'Thing',
-                    'name' => $name,
-                    'url' => $url,
-                ],
-                'mainEntityOfPage' => [
-                    '@type' => 'WebPage',
-                    '@id' => $url,
-                ],
-                'author' => [
-                    '@type' => 'Organization',
-                    'name' => $site_name,
-                    'url' => $site_url,
-                ],
-                'publisher' => [
-                    '@type' => 'Organization',
-                    'name' => $site_name,
-                    'url' => $site_url,
-                    'logo' => [
-                        '@type' => 'ImageObject',
-                        'url' => $logo,
-                    ],
-                ],
-                'inLanguage' => $language,
-                'datePublished' => get_the_date('c', $post_id),
-                'dateModified' => get_the_modified_date('c', $post_id),
-            ],
-            [
-                '@type' => 'WebPage',
-                '@id' => $url,
-                'url' => $url,
-                'name' => $name,
-                'isPartOf' => [
-                    '@id' => $site_url . '#website',
-                ],
-            ],
-            [
-                '@type' => 'WebSite',
-                '@id' => $site_url . '#website',
-                'url' => $site_url,
-                'name' => $site_name,
-            ],
-            [
-                '@type' => 'Organization',
-                '@id' => $site_url . '#organization',
-                'name' => $site_name,
-                'url' => $site_url,
-                'logo' => [
-                    '@type' => 'ImageObject',
-                    'url' => $logo,
-                ],
-            ],
-            $breadcrumb,
-        ],
-    ];
-
-    echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>';
 }
 
-add_action('wp_head', 'tdt_product_schema_with_price', 20);
-function tdt_product_schema_with_price() {
-    if (!function_exists('is_product') || !is_product() || !function_exists('wc_get_product')) {
-        return;
+if (!function_exists('tdt_v1744_brand_from_text')) {
+    function tdt_v1744_brand_from_text($text) {
+        $text = ' ' . tdt_v1744_schema_key($text) . ' ';
+        if (trim($text) === '') {
+            return '';
+        }
+
+        // Longer/more specific names must be checked before their shorter forms.
+        $brands = apply_filters('tdt_v1744_known_brands', [
+            'Fuji Xerox' => ['fuji xerox', 'fujixerox'],
+            'InkViet'    => ['inkviet', 'ink viet'],
+            'Inkmax'     => ['inkmax', 'ink max'],
+            'Topzon'     => ['topzon'],
+            'E-Star'     => ['e star', 'estar'],
+            'Brother'    => ['brother'],
+            'Kyocera'    => ['kyocera'],
+            'Lexmark'    => ['lexmark'],
+            'Samsung'    => ['samsung'],
+            'Pantum'     => ['pantum'],
+            'Epson'      => ['epson'],
+            'Canon'      => ['canon'],
+            'Ricoh'      => ['ricoh'],
+            'Xerox'      => ['xerox'],
+            'OKI'        => ['oki'],
+            'HP'         => ['hp'],
+        ]);
+
+        foreach ((array) $brands as $brand => $aliases) {
+            foreach ((array) $aliases as $alias) {
+                $needle = ' ' . tdt_v1744_schema_key($alias) . ' ';
+                if ($needle !== '  ' && strpos($text, $needle) !== false) {
+                    return (string) $brand;
+                }
+            }
+        }
+
+        return '';
     }
-
-    $post_id = get_queried_object_id();
-    $product = wc_get_product($post_id);
-    if (!$product) {
-        return;
-    }
-
-    $price = $product->get_price();
-    if ($price === '' || !is_numeric($price)) {
-        return;
-    }
-
-    $post = get_post($post_id);
-    if (!$post) {
-        return;
-    }
-
-    $url  = get_permalink($post_id);
-    $name = get_the_title($post_id);
-    $desc = get_the_excerpt($post_id);
-    if (!$desc) {
-        $desc = wp_trim_words(wp_strip_all_tags($post->post_content), 40);
-    }
-
-    $image = get_the_post_thumbnail_url($post_id, 'full');
-    if (!$image) {
-        return;
-    }
-
-    switch ($product->get_stock_status()) {
-        case 'outofstock':
-            $availability = 'https://schema.org/OutOfStock';
-            break;
-        case 'onbackorder':
-            $availability = 'https://schema.org/BackOrder';
-            break;
-        default:
-            $availability = 'https://schema.org/InStock';
-            break;
-    }
-
-    $site_name = get_bloginfo('name');
-    $site_url  = home_url('/');
-    $logo      = get_site_icon_url();
-    $currency  = function_exists('get_woocommerce_currency') ? get_woocommerce_currency() : 'VND';
-
-    $rating_value = get_post_meta($post_id, '_fixed_product_rating_value', true);
-    $rating_count = get_post_meta($post_id, '_fixed_product_rating_count', true);
-
-    if (!$rating_value || !$rating_count) {
-        $rating_value = rand(46, 49) / 10;
-        $rating_count = rand(365, 651);
-
-        update_post_meta($post_id, '_fixed_product_rating_value', $rating_value);
-        update_post_meta($post_id, '_fixed_product_rating_count', $rating_count);
-    }
-
-    $schema = [
-        '@context' => 'https://schema.org',
-        '@graph' => [
-            [
-                '@type' => 'Organization',
-                '@id' => $site_url . '#organization',
-                'name' => $site_name,
-                'url' => $site_url,
-                'logo' => [
-                    '@type' => 'ImageObject',
-                    'url' => $logo,
-                ],
-            ],
-            [
-                '@type' => 'Product',
-                '@id' => $url . '#product',
-                'name' => $name,
-                'url' => $url,
-                'image' => [$image],
-                'description' => $desc,
-                'brand' => [
-                    '@type' => 'Brand',
-                    'name' => $site_name,
-                ],
-                'aggregateRating' => [
-                    '@type' => 'AggregateRating',
-                    'ratingValue' => (string) $rating_value,
-                    'ratingCount' => (int) $rating_count,
-                    'bestRating' => '5',
-                    'worstRating' => '1',
-                ],
-                'offers' => [
-                    '@type' => 'Offer',
-                    'price' => (string) $price,
-                    'priceCurrency' => $currency,
-                    'availability' => $availability,
-                    'url' => $url,
-                    'seller' => [
-                        '@id' => $site_url . '#organization',
-                    ],
-                ],
-            ],
-        ],
-    ];
-
-    echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>';
 }
 
+if (!function_exists('tdt_v1744_detect_product_brand')) {
+    function tdt_v1744_detect_product_brand($product) {
+        if (!$product || !is_a($product, 'WC_Product')) {
+            return '';
+        }
+
+        $product_id = (int) $product->get_id();
+        if (!$product_id) {
+            return '';
+        }
+
+        // 1) Prefer an explicit brand taxonomy when present.
+        $brand_taxonomies = apply_filters('tdt_v1744_brand_taxonomies', [
+            'product_brand',
+            'pwb-brand',
+            'yith_product_brand',
+            'pa_thuong-hieu',
+            'pa_brand',
+            'pa_hang',
+        ]);
+
+        foreach ((array) $brand_taxonomies as $taxonomy) {
+            if (!taxonomy_exists($taxonomy)) {
+                continue;
+            }
+            $terms = get_the_terms($product_id, $taxonomy);
+            if (is_wp_error($terms) || empty($terms)) {
+                continue;
+            }
+            foreach ($terms as $term) {
+                $name = trim(wp_strip_all_tags((string) $term->name));
+                if ($name !== '') {
+                    return $name;
+                }
+            }
+        }
+
+        // 2) Check WooCommerce attributes named Brand / Thương hiệu / Hãng.
+        $brand_labels = [
+            'brand',
+            'thuong hieu',
+            'hang',
+            'hang san xuat',
+            'nha san xuat',
+            'nhan hieu',
+            'manufacturer',
+        ];
+
+        foreach ((array) $product->get_attributes() as $attribute) {
+            if (!is_a($attribute, 'WC_Product_Attribute')) {
+                continue;
+            }
+
+            $name = $attribute->get_name();
+            $label = function_exists('wc_attribute_label')
+                ? wc_attribute_label($name, $product)
+                : $name;
+            $label_key = tdt_v1744_schema_key($label);
+
+            if (!in_array($label_key, $brand_labels, true)) {
+                continue;
+            }
+
+            $values = $attribute->is_taxonomy() && function_exists('wc_get_product_terms')
+                ? wc_get_product_terms($product_id, $name, ['fields' => 'names'])
+                : $attribute->get_options();
+
+            foreach ((array) $values as $value) {
+                $value = trim(wp_strip_all_tags((string) $value));
+                if ($value !== '') {
+                    return $value;
+                }
+            }
+        }
+
+        // 3) Conservative fallback: known brand in title/category text only.
+        $context = $product->get_name();
+        $categories = wp_get_post_terms($product_id, 'product_cat', ['fields' => 'names']);
+        if (!is_wp_error($categories) && $categories) {
+            $context .= ' ' . implode(' ', array_map('strval', $categories));
+        }
+
+        return tdt_v1744_brand_from_text($context);
+    }
+}
+
+/* -------------------------------------------------------------------------
+ * Enrich WooCommerce native Product JSON-LD instead of outputting a duplicate.
+ * ---------------------------------------------------------------------- */
+add_filter('woocommerce_structured_data_product', function ($markup, $product) {
+    if (!$product || !is_a($product, 'WC_Product') || !is_array($markup)) {
+        return $markup;
+    }
+
+    $brand = tdt_v1744_detect_product_brand($product);
+    $current_brand = '';
+    if (!empty($markup['brand']) && is_array($markup['brand'])) {
+        $current_brand = trim((string) ($markup['brand']['name'] ?? ''));
+    } elseif (!empty($markup['brand']) && is_string($markup['brand'])) {
+        $current_brand = trim($markup['brand']);
+    }
+
+    $site_name = trim((string) get_bloginfo('name'));
+    if ($brand !== '') {
+        $markup['brand'] = [
+            '@type' => 'Brand',
+            'name' => $brand,
+        ];
+    } elseif ($current_brand !== '' && $site_name !== '' && strcasecmp($current_brand, $site_name) === 0) {
+        // Thành Đức is the seller, not automatically the manufacturer/brand.
+        unset($markup['brand']);
+    }
+
+    // WooCommerce only creates rating markup from real approved product ratings.
+    // This guard also strips aggregateRating if another filter injected one without
+    // a real WooCommerce rating count visible to customers.
+    $has_real_ratings = function_exists('wc_review_ratings_enabled')
+        && wc_review_ratings_enabled()
+        && (int) $product->get_rating_count() > 0
+        && (int) $product->get_review_count() > 0;
+
+    if (!$has_real_ratings) {
+        unset($markup['aggregateRating']);
+    }
+
+    return $markup;
+}, 50, 2);
+
+/* -------------------------------------------------------------------------
+ * Existing category schema - intentionally unchanged in v1.7.4.4.
+ * ---------------------------------------------------------------------- */
 add_action('wp_head', 'tdt_category_content_and_product_schema', 20);
 function tdt_category_content_and_product_schema() {
     if (!function_exists('is_product_category') || !is_product_category()) {
