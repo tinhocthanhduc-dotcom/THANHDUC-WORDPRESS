@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Thanh Duc Tools
  * Description: Custom functions and compatibility fixes for thanhduc.vn
- * Version: 1.7.4.4
+ * Version: 1.7.4.5
  * Author: Thanh Duc
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('THANHDUC_TOOLS_VERSION', '1.7.4.4');
+define('THANHDUC_TOOLS_VERSION', '1.7.4.5');
 define('THANHDUC_TOOLS_FILE', __FILE__);
 define('THANHDUC_TOOLS_DIR', plugin_dir_path(__FILE__));
 define('THANHDUC_TOOLS_URL', plugin_dir_url(__FILE__));
@@ -32,6 +32,7 @@ $thanhduc_tools_modules = [
     'includes/single-product-v1740.php',
     'includes/single-product-v1742-smart-gallery.php',
     'includes/single-product-v1740-final-polish.php',
+    'includes/single-product-v1745-conversion.php',
 
     // Product admin data-entry remains independent from frontend rendering.
     'includes/product-quick-specs-admin-v1723.php',
