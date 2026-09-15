@@ -10,61 +10,46 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Scan policy archive and content
+      - name: Verify normalized policy pages
         run: |
           python - <<'PY'
-          import html
-          import re
-          import urllib.parse
           import urllib.request
 
-          ua={'User-Agent':'ThanhDuc-Policy-Audit/1.7.5.0'}
-          base='https://thanhduc.vn'
-          urls=set()
-          for page in [1,2]:
-              url=base+'/chinh-sach-ban-hang/' + (f'page/{page}/' if page>1 else '')
-              try:
-                  req=urllib.request.Request(url,headers=ua)
-                  with urllib.request.urlopen(req,timeout=30) as r:
-                      text=r.read().decode('utf-8','replace')
-              except Exception as e:
-                  print('archive error',url,repr(e)); continue
-              for href in re.findall(r'href=["\'](https://thanhduc\.vn/[^"\'#?]+/)["\']',text,re.I):
-                  if any(k in href for k in ['chinh-sach','hinh-thuc-thanh-toan','dieu-khoan-bao-hanh']):
-                      urls.add(href)
+          ua={'User-Agent':'ThanhDuc-Policy-Audit/1.7.5.0','Cache-Control':'no-cache'}
+          pages=[
+              'https://thanhduc.vn/hinh-thuc-thanh-toan/',
+              'https://thanhduc.vn/chinh-sach-doi-va-tra-hang/',
+              'https://thanhduc.vn/chinh-sach-bao-mat-thong-tin/',
+              'https://thanhduc.vn/dieu-khoan-bao-hanh-doi-voi-dich-vu-sua-chua-may-in-tan-noi/',
+              'https://thanhduc.vn/dieu-khoan-bao-hanh-hop-muc-in-laser-trang-den/',
+          ]
+          failed=[]
+          for url in pages:
+              req=urllib.request.Request(url+'?tdt_v1750_audit=1',headers=ua)
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  text=r.read().decode('utf-8','replace')
+              checks={
+                  'HTTP/company marker': 'tdt-policy-contact-v1750' in text,
+                  'canonical address': '58 Đường Mã Lò, P. Bình Trị Đông, TP. Hồ Chí Minh' in text,
+                  'old ward removed': 'Bình Trị Đông A' not in text,
+                  'sales hotline': ('0888 304 668' in text or '0888.304.668' in text),
+                  'tech hotline': ('0888 799 559' in text or '0888.799.559' in text),
+              }
+              print('\n',url)
+              for name,ok in checks.items():
+                  print(name, 'OK' if ok else 'FAIL')
+                  if not ok: failed.append(url+' :: '+name)
 
-          # Important known pages even if archive markup changes.
-          urls.update([
-              base+'/hinh-thuc-thanh-toan/',
-              base+'/chinh-sach-bao-hanh/',
-              base+'/chinh-sach-doi-va-tra-hang/',
-              base+'/chinh-sach-giao-nhan-va-lap-dat/',
-              base+'/chinh-sach-bao-mat-thong-tin/',
-              base+'/chinh-sach-quy-dinh/',
-              base+'/dieu-khoan-bao-hanh-doi-voi-dich-vu-sua-chua-may-in-tan-noi/',
-          ])
+          # Payment page bank data must remain untouched by policy normalization.
+          url='https://thanhduc.vn/hinh-thuc-thanh-toan/?tdt_v1750_bank_audit=1'
+          req=urllib.request.Request(url,headers=ua)
+          with urllib.request.urlopen(req,timeout=30) as r:
+              payment=r.read().decode('utf-8','replace')
+          bank_ok=all(x in payment for x in ['193191619','9026689999','101010199'])
+          print('\nbank details preserved:', 'OK' if bank_ok else 'FAIL')
+          if not bank_ok: failed.append('payment bank details changed')
 
-          patterns={
-              'old_ward':['Bình Trị Đông A','Bình Trị Đông A, Q. Bình Tân','Bình Trị Đông A, Quận Bình Tân'],
-              'sales_hotline':['0888.304.668','0888 304 668'],
-              'tech_hotline':['0888.799.559','0888 799 559'],
-              'old_phone':['0908 354 688','0908354688','0975 730 715'],
-              'bank':['193191619','9026689999','101010199'],
-          }
-
-          print('POLICY_URLS',len(urls))
-          for url in sorted(urls):
-              try:
-                  req=urllib.request.Request(url,headers=ua)
-                  with urllib.request.urlopen(req,timeout=30) as r:
-                      text=r.read().decode('utf-8','replace')
-              except Exception as e:
-                  print('ERROR',url,repr(e)); continue
-              title=''
-              m=re.search(r'<title>(.*?)</title>',text,re.I|re.S)
-              if m: title=re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',m.group(1)))).strip()
-              hits=[]
-              for key,needles in patterns.items():
-                  if any(n.lower() in text.lower() for n in needles): hits.append(key)
-              print(url,'|',','.join(hits),'|',title)
+          if failed:
+              raise SystemExit('Policy audit failed: '+ ' | '.join(failed))
+          print('\nLIVE POLICY v1.7.5.0: PASS')
           PY
