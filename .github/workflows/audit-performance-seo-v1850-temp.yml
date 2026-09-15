@@ -14,17 +14,23 @@ jobs:
         run: |
           set -e
           python - <<'PY'
-          import re, urllib.request, urllib.error, html as htmlmod, sys
+          import re, urllib.request, urllib.error, html as htmlmod, sys, time
           base='https://thanhduc.vn'
           ua={'User-Agent':'Mozilla/5.0 ThanhDuc-Perf-Audit/1.8.5.0'}
           def fetch(path):
             url=path if path.startswith('http') else base+path
-            req=urllib.request.Request(url,headers=ua)
-            try:
-              with urllib.request.urlopen(req,timeout=45) as r:
-                return r.status,r.read().decode('utf-8','replace')
-            except urllib.error.HTTPError as e:
-              return e.code,e.read().decode('utf-8','replace')
+            last=None
+            for attempt in range(3):
+              req=urllib.request.Request(url,headers=ua)
+              try:
+                with urllib.request.urlopen(req,timeout=45) as r:
+                  return r.status,r.read().decode('utf-8','replace')
+              except urllib.error.HTTPError as e:
+                return e.code,e.read().decode('utf-8','replace')
+              except Exception as e:
+                last=e
+                time.sleep(2*(attempt+1))
+            raise last
           def assets(page):
             css=len(re.findall(r'<link\b[^>]+rel=["\'][^"\']*stylesheet',page,re.I))
             js=len(re.findall(r'<script\b[^>]+src=',page,re.I))
@@ -50,7 +56,7 @@ jobs:
             'post':(13,24),
           }
           for name,path in samples.items():
-            st,page=fetch(path+'?tdt_v1850_final=1' if '?' not in path else path+'&tdt_v1850_final=1')
+            st,page=fetch(path+'?tdt_v1850_final=2' if '?' not in path else path+'&tdt_v1850_final=2')
             css,js=assets(page)
             print(name,'HTTP',st,'CSS',css,'JS',js,'marker','tdt-performance-seo-v1850' in page)
             checks[name+' http']=st==200
@@ -62,28 +68,28 @@ jobs:
               print('product fetchpriority high',high,'eager+high',eager)
               checks['product lcp priority']=high
 
-          st,checkout=fetch('/thanh-toan/?tdt_v1850_final=1')
+          st,checkout=fetch('/thanh-toan/?tdt_v1850_final=2')
           checkout_c=canon(checkout)
           print('checkout canonical',checkout_c,'robots',robots(checkout))
           checks['checkout canonical']=checkout_c==['https://thanhduc.vn/thanh-toan/']
           checks['checkout noindex']=any('noindex' in x for x in robots(checkout))
 
-          st,tag=fetch('/tag/brother-lc563bk/?tdt_v1850_final=1')
+          st,tag=fetch('/tag/brother-lc563bk/?tdt_v1850_final=2')
           print('tag HTTP',st,'robots',robots(tag))
           checks['post tag noindex']=st==200 and any('noindex' in x for x in robots(tag))
 
-          st,ptag=fetch('/tu-khoa/hp-335a/?tdt_v1850_final=1')
+          st,ptag=fetch('/tu-khoa/hp-335a/?tdt_v1850_final=2')
           print('product tag HTTP',st,'robots',robots(ptag))
           checks['product tag noindex']=st==200 and any('noindex' in x for x in robots(ptag))
 
-          st,index=fetch('/sitemap_index.xml?tdt_v1850_final=1')
+          st,index=fetch('/sitemap_index.xml?tdt_v1850_final=2')
           sitemap_locs=[htmlmod.unescape(x) for x in re.findall(r'<loc>(.*?)</loc>',index,re.I|re.S)]
           print('sitemap entries',sitemap_locs)
           checks['sitemap blocks removed']=not any('blocks-sitemap' in x for x in sitemap_locs)
           checks['sitemap post tags removed']=not any('post_tag-sitemap' in x for x in sitemap_locs)
           checks['sitemap product tags removed']=not any('product_tag-sitemap' in x for x in sitemap_locs)
 
-          st,pages=fetch('/page-sitemap.xml?tdt_v1850_final=1')
+          st,pages=fetch('/page-sitemap.xml?tdt_v1850_final=2')
           page_locs=[htmlmod.unescape(x) for x in re.findall(r'<loc>(.*?)</loc>',pages,re.I|re.S)]
           print('page sitemap',page_locs)
           blocked=['/gio-hang/','/thanh-toan/','/tai-khoan/','/404-error-page/']
