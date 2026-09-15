@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Thanh Duc Tools
  * Description: Custom functions and compatibility fixes for thanhduc.vn
- * Version: 1.8.3.6
+ * Version: 1.8.3.7
  * Author: Thanh Duc
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('THANHDUC_TOOLS_VERSION', '1.8.3.6');
+define('THANHDUC_TOOLS_VERSION', '1.8.3.7');
 define('THANHDUC_TOOLS_FILE', __FILE__);
 define('THANHDUC_TOOLS_DIR', plugin_dir_path(__FILE__));
 define('THANHDUC_TOOLS_URL', plugin_dir_url(__FILE__));
@@ -55,6 +55,9 @@ $thanhduc_tools_modules = [
 
     // v1.8.3.6: modern reading layout + CTA + related posts for blog articles.
     'includes/single-post-v1836.php',
+
+    // v1.8.3.7: full-width modern UI for legacy static content pages.
+    'includes/static-content-pages-v1837.php',
 
     'includes/frontend-assets.php',
     'includes/header-ui.php',
