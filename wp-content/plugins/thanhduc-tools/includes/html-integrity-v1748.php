@@ -65,7 +65,7 @@ if (!function_exists('tdt_v1748_repair_heading_markup')) {
             return $html;
         }
 
-        $pattern = '~(<h1\b(?=[^>]*class=["\'][^"\']*(?:product-title|tdt-category-intro__title)[^"\']*["\'])[^>]*>)(.*?)(</p>)~is';
+        $pattern = '~(<h1\b(?=[^>]*class=["\'][^"\']*(?:product-title|tdt-category-intro__title|entry-title)[^"\']*["\'])[^>]*>)(.*?)(</p>)~is';
         return preg_replace($pattern, '$1$2</h1>', $html);
     }
 }
