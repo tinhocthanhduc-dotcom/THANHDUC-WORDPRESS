@@ -16,7 +16,6 @@ jobs:
           import html
           import re
           import urllib.request
-          import urllib.parse
 
           ua='Mozilla/5.0 ThanhDuc-Catalog-Newest-Audit/1.8.3.2'
           failed=[]
@@ -28,12 +27,15 @@ jobs:
 
           def product_links(page):
               links=[]
-              for m in re.finditer(r'<a\b[^>]+href=["\'](https://thanhduc\.vn/[^"\']+/)["\'][^>]*>',page,re.I):
-                  url=html.unescape(m.group(1))
-                  if any(x in url for x in ['/san-pham/','/muc-in/','/may-in/','/gio-hang/','/thanh-toan/']):
-                      continue
-                  if url not in links:
-                      links.append(url)
+              patterns=[
+                  r'<p\b[^>]*class=["\'][^"\']*product-title[^"\']*["\'][^>]*>\s*<a\b[^>]+href=["\'](https://thanhduc\.vn/[^"\']+/)["\']',
+                  r'<a\b[^>]*class=["\'][^"\']*woocommerce-LoopProduct-link[^"\']*["\'][^>]+href=["\'](https://thanhduc\.vn/[^"\']+/)["\']',
+              ]
+              for pattern in patterns:
+                  for m in re.finditer(pattern,page,re.I|re.S):
+                      url=html.unescape(m.group(1))
+                      if url not in links:
+                          links.append(url)
               return links
 
           archives=[
@@ -58,10 +60,10 @@ jobs:
               print('PRICE  ',c[:8])
               if s0!=200 or sd!=200 or sp!=200: failed.append(name+' HTTP')
               if not marker: failed.append(name+' marker')
+              if not a or not b or not c: failed.append(name+' product parser empty')
               if a[:12] != b[:12]: failed.append(name+' default != date')
               if a[:8] == c[:8]: failed.append(name+' explicit price not respected')
 
-          # Search must retain relevance module and must not receive catalog-newest marker.
           ss,us,ps=fetch('https://thanhduc.vn/?s=W1510A&post_type=product')
           print('\nSEARCH HTTP',ss,'newest marker', 'tdt-catalog-newest-first-v1832' in ps, 'search marker', 'tdt-smart-search-v181' in ps)
           if ss!=200: failed.append('search HTTP')
