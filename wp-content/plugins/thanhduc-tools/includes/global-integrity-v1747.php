@@ -102,70 +102,16 @@ if (!function_exists('tdt_v1747_render_product_title')) {
     }
 }
 
-add_action('wp', function () {
-    if (is_admin() || !function_exists('is_product') || !is_product()) {
-        return;
-    }
-
-    remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_title', 5);
-    add_action('woocommerce_single_product_summary', 'tdt_v1747_render_product_title', 5);
-}, 100);
-
 /**
- * TEMPORARY v1.7.4.7 diagnostic. Returns callback names only; remove after the
- * malformed title callback is identified.
+ * The active Flatsome title override renders `<h1 ...>Title</p>`. Flatsome can
+ * register the standard Woo title callback after `wp`, so mutate the summary
+ * hook immediately before the single-product template renders it.
  */
-if (!function_exists('tdt_v1747_callback_name')) {
-    function tdt_v1747_callback_name($callback) {
-        if (is_string($callback)) {
-            return $callback;
-        }
-        if (is_array($callback) && count($callback) === 2) {
-            $owner = is_object($callback[0]) ? get_class($callback[0]) : (string) $callback[0];
-            return $owner . (is_object($callback[0]) ? '->' : '::') . (string) $callback[1];
-        }
-        if ($callback instanceof Closure) {
-            return 'Closure';
-        }
-        if (is_object($callback) && method_exists($callback, '__invoke')) {
-            return get_class($callback) . '->__invoke';
-        }
-        return gettype($callback);
-    }
-}
-
-add_action('rest_api_init', function () {
-    register_rest_route('thanhduc-tools/v1', '/title-hook-diag', [
-        'methods' => 'GET',
-        'permission_callback' => '__return_true',
-        'callback' => function () {
-            global $wp_filter;
-            $hook = $wp_filter['woocommerce_single_product_summary'] ?? null;
-            $result = [];
-
-            if ($hook instanceof WP_Hook) {
-                foreach ((array) $hook->callbacks as $priority => $callbacks) {
-                    foreach ((array) $callbacks as $data) {
-                        $result[] = [
-                            'priority' => (int) $priority,
-                            'callback' => tdt_v1747_callback_name($data['function'] ?? null),
-                            'accepted_args' => isset($data['accepted_args']) ? (int) $data['accepted_args'] : null,
-                        ];
-                    }
-                }
-            }
-
-            usort($result, function ($a, $b) {
-                return $a['priority'] <=> $b['priority'];
-            });
-
-            return rest_ensure_response([
-                'version' => defined('THANHDUC_TOOLS_VERSION') ? THANHDUC_TOOLS_VERSION : '',
-                'callbacks' => $result,
-            ]);
-        },
-    ]);
-});
+add_action('woocommerce_before_single_product', function () {
+    remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_title', 5);
+    remove_action('woocommerce_single_product_summary', 'tdt_v1747_render_product_title', 5);
+    add_action('woocommerce_single_product_summary', 'tdt_v1747_render_product_title', 5);
+}, -9999);
 
 add_filter('body_class', function ($classes) {
     if (!is_admin()) {
