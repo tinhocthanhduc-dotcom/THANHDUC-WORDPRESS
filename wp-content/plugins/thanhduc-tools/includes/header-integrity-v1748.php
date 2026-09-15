@@ -1,21 +1,15 @@
 <?php
 /**
  * v1.7.4.8 - Desktop header integrity.
- * Ensures legacy technical-support blocks tagged by header-step4a.js stay hidden
- * regardless of whether Flatsome renders them as <li> or generic HTML blocks.
+ *
+ * Canonical header information:
+ * - Hotline: 0888.304.668
+ * - Technical support: 0888.799.559
+ *
+ * Both blocks are valid and must remain visible. This module intentionally
+ * does not hide either contact block; layout/styling remains in Step 4A.
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
-
-add_action('wp_enqueue_scripts', function () {
-    if (!wp_style_is('thanhduc-header-step4a', 'enqueued')) {
-        return;
-    }
-
-    wp_add_inline_style(
-        'thanhduc-header-step4a',
-        '@media (min-width:850px){#masthead .tdt-step4a-tech-support{display:none!important;visibility:hidden!important;}}'
-    );
-}, 260);
