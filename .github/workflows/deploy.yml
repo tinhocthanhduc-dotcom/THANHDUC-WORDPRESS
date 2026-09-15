@@ -112,28 +112,33 @@ jobs:
               marker = page.find('id="tdt-related-products"')
               if marker < 0:
                   marker = page.find("id='tdt-related-products'")
-              fragment = page[marker:marker + 80000] if marker >= 0 else page
-              section_match = re.search(
-                  r'<section[^>]*class=["\'][^"\']*related[^"\']*products[^"\']*["\'][^>]*>(.*?)</section>',
-                  fragment,
-                  flags=re.I | re.S,
-              )
-              if not section_match:
+              if marker < 0:
                   return []
-              section = section_match.group(1)
+
+              fragment = page[marker:marker + 80000]
+              footer_positions = [
+                  pos for pos in (
+                      fragment.find('<footer'),
+                      fragment.find('id="footer"'),
+                      fragment.find("id='footer'"),
+                  ) if pos > 0
+              ]
+              if footer_positions:
+                  fragment = fragment[:min(footer_positions)]
+
               names = []
               patterns = [
-                  r'<p[^>]*class=["\'][^"\']*(?:product-title|woocommerce-loop-product__title)[^"\']*["\'][^>]*>.*?<a[^>]*>(.*?)</a>',
+                  r'<p[^>]*class=["\'][^"\']*(?:product-title|woocommerce-loop-product__title|\bname\b)[^"\']*["\'][^>]*>.*?<a[^>]*>(.*?)</a>',
                   r'<h2[^>]*class=["\'][^"\']*woocommerce-loop-product__title[^"\']*["\'][^>]*>(.*?)</h2>',
               ]
               for pattern in patterns:
-                  for raw in re.findall(pattern, section, flags=re.I | re.S):
+                  for raw in re.findall(pattern, fragment, flags=re.I | re.S):
                       name = clean_text(raw)
                       if name and name not in names:
                           names.append(name)
                   if names:
                       break
-              return names
+              return names[:4]
 
           for case in cases:
               url = case["url"]
