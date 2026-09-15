@@ -34,6 +34,7 @@ $thanhduc_tools_modules = [
     'includes/single-product-v1731.php',
     'includes/single-product-v1732.php',
     'includes/single-product-v1733.php',
+    'includes/related-image-diagnostics.php',
     'includes/product-quick-specs-admin-v1723.php',
     'includes/product-quick-specs-admin-v1724.php',
     'includes/archive-muc-in-v140.php',
