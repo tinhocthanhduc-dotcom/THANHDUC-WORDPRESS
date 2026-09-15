@@ -19,7 +19,8 @@ $thanhduc_tools_modules = [
     // v1.7.4.7: global company/contact profile + heading integrity guard.
     'includes/global-integrity-v1747.php',
 
-    // v1.7.4.8: /san-pham/ catalog baseline + desktop header integrity.
+    // v1.7.4.8: final heading repair + /san-pham/ catalog + desktop header integrity.
+    'includes/html-integrity-v1748.php',
     'includes/shop-catalog-v1748.php',
     'includes/header-integrity-v1748.php',
 
