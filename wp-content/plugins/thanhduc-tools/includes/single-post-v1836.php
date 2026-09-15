@@ -23,8 +23,9 @@ add_filter('body_class', function ($classes) {
 
 /**
  * Legacy child-theme markup uses a visible <p class="entry-title"> and then
- * appends a transparent H1 at the end of the article. Convert the visible title
- * into the one semantic H1 and remove only that exact legacy hidden title.
+ * appends a transparent H1 at the end of the article. Final HTML integrity
+ * removes those legacy nodes. The canonical H1 is rendered server-side below
+ * with the article content so it no longer depends on child-theme title markup.
  */
 add_action('template_redirect', function () {
     if (!tdt_is_single_post_v1836()) {
@@ -38,7 +39,7 @@ add_action('template_redirect', function () {
 
         $html = preg_replace(
             '/<p([^>]*class=["\'][^"\']*\bentry-title\b[^"\']*["\'][^>]*)>(.*?)<\/p>/is',
-            '<h1$1>$2</h1>',
+            '',
             $html,
             1
         ) ?: $html;
@@ -198,7 +199,13 @@ add_filter('the_content', function ($content) {
     }
     $rendered[$post_id] = true;
 
-    return tdt_v1836_meta_html($post_id)
+    $title = get_the_title($post_id);
+    $title_html = $title !== ''
+        ? '<h1 class="entry-title tdt-post-title">' . esc_html($title) . '</h1>'
+        : '';
+
+    return $title_html
+        . tdt_v1836_meta_html($post_id)
         . '<div class="tdt-post-reading">' . $content . '</div>'
         . tdt_v1836_cta_html()
         . tdt_v1836_related_posts_html($post_id);
