@@ -1,0 +1,116 @@
+name: Audit Global UI v1.8.4.1
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-global-ui-v1841-temp.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Responsive browser QA
+        run: |
+          set -e
+          python -m pip install selenium --quiet
+          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          DRIVER="$(command -v chromedriver || true)"
+          echo "CHROME=$CHROME"
+          echo "DRIVER=$DRIVER"
+          python - <<'PY'
+          import os, shutil, time, json
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.chrome.service import Service
+
+          chrome = shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('chromium-browser')
+          driver_bin = shutil.which('chromedriver')
+          opts = Options()
+          opts.binary_location = chrome
+          opts.add_argument('--headless=new')
+          opts.add_argument('--no-sandbox')
+          opts.add_argument('--disable-gpu')
+          opts.add_argument('--disable-dev-shm-usage')
+          opts.add_argument('--hide-scrollbars')
+          opts.add_argument('--disable-extensions')
+          service = Service(driver_bin) if driver_bin else Service()
+          d = webdriver.Chrome(service=service, options=opts)
+          d.set_page_load_timeout(45)
+
+          base='https://thanhduc.vn'
+          pages=[
+            ('home','/'),
+            ('shop','/san-pham/'),
+            ('product','/may-in-phun-mau-epson-l1310/'),
+            ('product_cat','/muc-in/'),
+            ('blog_cat','/dich-vu/'),
+            ('single_post','/sua-may-in/'),
+            ('static','/bang-gia/'),
+            ('search','/?s=canon+2900&post_type=product'),
+            ('news','/tin-tuc/'),
+            ('account','/tai-khoan/'),
+            ('notfound','/404-test-thanhduc-v1841/'),
+          ]
+          viewports=[('desktop',1440,1000),('tablet',768,1024),('mobile',390,844)]
+          failures=[]
+
+          def audit(name,path,label,w,h):
+              d.set_window_size(w,h)
+              d.get(base+path)
+              time.sleep(1.2)
+              metrics=d.execute_script('''
+                const vw=window.innerWidth, de=document.documentElement, b=document.body;
+                const h1=[...document.querySelectorAll('h1')].filter(el=>{
+                  const s=getComputedStyle(el),r=el.getBoundingClientRect();
+                  return s.display!=='none'&&s.visibility!=='hidden'&&r.width>0&&r.height>0;
+                }).map(el=>el.innerText.trim()).filter(Boolean);
+                const offenders=[];
+                for (const el of document.querySelectorAll('body *')) {
+                  const s=getComputedStyle(el); if(s.display==='none'||s.visibility==='hidden') continue;
+                  const r=el.getBoundingClientRect();
+                  if(r.width<2||r.height<2) continue;
+                  if(r.right>vw+3 || r.left<-3) {
+                    if(['fixed','absolute'].includes(s.position) && (el.closest('.mfp-wrap,.off-canvas,.live-search-results')||el.classList.contains('back-to-top'))) continue;
+                    offenders.push({tag:el.tagName,cls:(el.className||'').toString().slice(0,90),left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width)});
+                    if(offenders.length>=8) break;
+                  }
+                }
+                const smallInputs=[...document.querySelectorAll('input,select,textarea')].filter(el=>{
+                  const s=getComputedStyle(el),r=el.getBoundingClientRect();
+                  if(s.display==='none'||s.visibility==='hidden'||r.width===0||r.height===0) return false;
+                  return parseFloat(s.fontSize)<16;
+                }).map(el=>({id:el.id||'',name:el.name||'',type:el.type||el.tagName,font:getComputedStyle(el).fontSize})).slice(0,10);
+                return {vw,scrollWidth:Math.max(de.scrollWidth,b?b.scrollWidth:0),h1,offenders,smallInputs,bodyClass:b.className,title:document.title};
+              ''')
+              overflow=metrics['scrollWidth'] > metrics['vw']+3
+              print('\n',label,name,path,'vw',metrics['vw'],'scroll',metrics['scrollWidth'],'H1',metrics['h1'])
+              if metrics['offenders']: print('OFFENDERS',json.dumps(metrics['offenders'],ensure_ascii=False))
+              if label=='mobile' and metrics['smallInputs']: print('SMALL_INPUTS',json.dumps(metrics['smallInputs'],ensure_ascii=False))
+              if overflow:
+                  failures.append(f'{label} {name}: horizontal overflow {metrics["scrollWidth"]}>{metrics["vw"]}; {metrics["offenders"]}')
+              # Pages where semantic H1 is expected after the UI modernization.
+              if name not in ('home',) and len(metrics['h1']) != 1:
+                  failures.append(f'{label} {name}: expected 1 visible H1, got {metrics["h1"]}')
+              if label=='mobile' and name in ('search','account') and metrics['smallInputs']:
+                  failures.append(f'{label} {name}: visible inputs below 16px {metrics["smallInputs"]}')
+
+          try:
+              for label,w,h in viewports:
+                  for name,path in pages:
+                      audit(name,path,label,w,h)
+
+              # Cart + checkout session, no order submission.
+              d.set_window_size(390,844)
+              d.get(base+'/?add-to-cart=11999&tdt_v1841=1'); time.sleep(.8)
+              audit('cart','/gio-hang/?tdt_v1841=1','mobile',390,844)
+              audit('checkout','/thanh-toan/?tdt_v1841=1','mobile',390,844)
+          finally:
+              d.quit()
+
+          if failures:
+              print('\nFAILURES')
+              for f in failures: print('-',f)
+              raise SystemExit(1)
+          print('\nGLOBAL UI v1.8.4.1 BASELINE: PASS')
+          PY
