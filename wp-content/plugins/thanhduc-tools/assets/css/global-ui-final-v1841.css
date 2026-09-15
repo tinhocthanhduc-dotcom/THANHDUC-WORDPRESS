@@ -1,0 +1,32 @@
+/* ==========================================================
+   v1.8.4.1 - Global UI / responsive final pass
+   Scope: measured mobile regressions only.
+   ========================================================== */
+
+@media (max-width: 640px) {
+    /*
+     * Homepage: keep intentional horizontal scrollers (quick category nav)
+     * but prevent their off-screen children / slider cells from increasing
+     * the document scroll width.
+     */
+    body.home.tdt-global-ui-v1841 #wrapper {
+        max-width: 100vw !important;
+        overflow-x: clip !important;
+    }
+
+    body.home.tdt-global-ui-v1841 .tdt-home-category-nav {
+        max-width: 100vw !important;
+        overflow-x: clip !important;
+    }
+
+    body.home.tdt-global-ui-v1841 .tdt-home-category-nav__inner {
+        box-sizing: border-box !important;
+        max-width: 100vw !important;
+    }
+
+    /* Prevent iOS Safari zoom when editing WooCommerce quantity fields. */
+    body.single-product.tdt-global-ui-v1841 .quantity input.qty,
+    body.tdt-cart-v180.tdt-global-ui-v1841 .quantity input.qty {
+        font-size: 16px !important;
+    }
+}
