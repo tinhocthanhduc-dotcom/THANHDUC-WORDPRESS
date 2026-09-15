@@ -39,6 +39,11 @@ jobs:
               if m.group(1) not in gateways:
                   gateways.append(m.group(1))
 
+          checkout_intro_ok=(
+              'Thông tin giao hàng & thanh toán' in checkout or
+              'Thông tin giao hàng &amp; thanh toán' in checkout
+          )
+
           checks={
               'cart HTTP 200': s == 200,
               'checkout HTTP 200': s2 == 200,
@@ -47,7 +52,7 @@ jobs:
               'v180 CSS cart': 'cart-checkout-v180.css' in cart,
               'v180 CSS checkout': 'cart-checkout-v180.css' in checkout,
               'cart steps': 'tdt-commerce-steps' in cart and 'Kiểm tra lại sản phẩm trước khi thanh toán' in cart,
-              'checkout steps': 'tdt-commerce-steps' in checkout and 'Thông tin giao hàng &amp; thanh toán' in checkout,
+              'checkout steps': 'tdt-commerce-steps' in checkout and checkout_intro_ok,
               'cart support': 'tdt-commerce-support' in cart,
               'checkout support': 'tdt-commerce-support' in checkout,
               'continue shopping': 'tdt-continue-shopping' in cart and 'Tiếp tục mua hàng' in cart,
