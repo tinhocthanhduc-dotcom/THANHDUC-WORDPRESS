@@ -10,96 +10,53 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Final verify performance and Technical SEO
+      - name: Diagnose checkout canonical with cart session
         run: |
           set -e
+          rm -f cookies.txt empty.html cart.html checkout.html
+
+          echo '=== EMPTY CHECKOUT ==='
+          curl -L --silent --show-error --retry 3 --retry-delay 2 --max-time 60 \
+            -A 'Mozilla/5.0 ThanhDuc-Perf-Audit/1.8.5.0' \
+            -o empty.html \
+            -w 'HTTP=%{http_code} EFFECTIVE=%{url_effective}\n' \
+            'https://thanhduc.vn/thanh-toan/?tdt_v1850_checkout_diag=1'
+
+          echo '=== CREATE CART SESSION ==='
+          curl -L --silent --show-error --retry 3 --retry-delay 2 --max-time 60 \
+            -A 'Mozilla/5.0 ThanhDuc-Perf-Audit/1.8.5.0' \
+            -c cookies.txt -b cookies.txt \
+            -o /dev/null \
+            -w 'HTTP=%{http_code} EFFECTIVE=%{url_effective}\n' \
+            'https://thanhduc.vn/?add-to-cart=11999&tdt_v1850_checkout_diag=1'
+
+          curl -L --silent --show-error --retry 3 --retry-delay 2 --max-time 60 \
+            -A 'Mozilla/5.0 ThanhDuc-Perf-Audit/1.8.5.0' \
+            -c cookies.txt -b cookies.txt \
+            -o cart.html \
+            -w 'CART HTTP=%{http_code} EFFECTIVE=%{url_effective}\n' \
+            'https://thanhduc.vn/gio-hang/?tdt_v1850_checkout_diag=1'
+
+          curl -L --silent --show-error --retry 3 --retry-delay 2 --max-time 60 \
+            -A 'Mozilla/5.0 ThanhDuc-Perf-Audit/1.8.5.0' \
+            -c cookies.txt -b cookies.txt \
+            -o checkout.html \
+            -w 'CHECKOUT HTTP=%{http_code} EFFECTIVE=%{url_effective}\n' \
+            'https://thanhduc.vn/thanh-toan/?tdt_v1850_checkout_diag=1'
+
           python - <<'PY'
-          import re, urllib.request, urllib.error, html as htmlmod, sys, time
-          base='https://thanhduc.vn'
-          ua={'User-Agent':'Mozilla/5.0 ThanhDuc-Perf-Audit/1.8.5.0'}
-          def fetch(path):
-            url=path if path.startswith('http') else base+path
-            last=None
-            for attempt in range(3):
-              req=urllib.request.Request(url,headers=ua)
-              try:
-                with urllib.request.urlopen(req,timeout=45) as r:
-                  return r.status,r.read().decode('utf-8','replace')
-              except urllib.error.HTTPError as e:
-                return e.code,e.read().decode('utf-8','replace')
-              except Exception as e:
-                last=e
-                time.sleep(2*(attempt+1))
-            raise last
-          def assets(page):
-            css=len(re.findall(r'<link\b[^>]+rel=["\'][^"\']*stylesheet',page,re.I))
-            js=len(re.findall(r'<script\b[^>]+src=',page,re.I))
-            return css,js
-          def canon(page):
-            x=re.findall(r'<link[^>]+rel=["\'][^"\']*canonical[^"\']*["\'][^>]+href=["\']([^"\']+)',page,re.I)
-            if not x: x=re.findall(r'<link[^>]+href=["\']([^"\']+)["\'][^>]+rel=["\'][^"\']*canonical',page,re.I)
-            return [htmlmod.unescape(v) for v in x]
-          def robots(page):
-            return [htmlmod.unescape(x).lower() for x in re.findall(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\']([^"\']+)',page,re.I)]
-
-          checks={}
-          samples={
-            'home':'/',
-            'product':'/may-in-phun-mau-epson-l1310/',
-            'product_cat':'/muc-in/',
-            'post':'/sua-may-in/',
-          }
-          limits={
-            'home':(33,38),
-            'product':(18,30),
-            'product_cat':(20,31),
-            'post':(13,24),
-          }
-          for name,path in samples.items():
-            st,page=fetch(path+'?tdt_v1850_final=2' if '?' not in path else path+'&tdt_v1850_final=2')
-            css,js=assets(page)
-            print(name,'HTTP',st,'CSS',css,'JS',js,'marker','tdt-performance-seo-v1850' in page)
-            checks[name+' http']=st==200
-            checks[name+' marker']='tdt-performance-seo-v1850' in page
-            checks[name+' assets']=css<=limits[name][0] and js<=limits[name][1]
-            if name=='product':
-              high=bool(re.search(r'<img\b[^>]*fetchpriority=["\']high["\']',page,re.I))
-              eager=bool(re.search(r'<img\b[^>]*loading=["\']eager["\'][^>]*fetchpriority=["\']high["\']|<img\b[^>]*fetchpriority=["\']high["\'][^>]*loading=["\']eager["\']',page,re.I))
-              print('product fetchpriority high',high,'eager+high',eager)
-              checks['product lcp priority']=high
-
-          st,checkout=fetch('/thanh-toan/?tdt_v1850_final=2')
-          checkout_c=canon(checkout)
-          print('checkout canonical',checkout_c,'robots',robots(checkout))
-          checks['checkout canonical']=checkout_c==['https://thanhduc.vn/thanh-toan/']
-          checks['checkout noindex']=any('noindex' in x for x in robots(checkout))
-
-          st,tag=fetch('/tag/brother-lc563bk/?tdt_v1850_final=2')
-          print('tag HTTP',st,'robots',robots(tag))
-          checks['post tag noindex']=st==200 and any('noindex' in x for x in robots(tag))
-
-          st,ptag=fetch('/tu-khoa/hp-335a/?tdt_v1850_final=2')
-          print('product tag HTTP',st,'robots',robots(ptag))
-          checks['product tag noindex']=st==200 and any('noindex' in x for x in robots(ptag))
-
-          st,index=fetch('/sitemap_index.xml?tdt_v1850_final=2')
-          sitemap_locs=[htmlmod.unescape(x) for x in re.findall(r'<loc>(.*?)</loc>',index,re.I|re.S)]
-          print('sitemap entries',sitemap_locs)
-          checks['sitemap blocks removed']=not any('blocks-sitemap' in x for x in sitemap_locs)
-          checks['sitemap post tags removed']=not any('post_tag-sitemap' in x for x in sitemap_locs)
-          checks['sitemap product tags removed']=not any('product_tag-sitemap' in x for x in sitemap_locs)
-
-          st,pages=fetch('/page-sitemap.xml?tdt_v1850_final=2')
-          page_locs=[htmlmod.unescape(x) for x in re.findall(r'<loc>(.*?)</loc>',pages,re.I|re.S)]
-          print('page sitemap',page_locs)
-          blocked=['/gio-hang/','/thanh-toan/','/tai-khoan/','/404-error-page/']
-          checks['system pages removed']=all(not any(b in x for x in page_locs) for b in blocked)
-
-          failed=[]
-          for k,v in checks.items():
-            print(k, 'OK' if v else 'FAIL')
-            if not v: failed.append(k)
-          if failed:
-            raise SystemExit('v1.8.5.0 verification failed: '+', '.join(failed))
-          print('PERFORMANCE SEO v1.8.5.0: PASS')
+          import re, html as h
+          def inspect(name,path):
+              s=open(path,encoding='utf-8',errors='replace').read()
+              canon=re.findall(r'<link[^>]+rel=["\'][^"\']*canonical[^"\']*["\'][^>]+href=["\']([^"\']+)',s,re.I)
+              if not canon:
+                  canon=re.findall(r'<link[^>]+href=["\']([^"\']+)["\'][^>]+rel=["\'][^"\']*canonical',s,re.I)
+              robots=[h.unescape(x) for x in re.findall(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\']([^"\']+)',s,re.I)]
+              body=re.search(r'<body[^>]*class=["\']([^"\']+)',s,re.I)
+              print(name,'canonical',canon,'robots',robots,'body',body.group(1)[:300] if body else '')
+              print(name,'has_checkout_form', 'checkout woocommerce-checkout' in s or 'name="woocommerce_checkout_place_order"' in s or 'id="place_order"' in s)
+              print(name,'has_cart_form','woocommerce-cart-form' in s)
+          inspect('EMPTY','empty.html')
+          inspect('CART','cart.html')
+          inspect('CHECKOUT','checkout.html')
           PY
