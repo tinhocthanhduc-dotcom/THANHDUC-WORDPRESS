@@ -28,7 +28,17 @@ add_action('wp_enqueue_scripts', function () {
         file_exists($css_path) ? (string) filemtime($css_path) : THANHDUC_TOOLS_VERSION
     );
 
-    if (file_exists($step2c_path)) {
+    /*
+     * Step 2C originally mixed global header cleanup with homepage-only hero CSS.
+     * Keep the tiny global cleanup inline with the base header stylesheet so the
+     * much larger Step 2C/2D files can be restricted to the homepage.
+     */
+    wp_add_inline_style(
+        'thanhduc-header-ui',
+        '#masthead .top-divider,.header-main .top-divider,.header-main>.container>.top-divider{display:none!important;height:0!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}.header-main,.header-main .header-inner,.header-main .container,.header-bottom,.header-bottom .header-inner,.header-bottom .container,.header-bottom .flex-row,#wide-nav,#header .header-wrapper{border-top:0!important;border-bottom:0!important}.header-main,.header-main .header-inner,.header-bottom,#wide-nav{box-shadow:none!important}'
+    );
+
+    if (is_front_page() && file_exists($step2c_path)) {
         wp_enqueue_style(
             'thanhduc-homepage-step2c',
             THANHDUC_TOOLS_URL . 'assets/css/homepage-step2c.css',
@@ -37,7 +47,7 @@ add_action('wp_enqueue_scripts', function () {
         );
     }
 
-    if (file_exists($step2d_unmask_path)) {
+    if (is_front_page() && file_exists($step2d_unmask_path)) {
         wp_enqueue_style(
             'thanhduc-homepage-step2d-unmask',
             THANHDUC_TOOLS_URL . 'assets/css/homepage-step2d-unmask.css',
