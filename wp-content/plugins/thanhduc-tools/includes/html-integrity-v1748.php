@@ -2,9 +2,9 @@
 /**
  * v1.7.4.8 - Targeted final-HTML integrity repair.
  *
- * The active theme stack rewrites selected H1 closing tags to </p> late in the
- * response pipeline. Repair only known Thành Đức/WooCommerce title classes at
- * the final HTML boundary; do not touch arbitrary page content.
+ * The active theme stack rewrites selected heading markup late in the response
+ * pipeline. Repair only known Thành Đức/theme title patterns at the final HTML
+ * boundary; do not touch arbitrary page content.
  */
 
 if (!defined('ABSPATH')) {
@@ -17,9 +17,7 @@ if (!function_exists('tdt_v1748_repair_heading_markup')) {
             return $html;
         }
 
-        // v1.8.3.5: Flatsome prints category archives as a legacy <p> with the
-        // "Lưu trữ danh mục:" prefix. Normalize only that exact archive title
-        // at the outermost HTML boundary so later theme buffers cannot undo it.
+        // v1.8.3.5: normalize only the exact Flatsome category archive title.
         if (function_exists('is_category') && is_category()) {
             $category_title = single_cat_title('', false);
 
@@ -34,6 +32,33 @@ if (!function_exists('tdt_v1748_repair_heading_markup')) {
                     1
                 ) ?: $html;
             }
+        }
+
+        // v1.8.3.6: the legacy child theme renders the visible Single Post title
+        // as <p class="entry-title">, then injects a transparent H1 before every
+        // closing </article>. Related-post cards therefore multiply that hidden H1.
+        // Convert the visible title into the single semantic H1 and remove only
+        // the known transparent legacy H1 pattern.
+        if (function_exists('is_singular') && is_singular('post')) {
+            $single_title_pattern = '~<p(?P<attrs>[^>]*class=["\'][^"\']*\bentry-title\b[^"\']*["\'][^>]*)>(?P<title>.*?)</p>~is';
+            $html = preg_replace(
+                $single_title_pattern,
+                '<h1${attrs}>${title}</h1>',
+                $html,
+                1
+            ) ?: $html;
+
+            $legacy_hidden_h1 = '~<h1\b(?P<attrs>[^>]*style=["\'][^"\']*["\'][^>]*)>(?P<title>.*?)</h1>~is';
+            $html = preg_replace_callback(
+                $legacy_hidden_h1,
+                static function ($matches) {
+                    $attrs = strtolower((string) ($matches['attrs'] ?? ''));
+                    $is_legacy_hidden = preg_match('/font-size\s*:\s*13px/i', $attrs)
+                        && preg_match('/color\s*:\s*#fff0\b/i', $attrs);
+                    return $is_legacy_hidden ? '' : $matches[0];
+                },
+                $html
+            ) ?: $html;
         }
 
         if (stripos($html, '<h1') === false) {
