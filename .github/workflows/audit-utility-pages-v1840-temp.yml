@@ -1,0 +1,37 @@
+name: Audit Utility Pages v1.8.4.0
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-utility-pages-v1840-temp.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inventory public pages and utility states
+        run: |
+          set -e
+          python - <<'PY'
+          import json, urllib.request, urllib.error, re
+          base='https://thanhduc.vn'
+          req=urllib.request.Request(base+'/wp-json/wp/v2/pages?per_page=100&_fields=id,slug,link,title,status',headers={'User-Agent':'Mozilla/5.0'})
+          pages=json.load(urllib.request.urlopen(req,timeout=30))
+          print('PUBLIC PAGES',len(pages))
+          for p in pages:
+              title=re.sub('<[^>]+>','',p.get('title',{}).get('rendered',''))
+              print(p['id'],p['slug'],title,p['link'])
+          print('\nCANDIDATES')
+          urls=['/lien-he/','/gioi-thieu/','/tin-tuc/','/wpms-html-sitemap/','/chinh-sach-quy-dinh/','/thanh-toan-van-chuyen/','/bang-gia/','/tai-khoan/','/404-test-thanhduc-v1840/']
+          for path in urls:
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(base+path,headers={'User-Agent':'Mozilla/5.0'}),timeout=30)
+                  html=r.read().decode('utf-8','replace')
+                  code=r.status
+              except urllib.error.HTTPError as e:
+                  code=e.code; html=e.read().decode('utf-8','replace')
+              body=re.search(r'<body[^>]*class=["\']([^"\']+)',html,re.I)
+              h1=[re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x)).strip() for x in re.findall(r'<h1\b[^>]*>(.*?)</h1>',html,re.I|re.S)]
+              print(path,'HTTP',code,'H1',h1[:3],'BODY',(body.group(1)[:220] if body else ''))
+          PY
