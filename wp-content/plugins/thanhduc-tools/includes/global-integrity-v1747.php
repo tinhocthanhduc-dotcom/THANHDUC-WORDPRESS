@@ -67,20 +67,22 @@ if (!function_exists('tdt_v1747_demote_legacy_h1')) {
     }
 }
 
-// Product title rendered by WooCommerce/Flatsome remains the only H1.
-add_filter('the_content', function ($content) {
-    if (is_admin() || !function_exists('is_product') || !is_product()) {
-        return $content;
-    }
-    return tdt_v1747_demote_legacy_h1($content);
-}, 9999);
-
-add_filter('woocommerce_short_description', function ($description) {
-    if (is_admin() || !function_exists('is_product') || !is_product()) {
+// Scope normalization to stored WooCommerce description fields only. Do not
+// filter the final `the_content` HTML because Flatsome may render the canonical
+// product title through that pipeline.
+add_filter('woocommerce_product_get_description', function ($description, $product) {
+    if (is_admin()) {
         return $description;
     }
     return tdt_v1747_demote_legacy_h1($description);
-}, 9999);
+}, 9999, 2);
+
+add_filter('woocommerce_product_get_short_description', function ($description, $product) {
+    if (is_admin()) {
+        return $description;
+    }
+    return tdt_v1747_demote_legacy_h1($description);
+}, 9999, 2);
 
 // Product-category archive title remains the only H1; old taxonomy copy may
 // contain pasted H1 tags from legacy SEO content.
