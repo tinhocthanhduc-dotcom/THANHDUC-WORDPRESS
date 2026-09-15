@@ -49,7 +49,7 @@ jobs:
           curl --retry 3 --retry-delay 2 --fail --silent --show-error --max-time 30 "https://thanhduc.vn/wp-json/thanhduc-tools/v1/homepage-step2b-status"
           echo
 
-      - name: Audit live Product schema
+      - name: Audit live Product schema and conversion UI
         run: |
           python - <<'PY'
           import html as html_module
@@ -57,9 +57,25 @@ jobs:
           import re
           import urllib.request
 
-          urls = [
-              "https://thanhduc.vn/may-in-hp-706n/",
-              "https://thanhduc.vn/muc-in-inkviet-cf513a-mau-do/",
+          cases = [
+              {
+                  "url": "https://thanhduc.vn/may-in-hp-706n/",
+                  "expected_brand": "HP",
+                  "expect_product": 1,
+                  "expect_ui": True,
+              },
+              {
+                  "url": "https://thanhduc.vn/may-in-canon-lbp-8720/",
+                  "expected_brand": "Canon",
+                  "expect_product": 1,
+                  "expect_ui": True,
+              },
+              {
+                  "url": "https://thanhduc.vn/muc-in-inkviet-cf513a-mau-do/",
+                  "expected_brand": None,
+                  "expect_product": 0,
+                  "expect_ui": True,
+              },
           ]
 
           def walk(node):
@@ -74,13 +90,25 @@ jobs:
                   for value in node:
                       yield from walk(value)
 
-          for url in urls:
+          for case in cases:
+              url = case["url"]
               req = urllib.request.Request(
                   url,
-                  headers={"User-Agent": "Mozilla/5.0 ThanhDuc-Schema-Audit/1.7.4.4"},
+                  headers={"User-Agent": "Mozilla/5.0 ThanhDuc-Deploy-Audit/1.7.4.5"},
               )
               with urllib.request.urlopen(req, timeout=30) as response:
                   page = response.read().decode("utf-8", "replace")
+
+              if case["expect_ui"]:
+                  required_markers = [
+                      "tdt-sp-stock",
+                      "tdt-sp-service-facts",
+                      "tdt-sp-mobile-bar",
+                      "single-product-v1745-conversion.css",
+                  ]
+                  missing = [marker for marker in required_markers if marker not in page]
+                  if missing:
+                      raise SystemExit(f"Missing v1.7.4.5 UI markers on {url}: {missing}")
 
               scripts = re.findall(
                   r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
@@ -98,9 +126,17 @@ jobs:
                       continue
                   products.extend(walk(payload))
 
-              print("===== PRODUCT SCHEMA AUDIT =====")
+              print("===== LIVE SINGLE PRODUCT AUDIT =====")
               print("URL:", url)
               print("Product nodes:", len(products))
+              print("v1.7.4.5 UI markers: OK")
+
+              expected_count = case["expect_product"]
+              if len(products) != expected_count:
+                  raise SystemExit(
+                      f"Unexpected Product node count on {url}: {len(products)} != {expected_count}"
+                  )
+
               for index, product in enumerate(products, 1):
                   brand = product.get("brand")
                   if isinstance(brand, dict):
@@ -110,5 +146,23 @@ jobs:
                   print(f"Product #{index} brand:", brand)
                   print(f"Product #{index} aggregateRating:", rating)
                   print(f"Product #{index} offers present:", bool(product.get("offers")))
+
+                  expected_brand = case["expected_brand"]
+                  if expected_brand and str(brand).strip().lower() != expected_brand.lower():
+                      raise SystemExit(
+                          f"Brand mismatch on {url}: {brand!r} != {expected_brand!r}"
+                      )
+
+                  if rating:
+                      count = rating.get("ratingCount") or rating.get("reviewCount")
+                      value = rating.get("ratingValue")
+                      try:
+                          count_n = int(float(count)) if count is not None else 0
+                          value_n = float(value) if value is not None else 0
+                      except Exception:
+                          count_n = 0
+                          value_n = 0
+                      if 365 <= count_n <= 651 and 4.6 <= value_n <= 4.9:
+                          raise SystemExit(f"Synthetic legacy rating detected on {url}: {rating}")
               print()
           PY
