@@ -49,6 +49,23 @@ jobs:
           curl --retry 3 --retry-delay 2 --fail --silent --show-error --max-time 30 "https://thanhduc.vn/wp-json/thanhduc-tools/v1/homepage-step2b-status"
           echo
 
+      - name: Diagnose Epson L1310 permalink routing
+        continue-on-error: true
+        run: |
+          echo "===== L1310 DIRECT SLUG ====="
+          curl --silent --show-error --max-time 30 -o /dev/null -D - "https://thanhduc.vn/may-in-phun-mau-epson-l1310/" | sed -n '1,12p'
+          echo
+          echo "===== L1310 PRODUCT ID QUERY ====="
+          curl --silent --show-error --max-time 30 -o /dev/null -D - "https://thanhduc.vn/?post_type=product&p=12145" | sed -n '1,12p'
+          echo
+          echo "===== L1310 STORE API ====="
+          curl --silent --show-error --max-time 30 "https://thanhduc.vn/wp-json/wc/store/v1/products/12145" | head -c 5000
+          echo
+          echo
+          echo "===== L1310 WP SEARCH API ====="
+          curl --silent --show-error --max-time 30 "https://thanhduc.vn/wp-json/wp/v2/search?search=Epson%20L1310&type=post&subtype=product&per_page=10" | head -c 5000
+          echo
+
       - name: Audit live Product schema and conversion UI
         run: |
           python - <<'PY'
