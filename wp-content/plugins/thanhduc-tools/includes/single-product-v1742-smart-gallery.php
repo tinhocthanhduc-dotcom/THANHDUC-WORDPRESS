@@ -1,10 +1,16 @@
 <?php
 /**
- * v1.7.4.2 - Smart main gallery image fallback.
+ * v1.7.4.3 - Smart main gallery source resolver.
  *
- * Keeps native WooCommerce images when the source already fills the canvas.
- * Only sources with excessive internal whitespace use the existing v4
- * normalized derivative. Full-size originals for zoom/lightbox stay intact.
+ * Keeps the v1.7.4.2 whitespace-aware fallback, but fixes the real rendering
+ * issue found on legacy products: the WooCommerce named size `woocommerce_single`
+ * may resolve to a 100x100 intermediate on old attachment metadata. Because the
+ * gallery CSS uses width:auto, that 100px intrinsic source remains visibly tiny.
+ *
+ * The visible gallery now requests a dimensional ~600x600 source instead of the
+ * named WooCommerce size, with a full-image fallback if WordPress still resolves
+ * an undersized intermediate. Full-size originals used by zoom/lightbox remain
+ * untouched. Normalized v4 is still used only for excessive internal whitespace.
  */
 
 if (!defined('ABSPATH')) {
@@ -69,13 +75,6 @@ if (!function_exists('thanhduc_v1742_source_metrics')) {
         $area_ratio = $width_ratio * $height_ratio;
         $max_ratio = max($width_ratio, $height_ratio);
 
-        /*
-         * Conservative thresholds:
-         * - If BOTH dimensions occupy less than 55%, whitespace is clearly large.
-         * - Or normalize a sparse object only when its largest dimension is still
-         *   below 72%. This avoids changing normal tall bottles / narrow products
-         *   whose height already fills the frame.
-         */
         $normalize = (
             ($width_ratio < 0.55 && $height_ratio < 0.55) ||
             ($max_ratio < 0.72 && $area_ratio < 0.18)
@@ -101,9 +100,41 @@ if (!function_exists('thanhduc_v1742_should_normalize')) {
     }
 }
 
+if (!function_exists('thanhduc_v1743_native_gallery_image')) {
+    function thanhduc_v1743_native_gallery_image($attachment_id) {
+        /*
+         * IMPORTANT: do not request `woocommerce_single` here. On several legacy
+         * attachments that named size resolves to the old 100x100 derivative.
+         * A dimensional request bypasses that stale named-size mapping and lets
+         * WordPress choose a suitably large intermediate with the same aspect.
+         */
+        $native = wp_get_attachment_image_src($attachment_id, [600, 600]);
+
+        if ($native && !empty($native[0])) {
+            $w = isset($native[1]) ? (int) $native[1] : 0;
+            $h = isset($native[2]) ? (int) $native[2] : 0;
+
+            // 320px is comfortably above the 100/150px thumbnail range while
+            // remaining safe for genuinely small legacy originals.
+            if (max($w, $h) >= 320) {
+                return $native;
+            }
+        }
+
+        // If the dimensional lookup still landed on a thumbnail, use the real
+        // attachment source. Responsive srcset can still choose a smaller file.
+        $full = wp_get_attachment_image_src($attachment_id, 'full');
+        if ($full && !empty($full[0])) {
+            return $full;
+        }
+
+        return $native ?: false;
+    }
+}
+
 /*
  * Use one smart virtual size for the visible WooCommerce gallery. Each image
- * independently resolves either to native woocommerce_single or normalized v4.
+ * independently resolves either to a >=320px native source or normalized v4.
  * The full-size zoom/lightbox URL is not changed.
  */
 add_filter('woocommerce_gallery_image_size', function ($size) {
@@ -125,11 +156,11 @@ add_filter('image_downsize', function ($downsize, $attachment_id, $size) {
         }
     }
 
-    $native = wp_get_attachment_image_src($attachment_id, 'woocommerce_single');
+    $native = thanhduc_v1743_native_gallery_image($attachment_id);
     return $native ?: $downsize;
 }, 2, 3);
 
-/* Diagnostic class only; no CSS is attached to these classes. */
+/* Diagnostic classes only; no CSS is attached to these classes. */
 add_filter('body_class', function ($classes) {
     if (!function_exists('is_product') || !is_product() || !function_exists('wc_get_product')) {
         return $classes;
@@ -144,6 +175,13 @@ add_filter('body_class', function ($classes) {
     $classes[] = ($attachment_id && thanhduc_v1742_should_normalize($attachment_id))
         ? 'tdt-smart-main-image'
         : 'tdt-native-main-image';
+
+    if ($attachment_id) {
+        $resolved = thanhduc_v1743_native_gallery_image($attachment_id);
+        if ($resolved && isset($resolved[1], $resolved[2])) {
+            $classes[] = 'tdt-main-source-' . absint(max((int) $resolved[1], (int) $resolved[2]));
+        }
+    }
 
     return array_values(array_unique($classes));
 }, 40);
