@@ -10,7 +10,7 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify normalized policy pages
+      - name: Verify normalized policy pages final
         run: |
           python - <<'PY'
           import urllib.request
@@ -25,23 +25,22 @@ jobs:
           ]
           failed=[]
           for url in pages:
-              req=urllib.request.Request(url+'?tdt_v1750_audit=1',headers=ua)
+              req=urllib.request.Request(url+'?tdt_v1750_final=1',headers=ua)
               with urllib.request.urlopen(req,timeout=30) as r:
                   text=r.read().decode('utf-8','replace')
               checks={
-                  'HTTP/company marker': 'tdt-policy-contact-v1750' in text,
+                  'contact marker': 'tdt-policy-contact-v1750' in text,
                   'canonical address': '58 Đường Mã Lò, P. Bình Trị Đông, TP. Hồ Chí Minh' in text,
                   'old ward removed': 'Bình Trị Đông A' not in text,
                   'sales hotline': ('0888 304 668' in text or '0888.304.668' in text),
                   'tech hotline': ('0888 799 559' in text or '0888.799.559' in text),
               }
-              print('\n',url)
+              print('\n'+url)
               for name,ok in checks.items():
                   print(name, 'OK' if ok else 'FAIL')
                   if not ok: failed.append(url+' :: '+name)
 
-          # Payment page bank data must remain untouched by policy normalization.
-          url='https://thanhduc.vn/hinh-thuc-thanh-toan/?tdt_v1750_bank_audit=1'
+          url='https://thanhduc.vn/hinh-thuc-thanh-toan/?tdt_v1750_bank_final=1'
           req=urllib.request.Request(url,headers=ua)
           with urllib.request.urlopen(req,timeout=30) as r:
               payment=r.read().decode('utf-8','replace')
