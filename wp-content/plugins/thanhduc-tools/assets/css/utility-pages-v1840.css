@@ -1,0 +1,347 @@
+/* ==========================================================
+   v1.8.4.0 - Utility Pages UI
+   Scope: posts index, My Account and native 404.
+   ========================================================== */
+
+/* Blog index: reuse v1.8.3.5 card system, only tune the posts-page heading. */
+body.tdt-blog-index-v1840 .tdt-blog-index-heading {
+    display: block !important;
+}
+
+/* My Account */
+body.tdt-account-v1840,
+body.tdt-account-v1840 #main,
+body.tdt-account-v1840 .page-wrapper {
+    background: #f7f8fa !important;
+}
+
+body.tdt-account-v1840 .row-main {
+    max-width: 1180px !important;
+}
+
+body.tdt-account-v1840 .tdt-account-shell {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 0 42px;
+}
+
+body.tdt-account-v1840 .tdt-account-shell__header {
+    margin: 0 0 18px;
+    padding: 22px 24px;
+    border: 1px solid #e3e8ef;
+    border-radius: 14px;
+    background: #fff;
+}
+
+body.tdt-account-v1840 .tdt-account-shell__eyebrow {
+    display: block;
+    margin: 0 0 5px;
+    color: #e31b23;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+body.tdt-account-v1840 .tdt-account-shell__header h1 {
+    margin: 0;
+    color: #172033;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+}
+
+body.tdt-account-v1840 .tdt-account-shell__header p {
+    margin: 7px 0 0;
+    color: #667085;
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+body.tdt-account-v1840 .tdt-account-shell__body > .woocommerce {
+    width: 100%;
+}
+
+/* Logged-out login card */
+body.tdt-account-v1840 .account-container {
+    width: 100% !important;
+    max-width: 560px !important;
+    margin: 0 auto !important;
+    padding: 26px !important;
+    border: 1px solid #e2e7ee !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    box-shadow: 0 6px 22px rgba(15, 23, 42, .05) !important;
+}
+
+body.tdt-account-v1840 .account-login-inner {
+    width: 100% !important;
+}
+
+body.tdt-account-v1840 .account-login-inner h3 {
+    margin: 0 0 18px !important;
+    color: #172033 !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    text-transform: none !important;
+}
+
+body.tdt-account-v1840 .woocommerce-form-login label {
+    margin-bottom: 6px;
+    color: #344054;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+body.tdt-account-v1840 .woocommerce-form-login input.input-text,
+body.tdt-account-v1840 .woocommerce-EditAccountForm input.input-text {
+    min-height: 46px;
+    border: 1px solid #d9e0e8;
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: none;
+    font-size: 14px;
+}
+
+body.tdt-account-v1840 .woocommerce-form-login input.input-text:focus,
+body.tdt-account-v1840 .woocommerce-EditAccountForm input.input-text:focus {
+    border-color: #e99094;
+    box-shadow: 0 0 0 3px rgba(227, 27, 35, .07);
+}
+
+body.tdt-account-v1840 .woocommerce-form-login__submit,
+body.tdt-account-v1840 .woocommerce-EditAccountForm .button {
+    min-height: 46px;
+    margin-top: 8px;
+    border-radius: 9px;
+    background: #e31b23 !important;
+    color: #fff !important;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: none;
+    box-shadow: none;
+}
+
+body.tdt-account-v1840 .woocommerce-form-login__submit:hover,
+body.tdt-account-v1840 .woocommerce-EditAccountForm .button:hover {
+    background: #c9151c !important;
+}
+
+body.tdt-account-v1840 .lost_password {
+    margin: 12px 0 0;
+}
+
+body.tdt-account-v1840 .lost_password a {
+    color: #d71920;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+/* Logged-in account navigation/content */
+body.tdt-account-v1840 .woocommerce-MyAccount-navigation {
+    width: 25% !important;
+    padding-right: 18px;
+}
+
+body.tdt-account-v1840 .woocommerce-MyAccount-content {
+    width: 75% !important;
+    padding: 22px 24px;
+    border: 1px solid #e2e7ee;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 6px 22px rgba(15, 23, 42, .04);
+}
+
+body.tdt-account-v1840 .woocommerce-MyAccount-navigation ul {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid #e2e7ee;
+    border-radius: 12px;
+    background: #fff;
+}
+
+body.tdt-account-v1840 .woocommerce-MyAccount-navigation li {
+    margin: 0 !important;
+    border-bottom: 1px solid #edf0f4;
+}
+
+body.tdt-account-v1840 .woocommerce-MyAccount-navigation li:last-child {
+    border-bottom: 0;
+}
+
+body.tdt-account-v1840 .woocommerce-MyAccount-navigation a {
+    display: block;
+    padding: 12px 14px;
+    color: #475467;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+body.tdt-account-v1840 .woocommerce-MyAccount-navigation .is-active a,
+body.tdt-account-v1840 .woocommerce-MyAccount-navigation a:hover {
+    background: #fff5f5;
+    color: #d71920;
+}
+
+/* Native 404 */
+body.tdt-404-v1840,
+body.tdt-404-v1840 #main {
+    background: #f7f8fa !important;
+}
+
+body.tdt-404-v1840 .error-404 {
+    width: calc(100% - 32px);
+    max-width: 980px;
+    margin: 36px auto 54px !important;
+    padding: 34px 36px !important;
+    border: 1px solid #e2e7ee;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, .05);
+}
+
+body.tdt-404-v1840 .error-404 > .row {
+    align-items: center;
+}
+
+body.tdt-404-v1840 .error-404 .medium-3 {
+    text-align: center;
+}
+
+body.tdt-404-v1840 .error-404 .header-font {
+    color: #e31b23 !important;
+    opacity: .14 !important;
+    font-size: 7em !important;
+    line-height: 1 !important;
+}
+
+body.tdt-404-v1840 .error-404 .page-title {
+    margin: 0 0 10px !important;
+    color: #172033 !important;
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+    text-transform: none !important;
+}
+
+body.tdt-404-v1840 .error-404 .page-content > p {
+    margin: 0 0 18px;
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+body.tdt-404-v1840 .error-404 .searchform {
+    max-width: 620px;
+    margin: 0;
+}
+
+body.tdt-404-v1840 .error-404 .search-field {
+    min-height: 46px;
+    border: 1px solid #d9e0e8;
+    border-radius: 9px 0 0 9px;
+    box-shadow: none;
+    font-size: 14px;
+}
+
+body.tdt-404-v1840 .error-404 .ux-search-submit {
+    min-width: 48px;
+    min-height: 46px;
+    margin: 0;
+    border-radius: 0 9px 9px 0;
+    background: #e31b23 !important;
+    box-shadow: none;
+}
+
+body.tdt-404-v1840 .tdt-404-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+body.tdt-404-v1840 .tdt-404-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid #dde3ea;
+    border-radius: 8px;
+    background: #fff;
+    color: #344054;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+body.tdt-404-v1840 .tdt-404-actions a:first-child {
+    border-color: #e31b23;
+    background: #e31b23;
+    color: #fff;
+}
+
+body.tdt-404-v1840 .tdt-404-actions a:hover {
+    border-color: #e31b23;
+    color: #d71920;
+}
+
+body.tdt-404-v1840 .tdt-404-actions a:first-child:hover {
+    background: #c9151c;
+    color: #fff;
+}
+
+@media (max-width: 849px) {
+    body.tdt-account-v1840 .tdt-account-shell {
+        padding: 6px 0 30px;
+    }
+
+    body.tdt-account-v1840 .tdt-account-shell__header,
+    body.tdt-account-v1840 .account-container,
+    body.tdt-account-v1840 .woocommerce-MyAccount-content {
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+    }
+
+    body.tdt-account-v1840 .woocommerce-MyAccount-navigation,
+    body.tdt-account-v1840 .woocommerce-MyAccount-content {
+        width: 100% !important;
+        float: none !important;
+    }
+
+    body.tdt-account-v1840 .woocommerce-MyAccount-navigation {
+        padding-right: 0;
+        margin-bottom: 14px;
+    }
+
+    body.tdt-404-v1840 .error-404 {
+        padding: 24px 20px !important;
+    }
+}
+
+@media (max-width: 549px) {
+    body.tdt-account-v1840 .tdt-account-shell__header h1,
+    body.tdt-404-v1840 .error-404 .page-title {
+        font-size: 25px !important;
+    }
+
+    body.tdt-account-v1840 .woocommerce-form-login input.input-text,
+    body.tdt-account-v1840 .woocommerce-EditAccountForm input.input-text,
+    body.tdt-404-v1840 .error-404 .search-field {
+        font-size: 16px;
+    }
+
+    body.tdt-404-v1840 .error-404 .header-font {
+        font-size: 5.2em !important;
+    }
+
+    body.tdt-404-v1840 .tdt-404-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    body.tdt-404-v1840 .tdt-404-actions a {
+        width: 100%;
+    }
+}
