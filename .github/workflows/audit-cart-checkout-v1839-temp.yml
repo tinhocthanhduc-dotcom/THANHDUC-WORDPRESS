@@ -10,30 +10,68 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect cart and checkout DOM
+      - name: Final verify cart checkout polish
         run: |
           set -e
           rm -f cookies.txt
-          curl -L --fail --silent --show-error --max-time 30 -c cookies.txt -b cookies.txt 'https://thanhduc.vn/?add-to-cart=11999&tdt_v1839=1' >/dev/null
-          curl -L --fail --silent --show-error --max-time 30 -c cookies.txt -b cookies.txt 'https://thanhduc.vn/gio-hang/?tdt_v1839=1' > cart.html
-          curl -L --fail --silent --show-error --max-time 30 -c cookies.txt -b cookies.txt 'https://thanhduc.vn/thanh-toan/?tdt_v1839=1' > checkout.html
-          curl -L --fail --silent --show-error --max-time 30 'https://thanhduc.vn/gio-hang/?tdt_v1839_empty=1' > empty.html
+          curl -L --fail --silent --show-error --max-time 30 -c cookies.txt -b cookies.txt 'https://thanhduc.vn/?add-to-cart=11999&tdt_v1839_final=1' >/dev/null
+          curl -L --fail --silent --show-error --max-time 30 -c cookies.txt -b cookies.txt 'https://thanhduc.vn/gio-hang/?tdt_v1839_final=1' > cart.html
+          curl -L --fail --silent --show-error --max-time 30 -c cookies.txt -b cookies.txt 'https://thanhduc.vn/thanh-toan/?tdt_v1839_final=1' > checkout.html
+          curl -L --fail --silent --show-error --max-time 30 'https://thanhduc.vn/gio-hang/?tdt_v1839_empty_final=1' > empty.html
+          curl -L --fail --silent --show-error --max-time 20 'https://thanhduc.vn/wp-content/plugins/thanhduc-tools/assets/css/cart-checkout-v1839.css' > polish.css
           python - <<'PY'
-          import re
-          for name in ['cart','checkout','empty']:
-              page=open(name+'.html',encoding='utf-8',errors='replace').read()
-              body=re.search(r'<body[^>]*class=["\']([^"\']+)',page,re.I)
-              h1=[re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x)).strip() for x in re.findall(r'<h1\b[^>]*>(.*?)</h1>',page,re.I|re.S)]
-              print('\nSTATE',name)
-              print('BODY',body.group(1) if body else '')
-              print('H1',h1)
-              for token in [
-                  'tdt-commerce-steps','woocommerce-cart-form','cart_totals','wc-proceed-to-checkout',
-                  'checkout.woocommerce-checkout','customer_details','order_review','payment_method_bacs',
-                  'payment_method_cod','place_order','woocommerce-error','wc-empty-cart-message','return-to-shop'
-              ]:
-                  print(token,page.count(token))
-              main=re.search(r'<main\b[^>]*id=["\']main["\'][^>]*>(.*?)</main>',page,re.I|re.S)
-              frag=re.sub(r'\s+',' ',main.group(0) if main else page)
-              print('MAIN',frag[:18000])
+          import re,sys,html as htmllib
+
+          def read(name):
+              return open(name,encoding='utf-8',errors='replace').read()
+
+          def h1s(page):
+              return [htmllib.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x)).strip()) for x in re.findall(r'<h1\b[^>]*>(.*?)</h1>',page,re.I|re.S)]
+
+          cart=read('cart.html')
+          checkout=read('checkout.html')
+          empty=read('empty.html')
+          css=read('polish.css')
+
+          checks={
+            'cart body marker':'tdt-commerce-v1839' in cart,
+            'cart css asset':'cart-checkout-v1839.css' in cart,
+            'cart one h1':h1s(cart)==['Giỏ hàng'],
+            'cart page head':'tdt-commerce-page-head' in cart,
+            'cart flow steps':'tdt-commerce-steps' in cart,
+            'cart form preserved':'woocommerce-cart-form' in cart,
+            'cart totals preserved':'cart_totals' in cart,
+            'cart checkout CTA':'wc-proceed-to-checkout' in cart,
+            'cart support panel':'tdt-commerce-support' in cart,
+
+            'checkout body marker':'tdt-commerce-v1839' in checkout,
+            'checkout css asset':'cart-checkout-v1839.css' in checkout,
+            'checkout one h1':h1s(checkout)==['Thanh toán'],
+            'checkout page head':'tdt-commerce-page-head' in checkout,
+            'checkout customer details':'id="customer_details"' in checkout,
+            'checkout order review':'id="order_review"' in checkout,
+            'bacs preserved':'payment_method_bacs' in checkout,
+            'cod preserved':'payment_method_cod' in checkout,
+            'place order preserved':'id="place_order"' in checkout,
+
+            'empty body marker':'tdt-commerce-v1839' in empty,
+            'empty one h1':h1s(empty)==['Giỏ hàng'],
+            'empty message':'wc-empty-cart-message' in empty,
+            'empty return shop':'return-to-shop' in empty,
+
+            'hide duplicate continue CSS':'.actions .continue-shopping' in css and 'display: none !important' in css,
+            'hide duplicate totals heading CSS':'.cart_totals > table:first-child' in css,
+            'payment card CSS':'.wc_payment_method:has(input:checked)' in css,
+            'mobile input 16px':'font-size: 16px' in css,
+            'invalid field CSS':'.woocommerce-invalid input.input-text' in css,
+          }
+
+          print('CART H1',h1s(cart))
+          print('CHECKOUT H1',h1s(checkout))
+          print('EMPTY H1',h1s(empty))
+          for name,val in checks.items():
+              print(name,'OK' if val else 'FAIL')
+          if not all(checks.values()):
+              sys.exit('v1.8.3.9 cart checkout audit failed')
+          print('CART CHECKOUT v1.8.3.9: PASS')
           PY
