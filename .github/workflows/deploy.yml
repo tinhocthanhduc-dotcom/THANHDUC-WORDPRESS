@@ -41,67 +41,55 @@ jobs:
 
       - name: Activate Step 2B and verify
         run: |
-          curl --fail --silent --show-error --max-time 30 "https://thanhduc.vn/?tdt_step2b_warmup=1" > /dev/null
+          curl --retry 3 --retry-delay 2 --fail --silent --show-error --max-time 30 "https://thanhduc.vn/?tdt_step2b_warmup=1" > /dev/null
           sleep 2
-          curl --fail --silent --show-error --max-time 30 "https://thanhduc.vn/?tdt_step2b_warmup=2" > /dev/null
+          curl --retry 3 --retry-delay 2 --fail --silent --show-error --max-time 30 "https://thanhduc.vn/?tdt_step2b_warmup=2" > /dev/null
           sleep 2
           echo "===== STEP 2B STATUS ====="
-          curl --fail --silent --show-error --max-time 30 "https://thanhduc.vn/wp-json/thanhduc-tools/v1/homepage-step2b-status"
+          curl --retry 3 --retry-delay 2 --fail --silent --show-error --max-time 30 "https://thanhduc.vn/wp-json/thanhduc-tools/v1/homepage-step2b-status"
           echo
 
       - name: Product image diagnostics
         run: |
-          set -e
           python -m pip install --quiet pillow requests
-          PROBE=$(date +%s)
-          curl --fail --location --silent --show-error --max-time 90 \
-            "https://thanhduc.vn/epson-057-mau-do-nhat/?tdt_render_probe=${PROBE}" \
-            -o /tmp/epson057.html
           python - <<'PY'
-          import re, io, requests
-          from pathlib import Path
+          import io, requests
           from PIL import Image
           from collections import deque
 
-          html = Path('/tmp/epson057.html').read_text('utf-8', errors='replace')
-          urls = re.findall(r'(?:data-src|src)=["\'](https://thanhduc\.vn/wp-content/uploads/tdt-related-normalized/v3-[^"\']+\.jpg)', html, flags=re.I)
-          seen=[]
-          for u in urls:
-              if u not in seen: seen.append(u)
-          print('V3_URLS', len(seen))
+          url='https://thanhduc.vn/wp-content/uploads/tdt-related-normalized/v4-6365-675b31defcae.jpg'
+          r=requests.get(url,timeout=60,headers={'User-Agent':'Mozilla/5.0'})
+          r.raise_for_status()
+          im=Image.open(io.BytesIO(r.content)).convert('RGB')
+          print('URL',url,'SIZE',im.size,'BYTES',len(r.content))
 
-          def components(im):
-              im=im.convert('RGB').resize((160,160))
-              pix=im.load(); w=h=160
+          small=im.resize((200,200))
+          pix=small.load(); w=h=200
+          for threshold in (20,30,40,50,60):
               mask=[[False]*w for _ in range(h)]
+              xs=[]; ys=[]
               for y in range(h):
                   for x in range(w):
-                      r,g,b=pix[x,y]
-                      # foreground: materially different from white
-                      if max(255-r,255-g,255-b) >= 35:
-                          mask[y][x]=True
+                      rr,gg,bb=pix[x,y]
+                      if max(255-rr,255-gg,255-bb)>=threshold:
+                          mask[y][x]=True; xs.append(x); ys.append(y)
+              if xs:
+                  print('TH',threshold,'ALL_BBOX',(min(xs),min(ys),max(xs),max(ys)),'WH',(max(xs)-min(xs)+1,max(ys)-min(ys)+1),'COUNT',len(xs))
+
               vis=[[False]*w for _ in range(h)]
               comps=[]
               for y in range(h):
                   for x in range(w):
                       if not mask[y][x] or vis[y][x]: continue
                       q=deque([(x,y)]); vis[y][x]=True
-                      pts=[]
+                      area=0; x1=x2=x; y1=y2=y
                       while q:
-                          cx,cy=q.popleft(); pts.append((cx,cy))
-                          for nx,ny in ((cx-1,cy),(cx+1,cy),(cx,cy-1),(cx,cy+1)):
+                          cx,cy=q.popleft(); area+=1
+                          x1=min(x1,cx);x2=max(x2,cx);y1=min(y1,cy);y2=max(y2,cy)
+                          for nx,ny in ((cx-1,cy),(cx+1,cy),(cx,cy-1),(cx,cy+1),(cx-1,cy-1),(cx+1,cy-1),(cx-1,cy+1),(cx+1,cy+1)):
                               if 0<=nx<w and 0<=ny<h and mask[ny][nx] and not vis[ny][nx]:
                                   vis[ny][nx]=True; q.append((nx,ny))
-                      xs=[p[0] for p in pts]; ys=[p[1] for p in pts]
-                      comps.append((len(pts),min(xs),min(ys),max(xs),max(ys)))
+                      comps.append((area,x1,y1,x2,y2))
               comps.sort(reverse=True)
-              return comps[:8]
-
-          for i,u in enumerate(seen[:5],1):
-              r=requests.get(u,timeout=30); r.raise_for_status()
-              im=Image.open(io.BytesIO(r.content))
-              print(f'IMG{i}', u, 'size=', im.size)
-              for c in components(im):
-                  area,x1,y1,x2,y2=c
-                  print('  COMP', area, 'bbox=', (x1,y1,x2,y2), 'wh=', (x2-x1+1,y2-y1+1))
+              print('  TOP',comps[:5])
           PY
