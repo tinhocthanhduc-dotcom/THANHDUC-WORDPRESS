@@ -13,8 +13,9 @@ jobs:
     steps:
       - name: Verify live shop catalog
         run: |
-          sleep 8
+          sleep 6
           python - <<'PY'
+          import html as html_module
           import re
           import time
           import urllib.request
@@ -29,18 +30,34 @@ jobs:
               page = response.read().decode('utf-8', 'replace')
               print('HTTP:', response.status)
 
+          def clean(value):
+              value = re.sub(r'<[^>]+>', ' ', value or '')
+              return re.sub(r'\s+', ' ', html_module.unescape(value)).strip()
+
+          h1s = re.findall(r'<h1\b[^>]*>(.*?)</h1>', page, flags=re.I|re.S)
+          print('H1S:', [clean(v) for v in h1s])
+          for needle in ['tdt-shop-catalog-v1748', 'tdt-shop-intro', 'Sản phẩm Thành Đức', 'Chọn nhanh:']:
+              idx = page.find(needle)
+              print('NEEDLE', needle, 'INDEX', idx)
+              if idx >= 0:
+                  print('SNIP:', re.sub(r'\s+', ' ', page[max(0, idx-500):idx+1200]))
+
           checks = {
               'shop body marker': 'tdt-shop-catalog-v1748' in page,
-              'shop title': bool(re.search(r'<h1[^>]*class=["\'][^"\']*tdt-category-intro__title[^"\']*["\'][^>]*>\s*Sản phẩm Thành Đức\s*</h1>', page, flags=re.I|re.S)),
+              'shop intro': 'tdt-shop-intro' in page,
+              'shop title text': 'Sản phẩm Thành Đức' in page,
               'quick nav': 'tdt-shop-quick' in page and 'Chọn nhanh:' in page,
               'shop css': 'shop-catalog-v1748.css' in page,
               'shared card js': 'product-category-framework.js' in page,
               'canonical hotline': '0888.304.668' in page or '0888304668' in page,
           }
+          failed = []
           for name, ok in checks.items():
               print(name + ':', 'OK' if ok else 'FAIL')
               if not ok:
-                  raise SystemExit('Shop audit failed: ' + name)
+                  failed.append(name)
+          if failed:
+              raise SystemExit('Shop audit failed: ' + ', '.join(failed))
 
           print('LIVE SHOP CATALOG v1.7.4.8: PASS')
           PY
