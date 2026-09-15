@@ -1,0 +1,149 @@
+body.tdt-product-search-v1838 #main {
+  background: #f7f8fa;
+}
+
+body.tdt-product-search-v1838 .category-page-row {
+  padding-top: 20px;
+  padding-bottom: 36px;
+}
+
+body.tdt-product-search-v1838 .shop-container {
+  max-width: 1212px;
+  margin: 0 auto;
+}
+
+body.tdt-product-search-v1838 .tdt-search-results-intro {
+  margin-bottom: 12px;
+}
+
+body.tdt-product-search-v1838 .tdt-search-results-intro .tdt-category-intro__hero-icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body.tdt-product-search-v1838 .tdt-search-guide-v181 {
+  margin: 0 0 12px;
+  padding: 11px 14px;
+  border: 1px solid #e4e8ee;
+  border-radius: 10px;
+  background: #fff;
+  color: #526071;
+  font-size: 14px;
+}
+
+body.tdt-product-search-v1838 .tdt-search-guide-v181 strong {
+  color: #172033;
+  margin-right: 6px;
+}
+
+body.tdt-product-search-v1838 .tdt-category-toolbar {
+  margin-top: 12px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid #e8ebf0;
+  border-radius: 10px;
+  background: #fff;
+}
+
+body.tdt-product-search-v1838 .woocommerce-result-count {
+  margin: 0;
+  color: #5b6675;
+  font-size: 14px;
+}
+
+body.tdt-product-search-v1838 .woocommerce-ordering,
+body.tdt-product-search-v1838 .woocommerce-ordering select {
+  margin-bottom: 0;
+}
+
+body.tdt-product-search-v1838 .custom-horizontal-cats {
+  display: none !important;
+}
+
+body.tdt-product-search-v1838 .products {
+  margin-top: 0;
+}
+
+body.tdt-product-search-v1838 .woocommerce-pagination {
+  margin: 24px 0 6px;
+}
+
+body.tdt-product-search-v1838 .woocommerce-pagination .page-number {
+  min-width: 36px;
+  height: 36px;
+  line-height: 34px;
+  border-radius: 8px;
+}
+
+body.tdt-product-search-v1838 .woocommerce-no-products-found {
+  margin: 0 0 12px;
+  padding: 24px;
+  border: 1px solid #e4e8ee;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, .04);
+}
+
+body.tdt-product-search-v1838 .woocommerce-no-products-found .woocommerce-info,
+body.tdt-product-search-v1838 .woocommerce-no-products-found .message-wrapper,
+body.tdt-product-search-v1838 .woocommerce-no-products-found .message-container {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #273244;
+  text-align: left;
+}
+
+body.tdt-product-search-v1838 .tdt-search-empty-help-v181 {
+  margin-top: 12px;
+  padding: 16px 18px;
+  border: 1px dashed #d5dbe4;
+  border-radius: 12px;
+  background: #fbfcfe;
+  color: #526071;
+  line-height: 1.6;
+}
+
+body.tdt-product-search-v1838 .tdt-search-empty-help-v181 strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #172033;
+  font-size: 16px;
+}
+
+body.tdt-product-search-v1838 .tdt-category-related-posts {
+  margin-top: 34px;
+}
+
+@media (max-width: 849px) {
+  body.tdt-product-search-v1838 .category-page-row {
+    padding-top: 14px;
+  }
+
+  body.tdt-product-search-v1838 .tdt-category-toolbar {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 549px) {
+  body.tdt-product-search-v1838 .category-page-row {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  body.tdt-product-search-v1838 .tdt-search-results-intro {
+    margin-bottom: 10px;
+  }
+
+  body.tdt-product-search-v1838 .tdt-category-toolbar {
+    padding: 9px 10px;
+  }
+
+  body.tdt-product-search-v1838 .woocommerce-no-products-found {
+    padding: 18px 16px;
+  }
+}
