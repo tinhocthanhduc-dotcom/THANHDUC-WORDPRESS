@@ -10,7 +10,7 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify related posts UI in browser DOM
+      - name: Diagnose related posts source page
         run: |
           set -e
           CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
@@ -26,25 +26,26 @@ jobs:
             --disable-dev-shm-usage \
             --virtual-time-budget=10000 \
             --dump-dom \
-            https://thanhduc.vn/may-in-canon/ > page.html
+            'https://thanhduc.vn/?s=canon+2900&post_type=product' > search.html
 
           python - <<'PY'
           import re
-          page=open('page.html',encoding='utf-8',errors='replace').read()
-          checks={
-              'body marker': 'tdt-category-related-posts-v1833' in page,
-              'css asset': 'category-related-posts-v1833.css' in page,
-              'js asset': 'category-related-posts-v1833.js' in page,
-              'new heading': 'Bài viết liên quan' in page,
-              'grid class': 'tdt-category-related-posts-grid' in page,
-              'card class': 'tdt-category-related-post-card' in page,
-              'cta class': 'tdt-category-related-posts__cta' in page,
-          }
-          for key,value in checks.items():
-              print(key, 'OK' if value else 'FAIL')
-          cards=len(re.findall(r'tdt-category-related-post-card',page))
-          print('card count',cards)
-          if not all(checks.values()) or cards < 2:
-              raise SystemExit('v1.8.3.3 browser audit failed')
-          print('CATEGORY RELATED POSTS v1.8.3.3: PASS')
+          page=open('search.html',encoding='utf-8',errors='replace').read()
+          needles=[
+              'BÀI VIẾT ĐÃ TÌM THẤY',
+              'Bài viết đã tìm thấy',
+              'CÁCH CÀI MÁY IN CANON 2900 QUA MẠNG LAN CHI TIẾT',
+              'CANON 2900 CŨ: LỰA CHỌN BỀN, DỄ SỬA, CHI PHÍ THẤP',
+              'MÁY IN CANON 2900 BÁO LỖI PLEASE WAIT A MOMENT',
+          ]
+          for needle in needles:
+              print(needle, 'FOUND' if needle in page else 'MISS')
+          for pat in [r'BÀI VIẾT.{0,80}', r'Bài viết.{0,80}', r'Canon 2900.{0,120}']:
+              matches=re.findall(pat,page,re.I|re.S)
+              print('PATTERN',pat,'COUNT',len(matches))
+              for m in matches[:10]:
+                  print(re.sub(r'\s+',' ',m)[:300])
+          if not any(n in page for n in needles[:2]) and 'CÁCH CÀI MÁY IN CANON 2900' not in page.upper():
+              raise SystemExit('related post block not found on product search page')
+          print('RELATED POST SOURCE: SEARCH PAGE')
           PY
