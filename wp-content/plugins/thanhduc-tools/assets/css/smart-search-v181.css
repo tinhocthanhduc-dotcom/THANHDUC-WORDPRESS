@@ -1,0 +1,63 @@
+/* v1.8.1 - Smart product search UX. */
+
+body.tdt-smart-search-v181 .tdt-search-guide-v181,
+body.tdt-smart-search-v181 .tdt-search-empty-help-v181 {
+    width: 100%;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border: 1px solid #e2e7ed;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #566273;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+body.tdt-smart-search-v181 .tdt-search-guide-v181 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+body.tdt-smart-search-v181 .tdt-search-guide-v181 strong,
+body.tdt-smart-search-v181 .tdt-search-empty-help-v181 strong {
+    color: #102a4c;
+    font-weight: 800;
+}
+
+body.tdt-smart-search-v181 .tdt-search-guide-v181 strong {
+    flex: 0 0 auto;
+}
+
+body.tdt-smart-search-v181 .woocommerce-ordering select.orderby {
+    min-height: 38px;
+    border-radius: 8px;
+}
+
+body.tdt-smart-search-v181 .woocommerce-result-count {
+    color: #667085;
+    font-size: 13px;
+}
+
+body.tdt-smart-search-v181 .tdt-search-empty-help-v181 {
+    margin-top: 14px;
+    background: #fff8f8;
+    border-color: #f0d7d9;
+}
+
+body.tdt-smart-search-v181 .tdt-search-empty-help-v181 b {
+    color: #d71920;
+}
+
+@media (max-width: 549px) {
+    body.tdt-smart-search-v181 .tdt-search-guide-v181 {
+        display: block;
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    body.tdt-smart-search-v181 .tdt-search-guide-v181 strong {
+        display: block;
+        margin-bottom: 3px;
+    }
+}
