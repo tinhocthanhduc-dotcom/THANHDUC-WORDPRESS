@@ -1,0 +1,126 @@
+/* ==========================================================
+   v1.7.3.6 - Single Product image render correction
+   ========================================================== */
+
+/* Main gallery: show the complete source image, never transform/crop it. */
+body.tdt-single-product.tdt-single-product-v1736 .product-gallery .woocommerce-product-gallery__image,
+body.tdt-single-product.tdt-single-product-v1736 .product-gallery .product-gallery-slider .slide,
+body.tdt-single-product.tdt-single-product-v1736 .product-gallery .flickity-slider > div {
+    min-height: 390px !important;
+    overflow: visible !important;
+}
+
+body.tdt-single-product.tdt-single-product-v1736 .product-gallery img.wp-post-image,
+body.tdt-single-product.tdt-single-product-v1736 .product-gallery .woocommerce-product-gallery__image img,
+body.tdt-single-product.tdt-single-product-v1736 .product-gallery .product-gallery-slider img {
+    width: auto !important;
+    height: auto !important;
+    max-width: 96% !important;
+    max-height: 390px !important;
+    margin: 0 auto !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+}
+
+/* The old layout left too much dead space on the image side. */
+@media (min-width: 850px) {
+    body.tdt-single-product.tdt-single-product-v1736 .product-main .row.content-row > .product-gallery {
+        flex-basis: 40% !important;
+        max-width: 40% !important;
+    }
+
+    body.tdt-single-product.tdt-single-product-v1736 .product-main .row.content-row > .product-info,
+    body.tdt-single-product.tdt-single-product-v1736 .product-main .row.content-row > .product-summary {
+        flex-basis: 60% !important;
+        max-width: 60% !important;
+    }
+}
+
+/* Related cards: give every wrapper in the image chain a real, full-size box.
+   Flatsome's inline link wrapper can otherwise leave a percentage-sized image
+   without a useful containing block. */
+body.tdt-single-product.tdt-single-product-v1736 .related .box-image,
+body.tdt-single-product.tdt-single-product-v1736 .related-products-wrapper .box-image {
+    height: 220px !important;
+    min-height: 220px !important;
+    max-height: 220px !important;
+    padding: 8px 10px 4px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body.tdt-single-product.tdt-single-product-v1736 .related .box-image > div,
+body.tdt-single-product.tdt-single-product-v1736 .related-products-wrapper .box-image > div,
+body.tdt-single-product.tdt-single-product-v1736 .related .box-image > div > a,
+body.tdt-single-product.tdt-single-product-v1736 .related-products-wrapper .box-image > div > a {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body.tdt-single-product.tdt-single-product-v1736 .related .box-image img,
+body.tdt-single-product.tdt-single-product-v1736 .related-products-wrapper .box-image img {
+    display: block !important;
+    width: 100% !important;
+    height: 204px !important;
+    max-width: 100% !important;
+    max-height: 204px !important;
+    margin: 0 auto !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+}
+
+/* Keep any hover/secondary image out of the visual calculation. */
+body.tdt-single-product.tdt-single-product-v1736 .related .box-image img.tdt-related-secondary-image,
+body.tdt-single-product.tdt-single-product-v1736 .related-products-wrapper .box-image img.tdt-related-secondary-image {
+    display: none !important;
+}
+
+@media (max-width: 849px) {
+    body.tdt-single-product.tdt-single-product-v1736 .product-gallery .woocommerce-product-gallery__image,
+    body.tdt-single-product.tdt-single-product-v1736 .product-gallery .product-gallery-slider .slide,
+    body.tdt-single-product.tdt-single-product-v1736 .product-gallery .flickity-slider > div {
+        min-height: 300px !important;
+    }
+
+    body.tdt-single-product.tdt-single-product-v1736 .product-gallery img.wp-post-image,
+    body.tdt-single-product.tdt-single-product-v1736 .product-gallery .woocommerce-product-gallery__image img,
+    body.tdt-single-product.tdt-single-product-v1736 .product-gallery .product-gallery-slider img {
+        max-height: 300px !important;
+    }
+
+    body.tdt-single-product.tdt-single-product-v1736 .related .box-image,
+    body.tdt-single-product.tdt-single-product-v1736 .related-products-wrapper .box-image {
+        height: 160px !important;
+        min-height: 160px !important;
+        max-height: 160px !important;
+        padding: 6px 7px 3px !important;
+    }
+
+    body.tdt-single-product.tdt-single-product-v1736 .related .box-image img,
+    body.tdt-single-product.tdt-single-product-v1736 .related-products-wrapper .box-image img {
+        height: 150px !important;
+        max-height: 150px !important;
+    }
+}
+
+@media (max-width: 549px) {
+    body.tdt-single-product.tdt-single-product-v1736 .product-gallery .woocommerce-product-gallery__image,
+    body.tdt-single-product.tdt-single-product-v1736 .product-gallery .product-gallery-slider .slide,
+    body.tdt-single-product.tdt-single-product-v1736 .product-gallery .flickity-slider > div {
+        min-height: 260px !important;
+    }
+
+    body.tdt-single-product.tdt-single-product-v1736 .product-gallery img.wp-post-image,
+    body.tdt-single-product.tdt-single-product-v1736 .product-gallery .woocommerce-product-gallery__image img,
+    body.tdt-single-product.tdt-single-product-v1736 .product-gallery .product-gallery-slider img {
+        max-height: 260px !important;
+    }
+}
