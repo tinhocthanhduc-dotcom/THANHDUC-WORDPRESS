@@ -1,6 +1,6 @@
 <?php
 /**
- * v1.8.3.3 - Product category related-posts UI polish.
+ * v1.8.3.3 - Product catalog related-posts UI polish.
  *
  * The legacy related-article block is rendered by Flatsome/shortcode content.
  * We keep its data/query intact and only decorate the existing frontend DOM.
@@ -9,8 +9,35 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('tdt_v1833_is_related_posts_context')) {
+    function tdt_v1833_is_related_posts_context() {
+        if (function_exists('is_product_category') && is_product_category()) {
+            return true;
+        }
+
+        if (!is_search()) {
+            return false;
+        }
+
+        $post_type = get_query_var('post_type');
+        if (is_array($post_type)) {
+            return in_array('product', $post_type, true);
+        }
+
+        if ((string) $post_type === 'product') {
+            return true;
+        }
+
+        if (isset($_GET['post_type'])) {
+            return sanitize_key(wp_unslash($_GET['post_type'])) === 'product';
+        }
+
+        return false;
+    }
+}
+
 add_filter('body_class', function ($classes) {
-    if (function_exists('is_product_category') && is_product_category()) {
+    if (tdt_v1833_is_related_posts_context()) {
         $classes[] = 'tdt-category-related-posts-v1833';
     }
 
@@ -18,7 +45,7 @@ add_filter('body_class', function ($classes) {
 }, 92);
 
 add_action('wp_enqueue_scripts', function () {
-    if (!function_exists('is_product_category') || !is_product_category()) {
+    if (!tdt_v1833_is_related_posts_context()) {
         return;
     }
 
