@@ -14,6 +14,13 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('tdt_v181_strlen')) {
+    function tdt_v181_strlen($value) {
+        $value = (string) $value;
+        return function_exists('mb_strlen') ? mb_strlen($value) : strlen($value);
+    }
+}
+
 if (!function_exists('tdt_v181_query_is_product_search')) {
     function tdt_v181_query_is_product_search($query, $main_only = true) {
         if (!($query instanceof WP_Query) || !$query->is_search()) {
@@ -48,7 +55,7 @@ if (!function_exists('tdt_v181_search_terms')) {
         $terms = [];
         foreach ((array) $parts as $part) {
             $part = trim((string) $part);
-            if ($part === '' || mb_strlen($part) < 2) {
+            if ($part === '' || tdt_v181_strlen($part) < 2) {
                 continue;
             }
             if (!in_array($part, $terms, true)) {
@@ -68,7 +75,8 @@ if (!function_exists('tdt_v181_lookup_product_ids')) {
         global $wpdb;
 
         $raw = trim(wp_strip_all_tags((string) $raw));
-        if ($raw === '' || mb_strlen($raw) < 2 || mb_strlen($raw) > 100) {
+        $raw_length = tdt_v181_strlen($raw);
+        if ($raw === '' || $raw_length < 2 || $raw_length > 100) {
             return [];
         }
 
@@ -177,7 +185,8 @@ add_action('pre_get_posts', function ($query) {
     }
 
     $raw = trim((string) $query->get('s'));
-    if ($raw === '' || mb_strlen($raw) < 2 || mb_strlen($raw) > 100) {
+    $raw_length = tdt_v181_strlen($raw);
+    if ($raw === '' || $raw_length < 2 || $raw_length > 100) {
         return;
     }
 
