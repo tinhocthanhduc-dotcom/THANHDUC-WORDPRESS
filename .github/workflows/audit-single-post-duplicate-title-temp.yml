@@ -1,0 +1,25 @@
+name: Audit Single Post Duplicate Title
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-single-post-duplicate-title-temp.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect live title markup
+        run: |
+          set -e
+          python - <<'PY'
+          import re, subprocess
+          url='https://thanhduc.vn/sua-may-in/?tdt_dup_title=1'
+          chrome=subprocess.check_output(['bash','-lc','command -v google-chrome || command -v chromium || command -v chromium-browser'],text=True).strip()
+          page=subprocess.check_output([chrome,'--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--virtual-time-budget=7000','--dump-dom',url],text=True,errors='replace')
+          print('H1 COUNT',len(re.findall(r'<h1\b',page,re.I)))
+          for m in re.finditer(r'Sửa máy in tại quận bình tân',page,re.I):
+              a=max(0,m.start()-700); b=min(len(page),m.end()+700)
+              print('\nCTX\n',re.sub(r'\s+',' ',page[a:b]))
+          PY
