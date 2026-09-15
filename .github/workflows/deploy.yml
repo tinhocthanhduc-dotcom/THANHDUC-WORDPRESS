@@ -144,7 +144,7 @@ jobs:
               url = case["url"]
               req = urllib.request.Request(
                   url,
-                  headers={"User-Agent": "Mozilla/5.0 ThanhDuc-Deploy-Audit/1.7.4.6"},
+                  headers={"User-Agent": "Mozilla/5.0 ThanhDuc-Deploy-Audit/1.8.0"},
               )
               with urllib.request.urlopen(req, timeout=30) as response:
                   page = response.read().decode("utf-8", "replace")
@@ -246,7 +246,7 @@ jobs:
           def fetch(url):
               req = urllib.request.Request(
                   url,
-                  headers={"User-Agent": "Mozilla/5.0 ThanhDuc-Deploy-Audit/1.7.4.7"},
+                  headers={"User-Agent": "Mozilla/5.0 ThanhDuc-Deploy-Audit/1.8.0"},
               )
               with urllib.request.urlopen(req, timeout=30) as response:
                   return response.read().decode("utf-8", "replace")
@@ -270,10 +270,79 @@ jobs:
               if expected_h1 is None and len(h1s) > 1:
                   raise SystemExit(f"More than one H1 on archive {url}: {h1s}")
 
-              if "tel:0888799559" in page:
-                  raise SystemExit(f"Legacy support phone still rendered on {url}")
-              if "tel:0888304668" not in page:
-                  raise SystemExit(f"Canonical hotline link missing on {url}")
-              print("Canonical contact: OK")
+              if "tel:0888304668" not in page and "0888.304.668" not in page and "0888 304 668" not in page:
+                  raise SystemExit(f"Sales hotline missing on {url}")
+              if "0888.799.559" not in page and "0888 799 559" not in page and "0888799559" not in page:
+                  raise SystemExit(f"Technical support phone missing on {url}")
+              print("Sales + technical contacts: OK")
               print()
+          PY
+
+      - name: Audit Cart Checkout baseline v1.8.0
+        run: |
+          python - <<'PY'
+          import http.cookiejar
+          import re
+          import urllib.request
+
+          base = "https://thanhduc.vn"
+          jar = http.cookiejar.CookieJar()
+          opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+          opener.addheaders = [
+              ("User-Agent", "Mozilla/5.0 ThanhDuc-Deploy-Audit/1.8.0"),
+              ("Cache-Control", "no-cache"),
+          ]
+
+          def get(url):
+              with opener.open(url, timeout=35) as response:
+                  return response.status, response.geturl(), response.read().decode("utf-8", "replace")
+
+          # Session-only cart smoke test. This workflow never submits checkout.
+          status, _, _ = get(base + "/?add-to-cart=12145&quantity=1&tdt_v180_deploy=1")
+          if status != 200:
+              raise SystemExit("Could not create audit cart session")
+
+          cart_status, cart_url, cart = get(base + "/gio-hang/?tdt_v180_deploy=1")
+          checkout_status, checkout_url, checkout = get(base + "/thanh-toan/?tdt_v180_deploy=1")
+
+          gateways = []
+          for match in re.finditer(
+              r'name=["\']payment_method["\'][^>]*value=["\']([^"\']+)["\']',
+              checkout,
+              flags=re.I,
+          ):
+              if match.group(1) not in gateways:
+                  gateways.append(match.group(1))
+
+          checks = {
+              "cart HTTP": cart_status == 200,
+              "checkout HTTP": checkout_status == 200,
+              "cart runtime": "tdt-cart-v180" in cart,
+              "checkout runtime": "tdt-checkout-v180" in checkout,
+              "commerce CSS cart": "cart-checkout-v180.css" in cart,
+              "commerce CSS checkout": "cart-checkout-v180.css" in checkout,
+              "cart flow": "tdt-commerce-steps" in cart and "tdt-continue-shopping" in cart,
+              "checkout flow": "tdt-commerce-steps" in checkout and "tdt-payment-heading" in checkout,
+              "support panel": "tdt-commerce-support" in cart and "tdt-commerce-support" in checkout,
+              "checkout labels": "Họ và tên đệm" in checkout and "Địa chỉ giao hàng" in checkout,
+              "payment gateways": set(gateways) == {"bacs", "cod"},
+              "place order": "id=\"place_order\"" in checkout,
+              "policy links": "tdt-checkout-policy-links" in checkout,
+          }
+
+          print("===== CART / CHECKOUT AUDIT =====")
+          print("Cart:", cart_url)
+          print("Checkout:", checkout_url)
+          print("Gateways:", gateways)
+          failed = []
+          for name, ok in checks.items():
+              print(name + ":", "OK" if ok else "FAIL")
+              if not ok:
+                  failed.append(name)
+
+          if failed:
+              raise SystemExit("Cart/Checkout v1.8.0 regression: " + ", ".join(failed))
+
+          print("Cart/Checkout v1.8.0: PASS")
+          print("No order submitted.")
           PY
