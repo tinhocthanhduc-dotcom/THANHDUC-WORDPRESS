@@ -10,24 +10,25 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Dump current single post DOM
+      - name: Dump current single post article DOM
         run: |
           set -e
           CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
-          "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=10000 --dump-dom 'https://thanhduc.vn/hop-muc-nap-bao-nhieu-lan-thi-nen-thay-moi/?tdt_v1836_audit=1' > page.html
+          "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=10000 --dump-dom 'https://thanhduc.vn/hop-muc-nap-bao-nhieu-lan-thi-nen-thay-moi/?tdt_v1836_audit=2' > page.html
           python - <<'PY'
           import re
           page=open('page.html',encoding='utf-8',errors='replace').read()
           body=re.search(r'<body[^>]*class="([^"]+)"',page,re.I)
           print('BODY', body.group(1) if body else 'NO_BODY')
-          print('articles', len(re.findall(r'<article\b',page,re.I)))
+          main=page.find('<main')
+          article=page.find('<article', main if main>=0 else 0)
+          print('main pos',main,'article pos',article)
+          if article>=0:
+              frag=page[article:article+28000]
+              print('ARTICLE_FRAGMENT_BEGIN')
+              print(re.sub(r'\s+',' ',frag))
+              print('ARTICLE_FRAGMENT_END')
           print('h1', [re.sub(r'<[^>]+>',' ',x).strip() for x in re.findall(r'<h1\b[^>]*>(.*?)</h1>',page,re.I|re.S)])
-          for needle in ['Hộp mực nạp bao nhiêu lần thì nên thay mới?', 'CÔNG TY TNHH', 'Bài viết liên quan', 'nav-previous', 'entry-author']:
-              pos=page.lower().find(needle.lower())
-              print('\nNEEDLE',needle,'POS',pos)
-              if pos>=0:
-                  frag=page[max(0,pos-1800):pos+7000]
-                  print(re.sub(r'\s+',' ',frag))
-          for cls in ['entry-header','entry-title','entry-meta','entry-image','entry-content','article-inner','blog-share','navigation-post','related-posts','post-sidebar']:
-              print(cls, page.lower().count(cls.lower()))
+          for pattern in [r'class="([^"]*entry-title[^"]*)"',r'class="([^"]*entry-content[^"]*)"',r'class="([^"]*entry-header[^"]*)"',r'class="([^"]*article-inner[^"]*)"']:
+              print(pattern, re.findall(pattern,page,re.I)[:12])
           PY
