@@ -36,6 +36,12 @@ if (is_file($thanhduc_search_results_v1838)) {
     require_once $thanhduc_search_results_v1838;
 }
 
+// Stable loader bridge for v1.8.5.0 Performance / Technical SEO.
+$thanhduc_performance_seo_v1850 = THANHDUC_TOOLS_DIR . 'includes/performance-seo-v1850.php';
+if (is_file($thanhduc_performance_seo_v1850)) {
+    require_once $thanhduc_performance_seo_v1850;
+}
+
 add_action('wp', function () {
     remove_action('wp_footer', 'chowordpress_readmore_taxonomy_flatsome');
     remove_action('wp_head', 'custom_horizontal_cats_css');
