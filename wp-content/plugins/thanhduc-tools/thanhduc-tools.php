@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Thanh Duc Tools
  * Description: Custom functions and compatibility fixes for thanhduc.vn
- * Version: 1.7.5.0
+ * Version: 1.8.0
  * Author: Thanh Duc
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('THANHDUC_TOOLS_VERSION', '1.7.5.0');
+define('THANHDUC_TOOLS_VERSION', '1.8.0');
 define('THANHDUC_TOOLS_FILE', __FILE__);
 define('THANHDUC_TOOLS_DIR', plugin_dir_path(__FILE__));
 define('THANHDUC_TOOLS_URL', plugin_dir_url(__FILE__));
@@ -29,6 +29,9 @@ $thanhduc_tools_modules = [
 
     // v1.7.5.0: policy/contact integrity without changing business terms.
     'includes/policy-integrity-v1750.php',
+
+    // v1.8.0: cart / checkout UX and conversion baseline.
+    'includes/cart-checkout-v180.php',
 
     'includes/schema-safe-fixes.php',
     'includes/frontend-assets.php',
