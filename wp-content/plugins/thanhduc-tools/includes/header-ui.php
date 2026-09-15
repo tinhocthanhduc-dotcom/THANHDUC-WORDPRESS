@@ -106,16 +106,16 @@ add_action('wp_enqueue_scripts', function () {
 
 /**
  * Mobile quick-action bar.
- * Uses existing business contact details and standard WooCommerce/cart URLs.
+ * Uses the canonical v1.7.4.7 company profile and standard WooCommerce URLs.
  */
 add_action('wp_footer', function () {
     if (is_admin()) {
         return;
     }
 
-    $phone_display = '0888 304 668';
-    $phone_number  = '0888304668';
-    $zalo_url      = 'https://zalo.me/0888304668';
+    $phone_display = function_exists('tdt_v1747_company') ? (string) tdt_v1747_company('phone_display', '0888 304 668') : '0888 304 668';
+    $phone_number  = function_exists('tdt_v1747_company') ? (string) tdt_v1747_company('phone_digits', '0888304668') : '0888304668';
+    $zalo_url      = function_exists('tdt_v1747_company') ? (string) tdt_v1747_company('zalo_url', 'https://zalo.me/0888304668') : 'https://zalo.me/0888304668';
     $ink_url       = home_url('/muc-in/');
     $cart_url      = function_exists('wc_get_cart_url') ? wc_get_cart_url() : home_url('/gio-hang/');
     ?>
