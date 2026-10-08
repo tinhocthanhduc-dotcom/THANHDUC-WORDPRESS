@@ -65,8 +65,25 @@ def sitemap_urls():
         if root_type == "sitemapindex":
             pending.extend(u for u in urls if re.search(r"(post|product|category|sitemap)", u, re.I))
         else:
-            pages.extend(u for u in urls if urllib.parse.urlparse(u).hostname in ("thanhduc.vn", "www.thanhduc.vn"))
-    return list(dict.fromkeys(pages))[:MAX_PAGES]
+            pages.extend(u for u in urls if urllib.parse.urlparse(u).hostname in ("thanhduc.vn", "www.thanhduc.vn") and not re.search(r"\\.(?:jpe?g|png|gif|webp|avif|svg|pdf|xml)(?:$|[?#])", urllib.parse.urlparse(u).path, re.I))
+    # Keep a representative sample across article and commerce URLs rather than
+    # consuming the first sitemap exclusively.
+    unique = list(dict.fromkeys(pages))
+    buckets = {"products": [], "categories": [], "articles": []}
+    for u in unique:
+        p = urllib.parse.urlparse(u).path
+        if re.search(r"/(?:product-category|danh-muc-san-pham|may-in|muc-in)/", p, re.I):
+            buckets["categories"].append(u)
+        elif re.search(r"/(?:may-in-|muc-in-|hop-muc-|drum-|bao-lua-)", p, re.I):
+            buckets["products"].append(u)
+        else:
+            buckets["articles"].append(u)
+    sample = []
+    while len(sample) < MAX_PAGES and any(buckets.values()):
+        for group in ("articles", "products", "categories"):
+            if buckets[group] and len(sample) < MAX_PAGES:
+                sample.append(buckets[group].pop(0))
+    return sample
 
 pages = sitemap_urls()
 for url in (BASE + "/may-in-hp-706n/", BASE + "/muc-in/"):
@@ -107,7 +124,7 @@ for url, count in targets.most_common(MAX_LINK_CHECKS):
 missing = [r["url"] for r in rows if r.get("page_type") in ("post", "product", "product_category") and not r["contextual"]]
 report = {"pages_checked": len(rows), "contextual_targets_checked": min(len(targets), MAX_LINK_CHECKS),
           "broken_or_redirected": broken, "no_contextual_links_on_eligible_pages": missing,
-          "pages": rows, "method_note": "Sampled sitemap pages. Relatedness requires editorial review; missing contextual blocks are not automatically errors."}
+          "pages": rows, "method_note": "Sampled sitemap pages excluding media URLs. Relatedness requires editorial review; missing contextual blocks are not automatically errors."}
 with open("internal-link-audit.json", "w", encoding="utf-8") as f:
     json.dump(report, f, ensure_ascii=False, indent=2)
 with open("internal-link-audit.md", "w", encoding="utf-8") as f:
