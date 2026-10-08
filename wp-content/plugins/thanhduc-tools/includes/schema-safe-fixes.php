@@ -389,3 +389,49 @@ function tdt_category_content_and_product_schema() {
 
     echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>';
 }
+
+/* Ensure the native WooCommerce Product JSON-LD is generated even when a
+ * custom single-product layout skips the normal summary hook. WooCommerce
+ * remains the sole producer; never print a competing Product schema. */
+add_action('wp_footer', function () {
+    if (!function_exists('is_product') || !is_product() || !function_exists('WC') || !function_exists('wc_get_product')) {
+        return;
+    }
+
+    $wc = WC();
+    if (!$wc || !isset($wc->structured_data)) {
+        return;
+    }
+
+    $structured = $wc->structured_data;
+    if (!method_exists($structured, 'get_data') || !method_exists($structured, 'generate_product_data')) {
+        return;
+    }
+
+    $contains_product = function ($node) use (&$contains_product) {
+        if (!is_array($node)) {
+            return false;
+        }
+        if (isset($node['@type'])) {
+            $types = (array) $node['@type'];
+            if (in_array('Product', $types, true)) {
+                return true;
+            }
+        }
+        foreach ($node as $child) {
+            if (is_array($child) && $contains_product($child)) {
+                return true;
+            }
+        }
+        return false;
+    };
+
+    if ($contains_product($structured->get_data())) {
+        return;
+    }
+
+    $product = wc_get_product(get_queried_object_id());
+    if ($product instanceof WC_Product) {
+        $structured->generate_product_data($product);
+    }
+}, 1);
