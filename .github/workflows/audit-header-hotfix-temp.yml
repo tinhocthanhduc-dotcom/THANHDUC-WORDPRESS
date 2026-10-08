@@ -1,0 +1,98 @@
+name: Audit Header Hotfix Temp
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-header-hotfix-temp.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Audit live desktop header
+        run: |
+          python -m pip install --quiet selenium
+          python - <<'PY'
+          import time
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+
+          url = "https://thanhduc.vn/?tdt_header_hotfix_audit=1"
+          opts = Options()
+          opts.add_argument("--headless=new")
+          opts.add_argument("--no-sandbox")
+          opts.add_argument("--disable-dev-shm-usage")
+          opts.add_argument("--disable-gpu")
+          opts.add_argument("--window-size=1220,800")
+
+          driver = webdriver.Chrome(options=opts)
+          try:
+              driver.get(url)
+              time.sleep(4)
+
+              tech = driver.find_element(By.CSS_SELECTOR, "#masthead li.tdt-step4a-tech-support")
+              hotline = driver.find_element(By.CSS_SELECTOR, "#masthead li.tdt-step4a-hotline")
+
+              result = driver.execute_script("""
+                const tech = arguments[0], hot = arguments[1];
+                const cs = getComputedStyle(tech);
+                const hotcs = getComputedStyle(hot);
+                const techTextNodes = [...tech.querySelectorAll('*')].filter(
+                  el => (el.textContent || '').includes('HỖ TRỢ KỸ THUẬT')
+                );
+                const label = techTextNodes.sort((a,b) => a.children.length - b.children.length)[0] || tech;
+                const lcs = getComputedStyle(label);
+                const lr = label.getBoundingClientRect();
+                const tr = tech.getBoundingClientRect();
+                const hr = hot.getBoundingClientRect();
+                return {
+                  viewport: innerWidth,
+                  pageScrollWidth: document.documentElement.scrollWidth,
+                  techText: tech.innerText.replace(/\s+/g,' ').trim(),
+                  hotlineText: hot.innerText.replace(/\s+/g,' ').trim(),
+                  techDisplay: cs.display,
+                  techWhiteSpace: cs.whiteSpace,
+                  labelWhiteSpace: lcs.whiteSpace,
+                  labelWidth: Math.round(lr.width),
+                  labelHeight: Math.round(lr.height),
+                  techWidth: Math.round(tr.width),
+                  techHeight: Math.round(tr.height),
+                  hotlineHeight: Math.round(hr.height),
+                  techTop: Math.round(tr.top),
+                  hotlineTop: Math.round(hr.top)
+                };
+              """, tech, hotline)
+
+              print(result)
+
+              failed = []
+              if "0888.799.559" not in result["techText"]:
+                  failed.append("technical phone")
+              if result["labelWhiteSpace"] != "nowrap":
+                  failed.append("technical label nowrap")
+              if result["techDisplay"] == "none":
+                  failed.append("technical hidden")
+              if result["pageScrollWidth"] > result["viewport"] + 2:
+                  failed.append("horizontal overflow")
+              if abs(result["techTop"] - result["hotlineTop"]) > 8:
+                  failed.append("contact vertical alignment")
+
+              css_links = driver.execute_script(
+                "return [...document.styleSheets].map(s => s.href || '').filter(Boolean)"
+              )
+              if not any("header-step4a.css" in x for x in css_links):
+                  failed.append("header-step4a css")
+              script_srcs = driver.execute_script(
+                "return [...document.scripts].map(s => s.src || '').filter(Boolean)"
+              )
+              if not any("header-step4a.js" in x for x in script_srcs):
+                  failed.append("header-step4a js")
+
+              if failed:
+                  raise SystemExit("HEADER HOTFIX FAIL: " + ", ".join(failed))
+              print("HEADER HOTFIX: PASS")
+          finally:
+              driver.quit()
+          PY
