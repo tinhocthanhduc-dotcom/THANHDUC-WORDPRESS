@@ -61,6 +61,8 @@ $thanhduc_tools_modules = [
 
     // Contextual SEO: editorial articles link to verified categories/products.
     'includes/internal-links-v1.php',
+    // Contextual SEO v2: matching guides on product and brand-category pages.
+    'includes/internal-links-v2.php',
 
     // v1.8.3.7: full-width modern UI for legacy static content pages.
     'includes/static-content-pages-v1837.php',
