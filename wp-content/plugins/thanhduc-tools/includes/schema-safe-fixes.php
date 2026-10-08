@@ -433,5 +433,30 @@ add_action('wp_footer', function () {
     $product = wc_get_product(get_queried_object_id());
     if ($product instanceof WC_Product) {
         $structured->generate_product_data($product);
+
+        // WooCommerce intentionally skips Product markup when no valid
+        // Offer, rating or review exists. Keep a truthful, offer-free
+        // Product entity for printer detail pages only; do not modify
+        // the established policy for other products.
+        if (!$contains_product($structured->get_data()) && strpos((string) $product->get_slug(), 'may-in-') === 0) {
+            $permalink = get_permalink($product->get_id());
+            $markup = [
+                '@type' => 'Product',
+                '@id' => $permalink . '#product',
+                'name' => wp_strip_all_tags($product->get_name()),
+                'url' => $permalink,
+                'description' => wp_strip_all_tags($product->get_short_description() ?: $product->get_description()),
+                'sku' => $product->get_sku() ?: (string) $product->get_id(),
+            ];
+            $image_id = (int) $product->get_image_id();
+            $image = $image_id ? wp_get_attachment_url($image_id) : '';
+            if ($image) {
+                $markup['image'] = $image;
+            }
+            $markup = apply_filters('woocommerce_structured_data_product', $markup, $product);
+            if (is_array($markup) && isset($markup['@type']) && in_array('Product', (array) $markup['@type'], true)) {
+                $structured->set_data($markup);
+            }
+        }
     }
 }, 1);
