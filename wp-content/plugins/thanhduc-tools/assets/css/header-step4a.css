@@ -172,7 +172,7 @@
     }
 
     /* Hotline: compact, sales-focused block. */
-    #masthead li.tdt-step4a-hotline {
+    #masthead .tdt-step4a-hotline {
         display: flex !important;
         align-items: center !important;
         align-self: center !important;
@@ -183,19 +183,19 @@
         white-space: nowrap !important;
     }
 
-    #masthead li.tdt-step4a-hotline,
-    #masthead li.tdt-step4a-hotline * {
+    #masthead .tdt-step4a-hotline,
+    #masthead .tdt-step4a-hotline * {
         white-space: nowrap !important;
         line-height: 1.2 !important;
     }
 
-    #masthead li.tdt-step4a-hotline a {
+    #masthead .tdt-step4a-hotline a {
         color: var(--tdt-ink) !important;
     }
 
-    #masthead li.tdt-step4a-hotline strong,
-    #masthead li.tdt-step4a-hotline b,
-    #masthead li.tdt-step4a-hotline .uppercase {
+    #masthead .tdt-step4a-hotline strong,
+    #masthead .tdt-step4a-hotline b,
+    #masthead .tdt-step4a-hotline .uppercase {
         color: var(--tdt-muted) !important;
         font-size: 11px !important;
         letter-spacing: .2px !important;

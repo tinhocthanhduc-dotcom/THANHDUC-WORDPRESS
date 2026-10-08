@@ -12,7 +12,9 @@
     function markClosestHeaderBlock(node, className) {
         if (!node) return;
 
-        var target = node.closest('li');
+        var target = node.closest('.icon-box');
+        if (!target) target = node.closest('.col');
+        if (!target) target = node.closest('li');
         if (!target) target = node.closest('.header-block');
         if (!target) target = node.closest('.html');
         if (!target) target = node.parentElement;
