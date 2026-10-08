@@ -309,6 +309,21 @@ if (!function_exists('tdt_v1851_purge_all')) {
     }
 }
 
+/* Purge once when the frontend-cache revision changes.
+ * Deploy warmup uses a query-string request, so it bypasses the MU HIT layer
+ * and executes this migration immediately after release. */
+add_action('init', function () {
+    $revision = '20261008-header-layout-1';
+    $option_key = 'tdt_v1851_cache_revision';
+
+    if ((string) get_option($option_key, '') === $revision) {
+        return;
+    }
+
+    tdt_v1851_purge_all();
+    update_option($option_key, $revision, false);
+}, 1);
+
 /* Conservative full purge: correctness wins over micro-invalidation. */
 foreach ([
     'save_post',
