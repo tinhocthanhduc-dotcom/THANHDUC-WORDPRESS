@@ -83,9 +83,15 @@ for url in pages:
         box = [v for u in parser.box_links if (v := local(u, url))]
         for target in box:
             targets[target] += 1
+        page_html = body.decode("utf-8", "replace")
+        body_match = re.search(r'<body\\b[^>]*class=["\\\']([^"\\\']+)', page_html, re.I)
+        classes = set(body_match.group(1).split()) if body_match else set()
+        page_type = ("post" if "single-post" in classes else
+                     "product" if "single-product" in classes else
+                     "product_category" if "tax-product_cat" in classes else "other")
         rows.append({"url": url, "status": status, "internal": len(links),
                      "unique_internal": len(set(links)), "contextual": box,
-                     "is_post": "/20" in urllib.parse.urlparse(url).path or "/goc-ky-thuat/" in url})
+                     "page_type": page_type})
     except Exception as e:
         rows.append({"url": url, "error": str(e)})
 broken = []
@@ -96,9 +102,9 @@ for url, count in targets.most_common(MAX_LINK_CHECKS):
             broken.append({"url": url, "http": status, "final": final, "count": count})
     except Exception as e:
         broken.append({"url": url, "error": str(e), "count": count})
-missing = [r["url"] for r in rows if "status" in r and not r["contextual"]]
+missing = [r["url"] for r in rows if r.get("page_type") in ("post", "product", "product_category") and not r["contextual"]]
 report = {"pages_checked": len(rows), "contextual_targets_checked": min(len(targets), MAX_LINK_CHECKS),
-          "broken_or_redirected": broken, "no_contextual_links": missing,
+          "broken_or_redirected": broken, "no_contextual_links_on_eligible_pages": missing,
           "pages": rows, "method_note": "Sampled sitemap pages. Relatedness requires editorial review; missing contextual blocks are not automatically errors."}
 with open("internal-link-audit.json", "w", encoding="utf-8") as f:
     json.dump(report, f, ensure_ascii=False, indent=2)
@@ -107,6 +113,6 @@ with open("internal-link-audit.md", "w", encoding="utf-8") as f:
     f.write(f"Pages: {len(rows)} | Contextual targets: {len(targets)} | Broken/redirected checked: {len(broken)}\n\n")
     f.write("## Broken/redirected targets\n")
     for x in broken[:30]: f.write(f"- {x['url']} — {x.get('http', x.get('error'))}\n")
-    f.write("\n## Pages without contextual module links (review, not automatic failure)\n")
+    f.write("\n## Eligible content pages without contextual links (review, not automatic failure)\n")
     for url in missing[:50]: f.write(f"- {url}\n")
 print(f"Audited {len(rows)} pages; {len(targets)} distinct module links; {len(broken)} suspect targets")
