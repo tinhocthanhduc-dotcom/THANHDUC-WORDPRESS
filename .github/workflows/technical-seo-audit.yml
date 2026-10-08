@@ -1,0 +1,75 @@
+name: Technical SEO Audit (read-only)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/technical-seo-audit.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Inspect canonical, robots, JSON-LD, sitemap
+        run: |
+          python - <<'PY'
+          import html
+          import json
+          import re
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          base = "https://thanhduc.vn"
+          paths = ["/", "/may-in-hp-706n/", "/may-in-canon-lbp-8720/",
+                   "/may-in-phun-mau-epson-l1310/", "/muc-in/"]
+          report = ["# Technical SEO audit", ""]
+          for path in paths:
+              url = base + path
+              req = urllib.request.Request(url, headers={"User-Agent": "ThanhDuc-TechnicalSEO-Audit/1.0"})
+              try:
+                  with urllib.request.urlopen(req, timeout=25) as response:
+                      doc = response.read().decode("utf-8", "replace")
+                      code = response.status
+                  canonical = re.findall(r'<link\\b(?=[^>]*\\brel=["\\\']canonical["\\\'])[^>]*>', doc, re.I)
+                  canonical_url = re.search(r'\\bhref=["\\\']([^"\\\']+)', canonical[0], re.I).group(1) if canonical and re.search(r'\\bhref=["\\\']([^"\\\']+)', canonical[0], re.I) else "(missing)"
+                  robots = re.findall(r'<meta\\b[^>]*name=["\\\']robots["\\\'][^>]*>', doc, re.I)
+                  scripts = re.findall(r'<script\\b[^>]*type=["\\\']application/ld\\+json["\\\'][^>]*>(.*?)</script>', doc, re.I | re.S)
+                  types = []
+                  def walk(obj):
+                      if isinstance(obj, dict):
+                          if "@type" in obj:
+                              types.extend(obj["@type"] if isinstance(obj["@type"], list) else [obj["@type"]])
+                          for child in obj.values(): walk(child)
+                      elif isinstance(obj, list):
+                          for child in obj: walk(child)
+                  for script in scripts:
+                      try: walk(json.loads(html.unescape(script.strip())))
+                      except (ValueError, TypeError): pass
+                  summary = f"{path}: HTTP {code}; canonical={canonical_url}; robots-tags={len(robots)}; JSONLD={len(scripts)}; Product={types.count('Product')}"
+              except Exception as exc:
+                  summary = f"{path}: REQUEST ERROR {type(exc).__name__}: {exc}"
+              print(summary)
+              report.append("- " + summary)
+
+          for path in ["/robots.txt", "/sitemap_index.xml"]:
+              try:
+                  with urllib.request.urlopen(base + path, timeout=25) as response:
+                      data = response.read()
+                      mime = response.headers.get("Content-Type", "")
+                      status = response.status
+                  if path.endswith(".xml"):
+                      root = ET.fromstring(data)
+                      detail = f"root={root.tag.split('}')[-1]}; entries={len(root)}"
+                  else:
+                      detail = f"bytes={len(data)}"
+                  summary = f"{path}: HTTP {status}; {mime}; {detail}"
+              except Exception as exc:
+                  summary = f"{path}: ERROR {type(exc).__name__}: {exc}"
+              print(summary)
+              report.append("- " + summary)
+
+          import os
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("\\n".join(report) + "\\n")
+          PY
