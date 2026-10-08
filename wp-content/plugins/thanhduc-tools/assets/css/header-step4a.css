@@ -171,6 +171,95 @@
         line-height: 1.2 !important;
     }
 
+    /* Final desktop contact-box normalization: keep both contacts fully
+       inside row 1 and aligned to the 46px search control. */
+    #masthead .tdt-step4a-hotline,
+    #masthead .tdt-step4a-tech-support {
+        display: flex !important;
+        flex-flow: row nowrap !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 8px !important;
+        height: 46px !important;
+        min-height: 46px !important;
+        max-height: 46px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        white-space: nowrap !important;
+        overflow: visible !important;
+    }
+
+    #masthead .tdt-step4a-hotline .icon-box-img,
+    #masthead .tdt-step4a-tech-support .icon-box-img {
+        flex: 0 0 42px !important;
+        width: 42px !important;
+        min-width: 42px !important;
+        max-width: 42px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #masthead .tdt-step4a-hotline .icon-box-img img,
+    #masthead .tdt-step4a-tech-support .icon-box-img img {
+        display: block !important;
+        width: 42px !important;
+        height: 42px !important;
+        max-width: 42px !important;
+        max-height: 42px !important;
+        object-fit: contain !important;
+    }
+
+    #masthead .tdt-step4a-hotline .icon-box-text,
+    #masthead .tdt-step4a-tech-support .icon-box-text {
+        flex: 1 1 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        align-self: center !important;
+    }
+
+    #masthead .tdt-step4a-hotline .icon-box-text p,
+    #masthead .tdt-step4a-tech-support .icon-box-text p {
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1.15 !important;
+    }
+
+    #masthead .tdt-step4a-tech-support .icon-box-text p {
+        font-size: 12px !important;
+    }
+
+    #masthead .tdt-step4a-tech-support .icon-box-text p > span:first-child {
+        display: inline-block !important;
+        font-size: 12px !important;
+        line-height: 1.1 !important;
+    }
+
+    #masthead .tdt-step4a-tech-support .icon-box-text p > br {
+        display: block !important;
+        content: "" !important;
+        line-height: 0 !important;
+    }
+
+    #masthead .tdt-step4a-tech-support .icon-box-text p > span:last-child {
+        display: inline-block !important;
+        margin-top: 3px !important;
+        font-size: 15px !important;
+        line-height: 1.05 !important;
+    }
+
+    #masthead .tdt-step4a-hotline .icon-box-text p:first-child {
+        font-size: 11px !important;
+        line-height: 1.05 !important;
+        margin-bottom: 3px !important;
+    }
+
+    #masthead .tdt-step4a-hotline .icon-box-text p:last-child {
+        font-size: 15px !important;
+        line-height: 1.05 !important;
+    }
+
     /* Hotline: compact, sales-focused block. */
     #masthead .tdt-step4a-hotline {
         display: flex !important;
