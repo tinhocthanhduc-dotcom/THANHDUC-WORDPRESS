@@ -40,16 +40,26 @@
             ) {
                 item.classList.add('tdt-step4a-hotline');
             }
+
+            if (
+                text.indexOf('0888.799.559') !== -1 ||
+                text.indexOf('0888 799 559') !== -1 ||
+                text.indexOf('hỗ trợ kỹ thuật') !== -1
+            ) {
+                item.classList.add('tdt-step4a-tech-support');
+            }
         });
 
-        /* Keep the canonical sales hotline tag for layout styling only.
-         * Technical support 0888.799.559 is valid business information and
-         * must remain visible, so it is intentionally not tagged for hiding. */
+        /* Tag both canonical contact blocks for desktop layout styling.
+         * Both numbers are valid business information and must remain visible. */
         var phoneLinks = masthead.querySelectorAll('a[href^="tel:"]');
         phoneLinks.forEach(function (link) {
             var number = digits(link.getAttribute('href'));
             if (number.indexOf('0888304668') !== -1) {
                 markClosestHeaderBlock(link, 'tdt-step4a-hotline');
+            }
+            if (number.indexOf('0888799559') !== -1) {
+                markClosestHeaderBlock(link, 'tdt-step4a-tech-support');
             }
         });
     }
