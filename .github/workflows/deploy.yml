@@ -48,6 +48,20 @@ jobs:
           curl --fail --silent --show-error --max-time 12 "https://thanhduc.vn/wp-json/thanhduc-tools/v1/homepage-step2b-status" || true
           echo
 
+      - name: Diagnose Product JSON-LD on live HTML
+        run: |
+          python - <<'PY'
+          import re, urllib.request
+          for suffix in ("", "?tdt_schema_probe=1"):
+              url = "https://thanhduc.vn/may-in-hp-706n/" + suffix
+              req = urllib.request.Request(url, headers={"User-Agent": "ThanhDuc-Schema-Probe"})
+              with urllib.request.urlopen(req, timeout=20) as res:
+                  body = res.read().decode("utf-8", "replace")
+                  print("URL", url, "HTTP", res.status, "BYTES", len(body), "CACHE", res.headers.get("X-TDT-Origin-Cache"))
+              print("SCRIPT HEADERS", re.findall(r'<script[^>]*ld\\+json[^>]*>', body, re.I)[:8])
+              print("PRODUCT TYPES", len(re.findall(r'"@type"\\s*:\\s*"Product"', body)))
+          PY
+
       - name: Audit live Single Product baseline v1.7.4.6
         run: |
           python - <<'PY'
