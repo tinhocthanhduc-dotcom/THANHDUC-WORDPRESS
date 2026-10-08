@@ -313,7 +313,7 @@ if (!function_exists('tdt_v1851_purge_all')) {
  * Deploy warmup uses a query-string request, so it bypasses the MU HIT layer
  * and executes this migration immediately after release. */
 add_action('init', function () {
-    $revision = '20261008-header-layout-3';
+    $revision = '20261008-header-layout-4';
     $option_key = 'tdt_v1851_cache_revision';
 
     if ((string) get_option($option_key, '') === $revision) {

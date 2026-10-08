@@ -25,7 +25,7 @@
     }
 
     function tagCompactTextBlocks(masthead) {
-        var candidates = masthead.querySelectorAll('a, span, strong, b, p, div');
+        var candidates = masthead.querySelectorAll('a, span, strong, b, p, .icon-box-text');
         candidates.forEach(function (node) {
             var text = normalize(node.textContent);
             if (!text || text.length > 90) return;
