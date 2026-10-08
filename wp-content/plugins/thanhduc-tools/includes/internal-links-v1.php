@@ -35,7 +35,7 @@ add_filter('the_content', function ($content) {
     $links = [];
     foreach ($brands as $brand) {
         $slugs = $category_map[$brand];
-        $preferred = $is_ink ? [$slugs[1], $slugs[0]] : [$slugs[0], $slugs[1]];
+        $preferred = $is_ink ? [$slugs[1]] : [$slugs[0]];
         foreach ($preferred as $slug) {
             $term = get_term_by('slug', $slug, 'product_cat');
             if ($term && !is_wp_error($term)) {
