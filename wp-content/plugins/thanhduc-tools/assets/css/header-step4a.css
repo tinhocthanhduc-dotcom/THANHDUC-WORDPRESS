@@ -151,20 +151,41 @@
         color: var(--tdt-red) !important;
     }
 
-    /* Hide only the exact technical-support list item tagged by Step 4A JS. */
+    /* Keep the valid technical-support block visible and prevent its label
+       from wrapping into two lines on desktop. */
     #masthead li.tdt-step4a-tech-support {
-        display: none !important;
+        display: flex !important;
+        align-items: center !important;
+        align-self: center !important;
+        flex: 0 0 auto !important;
+        min-width: 184px !important;
+        min-height: 54px !important;
+        margin-left: 0 !important;
+        padding: 0 2px !important;
+        white-space: nowrap !important;
+    }
+
+    #masthead li.tdt-step4a-tech-support,
+    #masthead li.tdt-step4a-tech-support * {
+        white-space: nowrap !important;
+        line-height: 1.2 !important;
     }
 
     /* Hotline: compact, sales-focused block. */
     #masthead li.tdt-step4a-hotline {
+        display: flex !important;
+        align-items: center !important;
+        align-self: center !important;
         flex: 0 0 auto !important;
+        min-height: 54px !important;
         margin-left: 2px !important;
         padding: 0 4px !important;
+        white-space: nowrap !important;
     }
 
     #masthead li.tdt-step4a-hotline,
     #masthead li.tdt-step4a-hotline * {
+        white-space: nowrap !important;
         line-height: 1.2 !important;
     }
 
@@ -288,8 +309,12 @@
     }
 
     #masthead .tdt-search-enhanced {
-        min-width: 300px !important;
+        min-width: 280px !important;
         max-width: 500px !important;
+    }
+
+    #masthead li.tdt-step4a-tech-support {
+        min-width: 168px !important;
     }
 
     #wide-nav .nav > li,
