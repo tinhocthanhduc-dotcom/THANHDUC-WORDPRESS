@@ -82,3 +82,49 @@
         margin-left: 12px;
     }
 }
+
+
+/* Mobile off-canvas hardening: opaque menu panel + proper dimmed backdrop. */
+@media (max-width: 849px) {
+    .mfp-bg,
+    .mfp-bg.off-canvas-bg {
+        background: #111827 !important;
+        opacity: .38 !important;
+    }
+
+    .mfp-wrap .mfp-content,
+    .off-canvas .mfp-content,
+    .mfp-wrap .sidebar-menu,
+    .off-canvas .sidebar-menu {
+        background: #fff !important;
+        opacity: 1 !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+
+    .off-canvas .mfp-content,
+    .mfp-wrap .mfp-content {
+        width: 84vw !important;
+        max-width: 340px !important;
+        min-width: 280px !important;
+        height: 100% !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain !important;
+        box-shadow: 10px 0 30px rgba(15, 23, 42, .18) !important;
+    }
+
+    .off-canvas .sidebar-menu,
+    .mfp-wrap .sidebar-menu {
+        min-height: 100% !important;
+        padding-top: 10px !important;
+        padding-bottom: max(24px, env(safe-area-inset-bottom)) !important;
+    }
+
+    .sidebar-menu .nav-sidebar,
+    .sidebar-menu .nav-sidebar > li,
+    .sidebar-menu .nav-sidebar > li > a,
+    .sidebar-menu .nav-sidebar ul.sub-menu,
+    .sidebar-menu .nav-sidebar ul.children {
+        background: #fff !important;
+    }
+}
