@@ -49,7 +49,7 @@ def sitemap_urls():
     pending = [BASE + "/sitemap_index.xml"]
     pages = []
     seen = set()
-    while pending and len(pages) < MAX_PAGES:
+    while pending and len(pages) < MAX_PAGES * 8:
         src = pending.pop(0)
         if src in seen:
             continue
@@ -61,11 +61,11 @@ def sitemap_urls():
             print("SITEMAP WARNING", src, str(e))
             continue
         root_type = root.tag.split("}")[-1]
-        urls = [x.text.strip() for x in root.iter() if x.tag.split("}")[-1] == "loc" and x.text]
+        urls = [child.text.strip() for entry in root for child in entry if child.tag.split("}")[-1] == "loc" and child.text]
         if root_type == "sitemapindex":
             pending.extend(u for u in urls if re.search(r"(post|product|category|sitemap)", u, re.I))
         else:
-            pages.extend(u for u in urls if urllib.parse.urlparse(u).hostname in ("thanhduc.vn", "www.thanhduc.vn") and not re.search(r"\\.(?:jpe?g|png|gif|webp|avif|svg|pdf|xml)(?:$|[?#])", urllib.parse.urlparse(u).path, re.I))
+            pages.extend(u for u in urls if urllib.parse.urlparse(u).hostname in ("thanhduc.vn", "www.thanhduc.vn") and not re.search(r"\.(?:jpe?g|png|gif|webp|avif|svg|pdf|xml)$", urllib.parse.urlparse(u).path, re.I))
     # Keep a representative sample across article and commerce URLs rather than
     # consuming the first sitemap exclusively.
     unique = list(dict.fromkeys(pages))
