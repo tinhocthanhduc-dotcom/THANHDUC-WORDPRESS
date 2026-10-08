@@ -59,6 +59,9 @@ $thanhduc_tools_modules = [
     // v1.8.3.6: modern reading layout + CTA + related posts for blog articles.
     'includes/single-post-v1836.php',
 
+    // Contextual SEO: editorial articles link to verified categories/products.
+    'includes/internal-links-v1.php',
+
     // v1.8.3.7: full-width modern UI for legacy static content pages.
     'includes/static-content-pages-v1837.php',
 
