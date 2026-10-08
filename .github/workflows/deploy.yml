@@ -48,6 +48,450 @@ jobs:
           curl --fail --silent --show-error --max-time 12 "https://thanhduc.vn/wp-json/thanhduc-tools/v1/homepage-step2b-status" || true
           echo
 
+      - name: Diagnose live Product JSON-LD (read-only)
+        run: |
+          python - <<'PY'
+          import html, json, re, urllib.request
+          base = "https://thanhduc.vn/may-in-hp-706n/"
+          for url in (base, base + "?tdt_schema_diagnostic=1"):
+              print("===== JSON-LD DIAGNOSTIC =====")
+              print("URL:", url)
+              try:
+                  req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 ThanhDuc-SEO-Diagnostic"})
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      page = response.read().decode("utf-8", "replace")
+                      print("HTTP:", response.status, "Bytes:", len(page), "X-TDT-Origin-Cache:", response.headers.get("X-TDT-Origin-Cache"))
+                  tags = re.findall(r'<script\\b[^>]*type\\s*=\\s*["\\\']application/ld\\+json["\\\'][^>]*>.*?</script>', page, flags=re.I | re.S)
+                  print("JSON-LD tags:", len(tags))
+                  for i, tag in enumerate(tags[:12], 1):
+                      header = tag[:tag.find(">")+1]
+                      body = re.sub(r'^<script[^>]*>|</script>
+        run: |
+          python - <<'PY'
+          import html as html_module
+          import json
+          import re
+          import urllib.request
+
+          cases = [
+              {
+                  "url": "https://thanhduc.vn/may-in-hp-706n/",
+                  "expected_brand": "HP",
+                  "expect_product": 1,
+                  "expect_ui": True,
+                  "expect_related": True,
+                  "related_hints": ["HP", "93A", "M706", "706"],
+              },
+              {
+                  "url": "https://thanhduc.vn/may-in-canon-lbp-8720/",
+                  "expected_brand": "Canon",
+                  "expect_product": 1,
+                  "expect_ui": True,
+                  "expect_related": True,
+                  "related_hints": ["CANON", "333", "8720", "8730", "8630", "8100", "3500"],
+              },
+              {
+                  "url": "https://thanhduc.vn/may-in-phun-mau-epson-l1310/",
+                  "expected_brand": "Epson",
+                  "expect_product": 1,
+                  "expect_ui": True,
+                  "expect_related": True,
+                  "related_hints": ["EPSON", "003", "L1310"],
+              },
+              {
+                  "url": "https://thanhduc.vn/muc-in-inkviet-cf513a-mau-do/",
+                  "expected_brand": None,
+                  "expect_product": 0,
+                  "expect_ui": True,
+                  "expect_related": False,
+                  "related_hints": [],
+              },
+          ]
+
+          def walk(node):
+              if isinstance(node, dict):
+                  node_type = node.get("@type")
+                  types = node_type if isinstance(node_type, list) else [node_type]
+                  if "Product" in types:
+                      yield node
+                  for value in node.values():
+                      yield from walk(value)
+              elif isinstance(node, list):
+                  for value in node:
+                      yield from walk(value)
+
+          def clean_text(value):
+              value = re.sub(r"<[^>]+>", " ", value or "")
+              value = html_module.unescape(value)
+              return re.sub(r"\s+", " ", value).strip()
+
+          def extract_related_names(page):
+              marker = page.find('id="tdt-related-products"')
+              if marker < 0:
+                  marker = page.find("id='tdt-related-products'")
+              if marker < 0:
+                  return []
+
+              fragment = page[marker:marker + 80000]
+              footer_positions = [
+                  pos for pos in (
+                      fragment.find('<footer'),
+                      fragment.find('id="footer"'),
+                      fragment.find("id='footer'"),
+                  ) if pos > 0
+              ]
+              if footer_positions:
+                  fragment = fragment[:min(footer_positions)]
+
+              names = []
+              patterns = [
+                  r'<p[^>]*class=["\'][^"\']*(?:product-title|woocommerce-loop-product__title|\bname\b)[^"\']*["\'][^>]*>.*?<a[^>]*>(.*?)</a>',
+                  r'<h2[^>]*class=["\'][^"\']*woocommerce-loop-product__title[^"\']*["\'][^>]*>(.*?)</h2>',
+              ]
+              for pattern in patterns:
+                  for raw in re.findall(pattern, fragment, flags=re.I | re.S):
+                      name = clean_text(raw)
+                      if name and name not in names:
+                          names.append(name)
+                  if names:
+                      break
+              return names[:4]
+
+          for case in cases:
+              url = case["url"]
+              req = urllib.request.Request(
+                  url,
+                  headers={"User-Agent": "Mozilla/5.0 ThanhDuc-Deploy-Audit/1.8.0"},
+              )
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  page = response.read().decode("utf-8", "replace")
+
+              if case["expect_ui"]:
+                  required_markers = [
+                      "tdt-sp-stock",
+                      "tdt-sp-service-facts",
+                      "tdt-sp-mobile-bar",
+                      "single-product-v1745-conversion.css",
+                      "tdt-related-v1746",
+                  ]
+                  missing = [marker for marker in required_markers if marker not in page]
+                  if missing:
+                      raise SystemExit(f"Missing locked Single Product markers on {url}: {missing}")
+
+              scripts = re.findall(
+                  r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+                  page,
+                  flags=re.I | re.S,
+              )
+              products = []
+              for raw in scripts:
+                  raw = html_module.unescape(raw.strip())
+                  if not raw:
+                      continue
+                  try:
+                      payload = json.loads(raw)
+                  except Exception:
+                      continue
+                  products.extend(walk(payload))
+
+              print("===== LIVE SINGLE PRODUCT AUDIT =====")
+              print("URL:", url)
+              print("Product nodes:", len(products))
+              print("v1.7.4.6 runtime marker: OK")
+
+              expected_count = case["expect_product"]
+              if len(products) != expected_count:
+                  raise SystemExit(
+                      f"Unexpected Product node count on {url}: {len(products)} != {expected_count}"
+                  )
+
+              for index, product in enumerate(products, 1):
+                  brand = product.get("brand")
+                  if isinstance(brand, dict):
+                      brand = brand.get("name")
+                  rating = product.get("aggregateRating")
+                  print(f"Product #{index} name:", product.get("name"))
+                  print(f"Product #{index} brand:", brand)
+                  print(f"Product #{index} aggregateRating:", rating)
+                  print(f"Product #{index} offers present:", bool(product.get("offers")))
+
+                  expected_brand = case["expected_brand"]
+                  if expected_brand and str(brand).strip().lower() != expected_brand.lower():
+                      raise SystemExit(
+                          f"Brand mismatch on {url}: {brand!r} != {expected_brand!r}"
+                      )
+
+                  if rating:
+                      count = rating.get("ratingCount") or rating.get("reviewCount")
+                      value = rating.get("ratingValue")
+                      try:
+                          count_n = int(float(count)) if count is not None else 0
+                          value_n = float(value) if value is not None else 0
+                      except Exception:
+                          count_n = 0
+                          value_n = 0
+                      if 365 <= count_n <= 651 and 4.6 <= value_n <= 4.9:
+                          raise SystemExit(f"Synthetic legacy rating detected on {url}: {rating}")
+
+              if case["expect_related"]:
+                  names = extract_related_names(page)
+                  print("Related products:", names)
+                  if len(names) != 4:
+                      raise SystemExit(f"Expected exactly 4 Related Products on {url}, found {len(names)}: {names}")
+                  hints = [hint.upper() for hint in case["related_hints"]]
+                  relevant = sum(1 for name in names if any(hint in name.upper() for hint in hints))
+                  print("Related relevance matches:", relevant, "/ 4")
+                  if relevant < 2:
+                      raise SystemExit(f"Related Products relevance too low on {url}: {names}")
+              print()
+          PY
+
+      - name: Audit global integrity v1.7.4.7
+        run: |
+          python - <<'PY'
+          import html as html_module
+          import re
+          import urllib.request
+
+          cases = [
+              ("https://thanhduc.vn/tn-b027-hop-muc-brother/", 1),
+              ("https://thanhduc.vn/bo-trong-drum-dr-b022/", 1),
+              ("https://thanhduc.vn/may-in-hp-706n/", 1),
+              ("https://thanhduc.vn/may-in-cu/", None),
+          ]
+
+          def fetch(url):
+              req = urllib.request.Request(
+                  url,
+                  headers={"User-Agent": "Mozilla/5.0 ThanhDuc-Deploy-Audit/1.8.0"},
+              )
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  return response.read().decode("utf-8", "replace")
+
+          def clean(value):
+              value = re.sub(r"<[^>]+>", " ", value or "")
+              return re.sub(r"\s+", " ", html_module.unescape(value)).strip()
+
+          for url, expected_h1 in cases:
+              page = fetch(url)
+              if "tdt-global-integrity-v1747" not in page:
+                  raise SystemExit(f"Missing v1.7.4.7 runtime marker on {url}")
+
+              h1s = [clean(value) for value in re.findall(r"<h1\b[^>]*>(.*?)</h1>", page, flags=re.I | re.S)]
+              print("===== GLOBAL INTEGRITY AUDIT =====")
+              print("URL:", url)
+              print("H1 count:", len(h1s), h1s)
+
+              if expected_h1 is not None and len(h1s) != expected_h1:
+                  raise SystemExit(f"Expected {expected_h1} H1 on {url}, found {len(h1s)}: {h1s}")
+              if expected_h1 is None and len(h1s) > 1:
+                  raise SystemExit(f"More than one H1 on archive {url}: {h1s}")
+
+              if "tel:0888304668" not in page and "0888.304.668" not in page and "0888 304 668" not in page:
+                  raise SystemExit(f"Sales hotline missing on {url}")
+              if "0888.799.559" not in page and "0888 799 559" not in page and "0888799559" not in page:
+                  raise SystemExit(f"Technical support phone missing on {url}")
+              print("Sales + technical contacts: OK")
+              print()
+          PY
+
+      - name: Audit Cart Checkout baseline v1.8.0
+        run: |
+          python - <<'PY'
+          import http.cookiejar
+          import re
+          import urllib.request
+
+          base = "https://thanhduc.vn"
+          jar = http.cookiejar.CookieJar()
+          opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+          opener.addheaders = [
+              ("User-Agent", "Mozilla/5.0 ThanhDuc-Deploy-Audit/1.8.0"),
+              ("Cache-Control", "no-cache"),
+          ]
+
+          def get(url):
+              with opener.open(url, timeout=35) as response:
+                  return response.status, response.geturl(), response.read().decode("utf-8", "replace")
+
+          # Session-only cart smoke test. This workflow never submits checkout.
+          status, _, _ = get(base + "/?add-to-cart=12145&quantity=1&tdt_v180_deploy=1")
+          if status != 200:
+              raise SystemExit("Could not create audit cart session")
+
+          cart_status, cart_url, cart = get(base + "/gio-hang/?tdt_v180_deploy=1")
+          checkout_status, checkout_url, checkout = get(base + "/thanh-toan/?tdt_v180_deploy=1")
+
+          gateways = []
+          for match in re.finditer(
+              r'name=["\']payment_method["\'][^>]*value=["\']([^"\']+)["\']',
+              checkout,
+              flags=re.I,
+          ):
+              if match.group(1) not in gateways:
+                  gateways.append(match.group(1))
+
+          checks = {
+              "cart HTTP": cart_status == 200,
+              "checkout HTTP": checkout_status == 200,
+              "cart runtime": "tdt-cart-v180" in cart,
+              "checkout runtime": "tdt-checkout-v180" in checkout,
+              "commerce CSS cart": "cart-checkout-v180.css" in cart,
+              "commerce CSS checkout": "cart-checkout-v180.css" in checkout,
+              "cart flow": "tdt-commerce-steps" in cart and "tdt-continue-shopping" in cart,
+              "checkout flow": "tdt-commerce-steps" in checkout and "tdt-payment-heading" in checkout,
+              "support panel": "tdt-commerce-support" in cart and "tdt-commerce-support" in checkout,
+              "checkout labels": "Họ và tên đệm" in checkout and "Địa chỉ giao hàng" in checkout,
+              "payment gateways": set(gateways) == {"bacs", "cod"},
+              "place order": "id=\"place_order\"" in checkout,
+              "policy links": "tdt-checkout-policy-links" in checkout,
+          }
+
+          print("===== CART / CHECKOUT AUDIT =====")
+          print("Cart:", cart_url)
+          print("Checkout:", checkout_url)
+          print("Gateways:", gateways)
+          failed = []
+          for name, ok in checks.items():
+              print(name + ":", "OK" if ok else "FAIL")
+              if not ok:
+                  failed.append(name)
+
+          if failed:
+              raise SystemExit("Cart/Checkout v1.8.0 regression: " + ", ".join(failed))
+
+          print("Cart/Checkout v1.8.0: PASS")
+          print("No order submitted.")
+          PY
+
+      - name: Audit Search baseline v1.8.2
+        run: |
+          python - <<'PY'
+          import html
+          import json
+          import re
+          import urllib.parse
+          import urllib.request
+
+          ua = {
+              "User-Agent": "Mozilla/5.0 ThanhDuc-Deploy-Audit/1.8.2",
+              "Cache-Control": "no-cache",
+          }
+          base = "https://thanhduc.vn/"
+          ajax = "https://thanhduc.vn/wp-admin/admin-ajax.php"
+          failed = []
+
+          def fetch(url):
+              req = urllib.request.Request(url, headers=ua)
+              with urllib.request.urlopen(req, timeout=35) as response:
+                  return response.status, response.geturl(), response.read().decode("utf-8", "replace")
+
+          def clean(raw):
+              return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw or ""))).strip()
+
+          def product_names(page):
+              names = []
+              for pattern in [
+                  r'<p[^>]*class=["\'][^"\']*product-title[^"\']*["\'][^>]*>.*?<a[^>]*>(.*?)</a>',
+                  r'<h2[^>]*class=["\'][^"\']*woocommerce-loop-product__title[^"\']*["\'][^>]*>(.*?)</h2>',
+              ]:
+                  for raw in re.findall(pattern, page, re.I | re.S):
+                      name = clean(raw)
+                      if name and name not in names:
+                          names.append(name)
+                  if names:
+                      break
+              return names
+
+          status, _, home = fetch(base + "?tdt_search_deploy=1")
+          home_checks = {
+              "homepage HTTP": status == 200,
+              "search UX marker": "tdt-search-ux-v182" in home,
+              "search UX CSS": "search-ux-v182.css" in home,
+              "search UX JS": "search-ux-v182.js" in home,
+              "Flatsome live search": "flatsome-live-search.js" in home,
+              "live result containers": home.count("live-search-results") >= 2,
+          }
+          for name, ok in home_checks.items():
+              print(name + ":", "OK" if ok else "FAIL")
+              if not ok:
+                  failed.append(name)
+
+          cases = {
+              "4003DW": ("4003DW", "MÁY IN"),
+              "W1510A": ("W1510A", None),
+              "TN-B022": ("TN-B022", None),
+              "B2080DW": ("B022", None),
+          }
+
+          for query, (hint, required_type) in cases.items():
+              url = ajax + "?" + urllib.parse.urlencode({
+                  "action": "flatsome_ajax_search_products",
+                  "query": query,
+                  "tdt_search_deploy": "1",
+              })
+              status, _, raw = fetch(url)
+              try:
+                  payload = json.loads(raw)
+              except Exception as error:
+                  failed.append(query + " invalid JSON: " + repr(error))
+                  continue
+
+              suggestions = payload.get("suggestions", []) if isinstance(payload, dict) else []
+              products = [item for item in suggestions if isinstance(item, dict) and item.get("type") == "Product"]
+              pages = [item for item in suggestions if isinstance(item, dict) and item.get("type") == "Page"]
+              ids = [item.get("id") for item in products]
+              first = products[0].get("value", "") if products else ""
+
+              checks = {
+                  "HTTP": status == 200,
+                  "has products": bool(products),
+                  "products <= 8": len(products) <= 8,
+                  "pages <= 2": len(pages) <= 2,
+                  "unique IDs": len(ids) == len(set(ids)),
+                  "first relevant": hint.upper() in first.upper(),
+                  "first type": required_type is None or required_type in first.upper(),
+              }
+              print("AJAX", query, "first=", first, "products=", len(products), "pages=", len(pages))
+              for name, ok in checks.items():
+                  print("  " + name + ":", "OK" if ok else "FAIL")
+                  if not ok:
+                      failed.append(query + " :: " + name)
+
+          status, _, page = fetch(base + "?" + urllib.parse.urlencode({
+              "s": "4003DW",
+              "post_type": "product",
+              "tdt_search_deploy": "1",
+          }))
+          names = product_names(page)
+          full_ok = status == 200 and bool(names) and "4003DW" in names[0].upper() and "MÁY IN" in names[0].upper()
+          print("FULL SEARCH 4003DW:", names[:4], "OK" if full_ok else "FAIL")
+          if not full_ok:
+              failed.append("full search 4003DW model-first ranking")
+
+          if failed:
+              raise SystemExit("Search v1.8.2 regression: " + " | ".join(failed))
+
+          print("Search v1.8.2: PASS")
+          PY
+, '', tag, flags=re.I | re.S).strip()
+                      try:
+                          payload = json.loads(html.unescape(body))
+                          print("tag", i, "header:", header[:240], "top-level:", list(payload.keys()) if isinstance(payload, dict) else type(payload).__name__)
+                          def types(n):
+                              if isinstance(n, dict):
+                                  if "@type" in n: yield n["@type"]
+                                  for v in n.values(): yield from types(v)
+                              elif isinstance(n, list):
+                                  for v in n: yield from types(v)
+                          print("schema types:", list(types(payload))[:30])
+                      except Exception as exc:
+                          print("tag", i, "JSON parse:", str(exc)[:180], "header:", header[:180])
+                  print("Any product literal:", '"@type":"Product"' in page or '"@type": "Product"' in page)
+              except Exception as exc:
+                  print("Diagnostic request error:", repr(exc))
+          PY
+
       - name: Audit live Single Product baseline v1.7.4.6
         run: |
           python - <<'PY'
