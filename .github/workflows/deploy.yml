@@ -58,8 +58,8 @@ jobs:
               with urllib.request.urlopen(req, timeout=20) as res:
                   body = res.read().decode("utf-8", "replace")
                   print("URL", url, "HTTP", res.status, "BYTES", len(body), "CACHE", res.headers.get("X-TDT-Origin-Cache"))
-              print("SCRIPT HEADERS", re.findall(r'<script[^>]*ld\\+json[^>]*>', body, re.I)[:8])
-              print("PRODUCT TYPES", len(re.findall(r'"@type"\\s*:\\s*"Product"', body)))
+              print("SCRIPT HEADERS", re.findall(r'<script[^>]*ld\+json[^>]*>', body, re.I)[:8])
+              print("PRODUCT TYPES", len(re.findall(r'"@type"\s*:\s*"Product"', body)))
           PY
 
       - name: Audit live Single Product baseline v1.7.4.6
