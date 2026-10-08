@@ -23,7 +23,7 @@ add_filter('the_content', function ($content) {
     ];
 
     $is_ink = (bool) preg_match('/\\b(muc|hop muc|toner|drum|nap muc)\\b/u', $normalized);
-    $is_printer = (bool) preg_match('/\\b(may in|in hai mat|scan|wifi|wifi direct|firmware|nozzle check)\\b/u', $normalized);
+    $is_printer = (bool) preg_match('/\\b(may in|may photocopy|in hai mat|scan hai mat|nozzle check)\\b/u', $normalized) || ((bool) preg_match('/\\b(wifi|wifi direct|firmware|scan)\\b/u', $normalized) && (bool) preg_match('/\\b(may in|printer)\\b/u', $normalized));
     $brands = [];
     foreach (array_keys($category_map) as $brand) {
         if (preg_match('/\\b' . preg_quote($brand, '/') . '\\b/u', $normalized)) {
