@@ -1,0 +1,31 @@
+name: Internal Linking SEO Audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/internal-link-audit.yml"
+      - "scripts/internal-link-audit.py"
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan internal links (read-only)
+        run: python scripts/internal-link-audit.py
+      - name: Publish summary
+        if: always()
+        run: |
+          if test -f internal-link-audit.md; then
+            cat internal-link-audit.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: internal-link-audit
+          path: |
+            internal-link-audit.md
+            internal-link-audit.json
+          if-no-files-found: ignore
