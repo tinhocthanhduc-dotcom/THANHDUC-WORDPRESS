@@ -84,9 +84,11 @@ for url in pages:
         for target in box:
             targets[target] += 1
         page_html = body.decode("utf-8", "replace")
-        body_match = re.search(r'<body\\b[^>]*class=["\\\']([^"\\\']+)', page_html, re.I)
-        classes = set(body_match.group(1).split()) if body_match else set()
-        page_type = ("post" if "single-post" in classes else
+        body_tag = re.search(r"<body[^>]*>", page_html, re.I)
+        body_attrs = body_tag.group(0) if body_tag else ""
+        class_match = re.search("class=[\\\"']([^\\\"']+)", body_attrs, re.I)
+        classes = set(class_match.group(1).split()) if class_match else set()
+        page_type = ("post" if ("single-post" in classes or "tdt-single-post-v1836" in classes) else
                      "product" if "single-product" in classes else
                      "product_category" if "tax-product_cat" in classes else "other")
         rows.append({"url": url, "status": status, "internal": len(links),
