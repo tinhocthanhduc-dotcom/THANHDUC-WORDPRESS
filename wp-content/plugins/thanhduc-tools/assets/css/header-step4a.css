@@ -296,6 +296,34 @@
         letter-spacing: .2px !important;
     }
 
+    /* Hotline markup may contain both lines in one paragraph.
+       Target the actual spans and telephone link, not only first/last p. */
+    #masthead .tdt-step4a-hotline .icon-box-text p > span:first-child,
+    #masthead .tdt-step4a-hotline .icon-box-text p > strong:first-child,
+    #masthead .tdt-step4a-hotline .icon-box-text p > b:first-child {
+        display: inline-block !important;
+        color: #596273 !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        line-height: 1.1 !important;
+    }
+
+    #masthead .tdt-step4a-hotline .icon-box-text p > span:last-child,
+    #masthead .tdt-step4a-hotline .icon-box-text p > a[href^="tel:"],
+    #masthead .tdt-step4a-hotline .icon-box-text p > span:last-child a {
+        display: inline-block !important;
+        color: #e31b23 !important;
+        font-size: 20px !important;
+        font-weight: 700 !important;
+        line-height: 1.1 !important;
+    }
+
+    #masthead .tdt-step4a-hotline .icon-box-text p > br {
+        display: block !important;
+        content: "" !important;
+        line-height: 0 !important;
+    }
+
     /* Cart: simple bordered action instead of red block. */
     #masthead .cart-item > a,
     #masthead li.cart-item > a {
