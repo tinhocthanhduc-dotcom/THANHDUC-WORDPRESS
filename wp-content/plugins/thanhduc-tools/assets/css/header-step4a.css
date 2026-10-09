@@ -249,15 +249,19 @@
         line-height: 1.05 !important;
     }
 
+    /* Sales hotline: readable text while preserving the 46px header row. */
     #masthead .tdt-step4a-hotline .icon-box-text p:first-child {
-        font-size: 11px !important;
-        line-height: 1.05 !important;
-        margin-bottom: 3px !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        line-height: 1.1 !important;
+        margin-bottom: 2px !important;
     }
 
-    #masthead .tdt-step4a-hotline .icon-box-text p:last-child {
-        font-size: 15px !important;
-        line-height: 1.05 !important;
+    #masthead .tdt-step4a-hotline .icon-box-text p:last-child,
+    #masthead .tdt-step4a-hotline .icon-box-text p:last-child a {
+        font-size: 18px !important;
+        font-weight: 700 !important;
+        line-height: 1.1 !important;
     }
 
     /* Hotline: compact, sales-focused block. */
@@ -288,7 +292,7 @@
     #masthead .tdt-step4a-hotline b,
     #masthead .tdt-step4a-hotline .uppercase {
         color: var(--tdt-muted) !important;
-        font-size: 11px !important;
+        font-size: 13px !important;
         letter-spacing: .2px !important;
     }
 
