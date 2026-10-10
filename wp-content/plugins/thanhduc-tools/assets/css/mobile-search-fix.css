@@ -1,31 +1,67 @@
-/* Mobile-only fallback for the Flatsome search icon. Desktop and off-canvas unchanged. */
+/* Isolated mobile search dialog, shielded from Flatsome's global form styles. */
 @media (max-width: 849px) {
-  .tdt-mobile-search-overlay[hidden] { display: none !important; }
-  .tdt-mobile-search-overlay {
-    position: fixed; inset: 0; z-index: 2147483000;
-    background: rgba(17,24,39,.48); padding: 22px 14px;
-    display: flex; align-items: flex-start; justify-content: center;
+  body .tdt-mobile-search-overlay[hidden] { display: none !important; }
+  body .tdt-mobile-search-overlay {
+    position: fixed !important; inset: 0 !important; z-index: 2147483000 !important;
+    background: rgba(17,24,39,.48) !important;
+    padding: 16px !important; box-sizing: border-box !important;
+    display: flex !important; align-items: flex-start !important; justify-content: center !important;
   }
-  .tdt-mobile-search-panel {
-    margin-top: max(50px, env(safe-area-inset-top)); width: 100%; max-width: 520px;
-    background: #fff; border-radius: 12px; padding: 18px;
-    box-shadow: 0 16px 48px rgba(0,0,0,.22); position: relative;
+  body .tdt-mobile-search-overlay .tdt-mobile-search-panel {
+    position: relative !important;
+    display: block !important; box-sizing: border-box !important;
+    width: 100% !important; max-width: 520px !important; min-width: 0 !important;
+    margin: max(50px, env(safe-area-inset-top)) 0 0 !important;
+    padding: 22px 16px 18px !important;
+    background: #fff !important; border-radius: 14px !important;
+    box-shadow: 0 16px 48px rgba(0,0,0,.22) !important;
   }
-  .tdt-mobile-search-panel label { display: block; font-size: 16px; font-weight: 700; margin: 0 30px 14px 0; }
-  .tdt-mobile-search-row { display: flex; gap: 8px; }
-  .tdt-mobile-search-row input[type="search"] {
-    flex: 1 1 auto; min-width: 0; height: 44px; margin: 0;
-    border: 1px solid #d7dce3; border-radius: 8px; padding: 0 10px;
-    font-size: 16px; background: #fff; color: #172033;
+  body .tdt-mobile-search-overlay .tdt-mobile-search-panel form {
+    display: block !important; float: none !important;
+    width: 100% !important; max-width: none !important; min-width: 0 !important;
+    padding: 0 !important; margin: 0 !important;
   }
-  .tdt-mobile-search-row button[type="submit"] {
-    flex: 0 0 auto; height: 44px; border: 0; border-radius: 8px;
-    padding: 0 12px; background: #e31b23; color: #fff; font-weight: 700;
+  body .tdt-mobile-search-overlay .tdt-mobile-search-panel label {
+    display: block !important; width: auto !important; max-width: calc(100% - 44px) !important;
+    margin: 0 0 14px !important; padding: 0 !important;
+    font-size: 18px !important; font-weight: 700 !important;
+    line-height: 1.35 !important; color: #172033 !important;
+    white-space: normal !important;
   }
-  .tdt-mobile-search-close {
-    position: absolute; top: 8px; right: 10px; padding: 0;
-    border: 0; background: transparent; color: #273244;
-    font-size: 32px; line-height: 36px; width: 38px; height: 38px;
+  body .tdt-mobile-search-overlay .tdt-mobile-search-row {
+    display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+    align-items: stretch !important; width: 100% !important; gap: 8px !important;
+    min-width: 0 !important; padding: 0 !important; margin: 0 !important;
+  }
+  body .tdt-mobile-search-overlay .tdt-mobile-search-row input[type="search"] {
+    display: block !important; flex: 1 1 0% !important;
+    box-sizing: border-box !important; width: 0 !important; min-width: 0 !important; max-width: none !important;
+    height: 46px !important; min-height: 46px !important; margin: 0 !important;
+    border: 1px solid #d7dce3 !important; border-radius: 8px !important;
+    padding: 0 12px !important; font-size: 16px !important;
+    font-weight: 400 !important; line-height: normal !important;
+    background: #fff !important; color: #172033 !important;
+    text-transform: none !important; letter-spacing: normal !important;
+  }
+  body .tdt-mobile-search-overlay .tdt-mobile-search-row button[type="submit"] {
+    display: inline-flex !important; justify-content: center !important; align-items: center !important;
+    flex: 0 0 auto !important; box-sizing: border-box !important;
+    width: auto !important; min-width: 88px !important; max-width: 112px !important;
+    height: 46px !important; min-height: 46px !important;
+    margin: 0 !important; padding: 0 12px !important;
+    border: none !important; border-radius: 8px !important;
+    background: #e31b23 !important; color: #fff !important;
+    font-size: 14px !important; font-weight: 700 !important;
+    line-height: 1 !important; white-space: nowrap !important;
+    text-transform: none !important; letter-spacing: 0 !important;
+  }
+  body .tdt-mobile-search-overlay .tdt-mobile-search-close {
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    position: absolute !important; top: 8px !important; right: 8px !important;
+    width: 40px !important; height: 40px !important; min-height: 40px !important;
+    margin: 0 !important; padding: 0 !important; border: 0 !important;
+    background: transparent !important; box-shadow: none !important; color: #273244 !important;
+    font-size: 30px !important; line-height: 1 !important;
   }
   body.tdt-mobile-search-open { overflow: hidden !important; }
 }
