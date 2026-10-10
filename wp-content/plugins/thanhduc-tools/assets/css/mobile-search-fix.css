@@ -1,0 +1,31 @@
+/* Mobile-only fallback for the Flatsome search icon. Desktop and off-canvas unchanged. */
+@media (max-width: 849px) {
+  .tdt-mobile-search-overlay[hidden] { display: none !important; }
+  .tdt-mobile-search-overlay {
+    position: fixed; inset: 0; z-index: 2147483000;
+    background: rgba(17,24,39,.48); padding: 22px 14px;
+    display: flex; align-items: flex-start; justify-content: center;
+  }
+  .tdt-mobile-search-panel {
+    margin-top: max(50px, env(safe-area-inset-top)); width: 100%; max-width: 520px;
+    background: #fff; border-radius: 12px; padding: 18px;
+    box-shadow: 0 16px 48px rgba(0,0,0,.22); position: relative;
+  }
+  .tdt-mobile-search-panel label { display: block; font-size: 16px; font-weight: 700; margin: 0 30px 14px 0; }
+  .tdt-mobile-search-row { display: flex; gap: 8px; }
+  .tdt-mobile-search-row input[type="search"] {
+    flex: 1 1 auto; min-width: 0; height: 44px; margin: 0;
+    border: 1px solid #d7dce3; border-radius: 8px; padding: 0 10px;
+    font-size: 16px; background: #fff; color: #172033;
+  }
+  .tdt-mobile-search-row button[type="submit"] {
+    flex: 0 0 auto; height: 44px; border: 0; border-radius: 8px;
+    padding: 0 12px; background: #e31b23; color: #fff; font-weight: 700;
+  }
+  .tdt-mobile-search-close {
+    position: absolute; top: 8px; right: 10px; padding: 0;
+    border: 0; background: transparent; color: #273244;
+    font-size: 32px; line-height: 36px; width: 38px; height: 38px;
+  }
+  body.tdt-mobile-search-open { overflow: hidden !important; }
+}
