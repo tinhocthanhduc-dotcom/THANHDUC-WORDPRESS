@@ -34,6 +34,10 @@
   function open(trigger) {
     ensureDialog();
     opener = trigger;
+    // Close an open Flatsome off-canvas before displaying the search dialog.
+    if (window.jQuery && window.jQuery.magnificPopup && window.jQuery.magnificPopup.instance && window.jQuery.magnificPopup.instance.isOpen) {
+      window.jQuery.magnificPopup.close();
+    }
     backdrop.hidden = false;
     document.body.classList.add('tdt-mobile-search-open');
     input.focus();
@@ -47,7 +51,9 @@
   function isSearchTrigger(element) {
     if (!element || !element.closest) return false;
     var candidate = element.closest('a, button');
-    if (!candidate || !candidate.closest('#masthead, #header')) return false;
+    if (!candidate) return false;
+    if (candidate.matches('.tdt-mobile-quickbar__item[aria-label="Tìm mực in"]')) return true;
+    if (!candidate.closest('#masthead, #header')) return false;
     if (!candidate.closest('.mobile-nav, .header-mobile-nav, .mobile-header, .header-search, li.header-search')) return false;
     if (candidate.closest('form')) return false;
     var href = (candidate.getAttribute('href') || '').toLowerCase();
