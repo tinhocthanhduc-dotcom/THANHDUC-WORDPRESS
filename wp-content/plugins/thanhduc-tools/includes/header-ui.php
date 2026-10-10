@@ -65,6 +65,27 @@ add_action('wp_enqueue_scripts', function () {
         );
     }
 
+    // Independent mobile-only search fallback; leaves desktop header and menu untouched.
+    $mobile_search_css = THANHDUC_TOOLS_DIR . 'assets/css/mobile-search-fix.css';
+    $mobile_search_js = THANHDUC_TOOLS_DIR . 'assets/js/mobile-search-fix.js';
+    if (is_file($mobile_search_css)) {
+        wp_enqueue_style(
+            'tdt-mobile-search-fix',
+            THANHDUC_TOOLS_URL . 'assets/css/mobile-search-fix.css',
+            [],
+            (string) filemtime($mobile_search_css)
+        );
+    }
+    if (is_file($mobile_search_js)) {
+        wp_enqueue_script(
+            'tdt-mobile-search-fix',
+            THANHDUC_TOOLS_URL . 'assets/js/mobile-search-fix.js',
+            [],
+            (string) filemtime($mobile_search_js),
+            true
+        );
+    }
+
     if (file_exists($step3_js_path)) {
         wp_enqueue_script(
             'thanhduc-header-search',
