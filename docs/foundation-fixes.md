@@ -37,3 +37,8 @@ Eight saved-HTML renders (home/category/product/article at mobile/desktop widths
 The repository's existing deploy workflow publishes plugins when matching changes reach `main`. No push or deployment was performed for this patch. Before deployment, retain the previous plugin package. Deploy the matching bootstrap plus both new modules together, purge the site's origin/CDN HTML cache through its normal administration tools, then manually dispatch the read-only technical audit. Check the three repaired content-link targets and the placeholder page robots/sitemap behavior.
 
 If necessary restore the previous package and purge HTML caches again. Do not change prices, inventory, cache rules or payment configuration as part of this patch. The Epson L360 link and source database links still require an approved destination/content update. A complete production-equivalent staging environment was explicitly skipped; local validation does not replace it.
+
+
+## Epson L360 follow-up — 18/10/2026
+
+Verified `/epson-l360/` returns HTTP 200 and describes the Epson L360 printer (print/scan/copy), matching the retired `/may-in-phun-mau-epson-l360/` links. The content-link map now uses that destination. A narrow 301 redirect handles GET/HEAD requests to the old path only when WordPress reports 404; query parameters are preserved. A page restored at the old URL and non-GET/HEAD requests are not overridden. Added redirect-target tests and advanced the existing origin-cache revision to refresh source pages on deployment. This resolves the Epson destination limitation recorded above; other follow-up items remain separate.

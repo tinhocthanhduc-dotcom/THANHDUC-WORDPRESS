@@ -1,5 +1,5 @@
 <?php
-/** Repair verified obsolete internal category links in rendered post content. */
+/** Repair verified obsolete internal category/product links in rendered post content. */
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -12,6 +12,7 @@ function thanhduc_tools_repair_legacy_content_links($content) {
         '/may-in-a4-cu' => '/may-a4-cu/',
         '/may-in-a3-cu' => '/may-a3-cu/',
         '/muc-in-gia-re' => '/muc-gia-re/',
+        '/may-in-phun-mau-epson-l360' => '/epson-l360/',
     ];
     $processor = new WP_HTML_Tag_Processor($content);
     while ($processor->next_tag('A')) {
@@ -48,3 +49,27 @@ function thanhduc_tools_repair_legacy_content_links($content) {
 }
 
 add_filter('the_content', 'thanhduc_tools_repair_legacy_content_links', 99);
+
+/** Exact replacement for the verified retired Epson L360 product permalink. */
+function thanhduc_tools_legacy_product_target($request_uri) {
+    $parts = wp_parse_url($request_uri);
+    if (!is_array($parts) || rtrim($parts['path'] ?? '', '/') !== '/may-in-phun-mau-epson-l360') {
+        return null;
+    }
+    $target = home_url('/epson-l360/');
+    if (isset($parts['query']) && $parts['query'] !== '') {
+        $target .= '?' . $parts['query'];
+    }
+    return $target;
+}
+
+add_action('template_redirect', function () {
+    // Do not redirect form submissions or override a restored page at the old URL.
+    if (!is_404() || !in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
+        return;
+    }
+    $target = thanhduc_tools_legacy_product_target(wp_unslash($_SERVER['REQUEST_URI'] ?? ''));
+    if ($target !== null && wp_safe_redirect($target, 301, 'ThanhDucTools')) {
+        exit;
+    }
+}, 1);
