@@ -1,6 +1,8 @@
 # Mẫu khay giấy HP (chưa đăng)
 
-Thiếu nội dung HTML và SEO đã soạn cùng sáu ảnh. Các trường null cố ý chặn đăng khi chưa đủ dữ liệu. Điền nội dung đúng bản đã duyệt, đặt sáu ảnh vào thư mục này theo tên trong product.json. Ba ảnh role original phải xuất phát từ ảnh gốc khách gửi; giữ bản gốc riêng nếu cần, script chỉ nén bản upload. Kiểm tra alt theo ảnh thực tế trước khi chạy.
+Thiếu nội dung HTML và SEO đã soạn cùng ba tệp ảnh gốc. Các trường null cố ý chặn đăng khi chưa đủ dữ liệu. Điền nội dung đúng bản đã duyệt, đặt ba tệp ảnh gốc vào thư mục này theo tên trong product.json. Ba ảnh role original phải xuất phát từ ảnh gốc khách gửi; giữ bản gốc riêng nếu cần, script chỉ nén bản upload. Kiểm tra alt theo ảnh thực tế trước khi chạy.
+
+Đã bổ sung ảnh nền trắng, banner Hàng tháo máy và ảnh nhóm model, JPEG cạnh dài 1200px, dưới 300KB/ảnh. Đây là ảnh biên tập bằng công cụ AI từ ảnh tham chiếu trong chat, không phải tệp ảnh gốc. Cần đối chiếu hình dạng với ảnh thật; ba ảnh này không thay thế ba ảnh gốc bắt buộc. Ba ảnh gốc đã hiển thị trong chat (ảnh ghép nhiều góc, ảnh khay nền trắng, ảnh khay trên nền gạch) nhưng chưa có tệp tải xuống trong workspace.
 
 Đã xác nhận website công bố namespace `yoast/v1`; script dò lại plugin SEO trước khi ghi. Danh mục Linh kiện máy in có ID 460. SKU chưa tồn tại tại thời điểm kiểm tra. WooCommerce GET trả 200 với User-Agent của công cụ; WordPress Media authentication trả 401, cần sửa binding tài khoản/application password trước khi chạy thật. Không nhập giá trị bí mật vào repo hoặc chat.
 
