@@ -1,6 +1,6 @@
 {
   "batch": "01",
-  "state": "local_review_only",
+  "state": "approved_waiting_wordpress_auth",
   "site": "https://thanhduc.vn",
   "confirmed_phones": [
     "0888304668",
@@ -22,7 +22,7 @@
         "description": "Cách tìm driver Epson theo model và hệ điều hành từ trang hỗ trợ hãng, cài đặt, in thử và kiểm tra khi máy chưa nhận lệnh.",
         "focus_keyword": "driver máy in Epson"
       },
-      "approval": "pending",
+      "approval": "approved",
       "live_write_performed": false
     },
     {
@@ -40,7 +40,7 @@
         "description": "Canon 623cdw báo E015-0000: cách ghi nhận mã lỗi, kiểm tra ban đầu và thông tin cần gửi kỹ thuật viên. Giữ video từ bài gốc.",
         "focus_keyword": "Canon 623cdw lỗi E015-0000"
       },
-      "approval": "pending",
+      "approval": "approved",
       "live_write_performed": false
     },
     {
@@ -58,7 +58,7 @@
         "description": "Chọn hộp mực Brother L2701DW bằng cách đối chiếu model và mã vật tư. Phân biệt hộp mực với cụm trống, liên hệ xác nhận giá và hàng.",
         "focus_keyword": "hộp mực Brother L2701DW"
       },
-      "approval": "pending",
+      "approval": "approved",
       "live_write_performed": false
     },
     {
@@ -76,7 +76,7 @@
         "description": "Chuẩn bị cài HPRT SP460BT qua USB trên Windows 11, chọn khổ tem, in thử và kiểm tra lỗi thường gặp; kèm video từ bài gốc.",
         "focus_keyword": "cài HPRT SP460BT Windows 11"
       },
-      "approval": "pending",
+      "approval": "approved",
       "live_write_performed": false
     },
     {
@@ -94,8 +94,14 @@
         "description": "So sánh Wi-Fi và LAN cho máy in văn phòng: ưu nhược điểm, điều kiện mạng, lưu ý cài đặt và cách chọn theo nhu cầu thực tế.",
         "focus_keyword": "máy in Wi-Fi cho văn phòng"
       },
-      "approval": "pending",
+      "approval": "approved",
       "live_write_performed": false
     }
-  ]
+  ],
+  "approval_source": "User approved all five proposals in chat",
+  "last_apply_attempt": {
+    "authentication_http_status": 401,
+    "authentication_error_code": "invalid_username",
+    "live_write_performed": false
+  }
 }
