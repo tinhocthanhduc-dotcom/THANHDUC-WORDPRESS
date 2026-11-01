@@ -14,7 +14,7 @@ Năm bản đề xuất đã soạn, chưa ghi dữ liệu lên WordPress. Xem `
 
 ## Dữ liệu và kiểm tra
 
-- `originals/*.json` là snapshot REST công khai lấy lại từ website trước khi soạn, gồm thời gian sửa nguồn; `*.html` giữ nội dung rendered tương ứng. Đây không phải bản sao cơ sở dữ liệu/editor raw và không bảo đảm phục hồi cấu trúc block/shortcode gốc.
+- `originals/*.json` là snapshot REST công khai lấy lại từ website trước khi soạn, gồm thời gian sửa nguồn; `*.html` giữ nội dung rendered tương ứng, chuẩn hóa khoảng trắng cuối dòng; bản rendered nguyên vẹn vẫn có trong JSON. Đây không phải bản sao cơ sở dữ liệu/editor raw và không bảo đảm phục hồi cấu trúc block/shortcode gốc.
 - `manifest.json` có ID bài cũ, URL, thời điểm sửa, hash nội dung nguồn và SEO Yoast đề xuất. Không có secret. `approval: pending` và `live_write_performed: false` ghi đúng trạng thái hiện tại.
 - `validation.json` ghi kết quả kiểm tra cấu trúc và liên kết. Các bản có H2, ảnh nội dung có alt, cả hai hotline đúng, không có script hay CTA mực chen ngang. Video MP4 giữ từ bài Canon trả 200. Các link nội bộ/hỗ trợ đã kiểm tra trả 200. Truy cập YouTube bị proxy trả 403 nên chưa kiểm chứng video HPRT; không kết luận video hỏng. Chưa xem/nội suy nội dung video, chưa thử quy trình trên thiết bị thật.
 - Không thêm ảnh giả, thông số dung lượng, cam kết hỗ trợ OS, giá hoặc chính sách kinh doanh. Alt chỉ mô tả ảnh cũ theo nội dung nguồn; cần xem ảnh cùng bản đề xuất khi duyệt.
