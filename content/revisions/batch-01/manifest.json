@@ -1,0 +1,101 @@
+{
+  "batch": "01",
+  "state": "local_review_only",
+  "site": "https://thanhduc.vn",
+  "confirmed_phones": [
+    "0888304668",
+    "0888799559"
+  ],
+  "posts": [
+    {
+      "id": 3401,
+      "source_url": "https://thanhduc.vn/driver-may-in-epson/",
+      "source_status": "publish",
+      "source_modified_gmt": "2019-06-07T09:33:22",
+      "source_rendered_sha256": "6fd3546e890032e5517338319f19eb75bdbd1a5b6ae9057158f4a18e2bd260f4",
+      "original": "originals/3401.json",
+      "proposed_html": "proposed/3401.html",
+      "proposed_title": "Driver máy in Epson: cách tìm và cài từ nguồn chính hãng",
+      "seo": {
+        "plugin": "yoast",
+        "title": "Driver máy in Epson: cách tìm và cài từ nguồn chính hãng",
+        "description": "Cách tìm driver Epson theo model và hệ điều hành từ trang hỗ trợ hãng, cài đặt, in thử và kiểm tra khi máy chưa nhận lệnh.",
+        "focus_keyword": "driver máy in Epson"
+      },
+      "approval": "pending",
+      "live_write_performed": false
+    },
+    {
+      "id": 10706,
+      "source_url": "https://thanhduc.vn/may-in-canon-623cdw-loi-e015-0000/",
+      "source_status": "publish",
+      "source_modified_gmt": "2024-07-25T17:00:55",
+      "source_rendered_sha256": "031a8638d016d38e140eb5aa00079d642a45a8aae92147ee4ce37937f35f38cd",
+      "original": "originals/10706.json",
+      "proposed_html": "proposed/10706.html",
+      "proposed_title": "Canon 623cdw lỗi E015-0000: cần kiểm tra gì?",
+      "seo": {
+        "plugin": "yoast",
+        "title": "Canon 623cdw lỗi E015-0000: cần kiểm tra gì?",
+        "description": "Canon 623cdw báo E015-0000: cách ghi nhận mã lỗi, kiểm tra ban đầu và thông tin cần gửi kỹ thuật viên. Giữ video từ bài gốc.",
+        "focus_keyword": "Canon 623cdw lỗi E015-0000"
+      },
+      "approval": "pending",
+      "live_write_performed": false
+    },
+    {
+      "id": 6999,
+      "source_url": "https://thanhduc.vn/hop-muc-may-in-brother-2701dw/",
+      "source_status": "publish",
+      "source_modified_gmt": "2020-09-09T16:55:21",
+      "source_rendered_sha256": "fea60ad3691a8f1570abcc5f630ffc061254bee3877a252a4a6cb2d582aa0462",
+      "original": "originals/6999.json",
+      "proposed_html": "proposed/6999.html",
+      "proposed_title": "Hộp mực Brother L2701DW: cách đối chiếu trước khi mua",
+      "seo": {
+        "plugin": "yoast",
+        "title": "Hộp mực Brother L2701DW: cách đối chiếu trước khi mua",
+        "description": "Chọn hộp mực Brother L2701DW bằng cách đối chiếu model và mã vật tư. Phân biệt hộp mực với cụm trống, liên hệ xác nhận giá và hàng.",
+        "focus_keyword": "hộp mực Brother L2701DW"
+      },
+      "approval": "pending",
+      "live_write_performed": false
+    },
+    {
+      "id": 10976,
+      "source_url": "https://thanhduc.vn/huong-dan-cai-dat-may-in-tem-nhan-hprt-sp460bt/",
+      "source_status": "publish",
+      "source_modified_gmt": "2025-04-15T05:05:01",
+      "source_rendered_sha256": "79db56e0748ecd15e3cae50bd5e1778f02736bcbe6df5fa5fa4eed1156bce6b9",
+      "original": "originals/10976.json",
+      "proposed_html": "proposed/10976.html",
+      "proposed_title": "Cài HPRT SP460BT qua USB trên Windows 11",
+      "seo": {
+        "plugin": "yoast",
+        "title": "Cài HPRT SP460BT qua USB trên Windows 11",
+        "description": "Chuẩn bị cài HPRT SP460BT qua USB trên Windows 11, chọn khổ tem, in thử và kiểm tra lỗi thường gặp; kèm video từ bài gốc.",
+        "focus_keyword": "cài HPRT SP460BT Windows 11"
+      },
+      "approval": "pending",
+      "live_write_performed": false
+    },
+    {
+      "id": 11773,
+      "source_url": "https://thanhduc.vn/co-nen-dung-may-in-wifi-cho-van-phong-khong/",
+      "source_status": "publish",
+      "source_modified_gmt": "2026-10-18T07:56:44",
+      "source_rendered_sha256": "32b772fc09763bbe69bde226e51a443ab462949abb3740ba2aca582f7640a48c",
+      "original": "originals/11773.json",
+      "proposed_html": "proposed/11773.html",
+      "proposed_title": "Máy in Wi-Fi cho văn phòng: khi nào nên chọn?",
+      "seo": {
+        "plugin": "yoast",
+        "title": "Máy in Wi-Fi cho văn phòng: khi nào nên chọn?",
+        "description": "So sánh Wi-Fi và LAN cho máy in văn phòng: ưu nhược điểm, điều kiện mạng, lưu ý cài đặt và cách chọn theo nhu cầu thực tế.",
+        "focus_keyword": "máy in Wi-Fi cho văn phòng"
+      },
+      "approval": "pending",
+      "live_write_performed": false
+    }
+  ]
+}
