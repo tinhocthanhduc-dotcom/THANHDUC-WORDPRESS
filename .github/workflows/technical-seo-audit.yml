@@ -8,7 +8,9 @@ on:
       - "scripts/technical-seo-audit.py"
       - "tests/test_technical_seo_audit.py"
       - "tests/heading-integrity.php"
+      - "tests/gallery-responsive-sizes.php"
       - "wp-content/plugins/thanhduc-tools/includes/html-integrity-v1748.php"
+      - "wp-content/plugins/thanhduc-tools/includes/single-product-v1742-smart-gallery.php"
 
 permissions:
   contents: read
@@ -23,6 +25,8 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Test heading output repairs
         run: php tests/heading-integrity.php
+      - name: Test gallery responsive sizes scope and preserved attributes
+        run: php tests/gallery-responsive-sizes.php
       - name: Inspect live canonical, robots, headings, JSON-LD and sitemap
         # Run after deployment on demand, avoiding a race with the FTP workflow.
         if: github.event_name == 'workflow_dispatch'
