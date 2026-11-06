@@ -160,6 +160,27 @@ add_filter('image_downsize', function ($downsize, $attachment_id, $size) {
     return $native ?: $downsize;
 }, 2, 3);
 
+/*
+ * Flatsome replaces native lazy loading after WordPress adds `auto` to sizes.
+ * Keep the explicit responsive fallback for this gallery's virtual size: auto
+ * without native lazy loading can make Chromium choose the full zoom source.
+ */
+function thanhduc_v1742_gallery_explicit_sizes($attr, $attachment, $size) {
+    if (is_admin() || !function_exists('is_product') || !is_product() ||
+        $size !== thanhduc_v1742_gallery_size_name() ||
+        !isset($attr['sizes']) || !is_string($attr['sizes'])) {
+        return $attr;
+    }
+
+    $sizes = preg_replace('/^\s*auto\s*,\s*/i', '', $attr['sizes'], 1);
+    if (is_string($sizes) && trim($sizes) !== '') {
+        $attr['sizes'] = $sizes;
+    }
+
+    return $attr;
+}
+add_filter('wp_get_attachment_image_attributes', 'thanhduc_v1742_gallery_explicit_sizes', 100, 3);
+
 /* Diagnostic classes only; no CSS is attached to these classes. */
 add_filter('body_class', function ($classes) {
     if (!function_exists('is_product') || !is_product() || !function_exists('wc_get_product')) {
