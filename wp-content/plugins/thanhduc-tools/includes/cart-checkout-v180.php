@@ -85,6 +85,28 @@ if (!function_exists('tdt_v180_support_panel')) {
     }
 }
 
+if (!function_exists('tdt_v180_shipping_quote_row')) {
+    function tdt_v180_shipping_quote_row() {
+        if (!function_exists('WC') || !WC()->cart) {
+            return;
+        }
+
+        foreach (WC()->cart->get_cart() as $item) {
+            $product = $item['data'] ?? null;
+            if ($product && is_callable([$product, 'needs_shipping']) && $product->needs_shipping()) {
+                echo '<tr class="tdt-shipping-quote"><th>Phí giao hàng</th>';
+                echo '<td data-title="Phí giao hàng"><strong>Báo riêng</strong>';
+                echo '<small>Tổng tiền chưa bao gồm phí giao hàng.</small></td></tr>';
+                return;
+            }
+        }
+    }
+}
+
+// Shipping is quoted separately; this is a disclosure, not a calculated fee.
+add_action('woocommerce_cart_totals_before_order_total', 'tdt_v180_shipping_quote_row');
+add_action('woocommerce_review_order_before_order_total', 'tdt_v180_shipping_quote_row');
+
 add_filter('body_class', function ($classes) {
     if (!tdt_v180_is_commerce_flow()) {
         return $classes;

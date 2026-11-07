@@ -557,6 +557,14 @@ body.tdt-order-received-v180 .tdt-order-received-support > span {
     }
 }
 
+.tdt-commerce-v180 .tdt-shipping-quote small {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 0.85em;
+    line-height: 1.45;
+}
+
 @media (max-width: 549px) {
     .tdt-commerce-intro__text {
         align-items: flex-start;
