@@ -9,8 +9,12 @@ on:
       - "tests/test_technical_seo_audit.py"
       - "tests/heading-integrity.php"
       - "tests/gallery-responsive-sizes.php"
+      - "tests/category-description-repairs.php"
+      - "tests/fixtures/category-260-stripped.html"
       - "wp-content/plugins/thanhduc-tools/includes/html-integrity-v1748.php"
       - "wp-content/plugins/thanhduc-tools/includes/single-product-v1742-smart-gallery.php"
+      - "wp-content/plugins/thanhduc-tools/includes/known-category-description-repairs.php"
+      - "wp-content/plugins/thanhduc-tools/includes/known-category-description-repairs.json"
 
 permissions:
   contents: read
@@ -27,6 +31,11 @@ jobs:
         run: php tests/heading-integrity.php
       - name: Test gallery responsive sizes scope and preserved attributes
         run: php tests/gallery-responsive-sizes.php
+      - name: Test guarded category rich-text repair with WordPress sanitizer
+        run: >-
+          docker run --rm --network none -v "$PWD:/src:ro"
+          wordpress@sha256:848b03bb7b4b160e3a670454e8e928e309c9aaeb1c2584e917f42ab5197662e2
+          php /src/tests/category-description-repairs.php
       - name: Inspect live canonical, robots, headings, JSON-LD and sitemap
         # Run after deployment on demand, avoiding a race with the FTP workflow.
         if: github.event_name == 'workflow_dispatch'

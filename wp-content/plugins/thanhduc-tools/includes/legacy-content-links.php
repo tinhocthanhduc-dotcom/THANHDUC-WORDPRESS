@@ -50,6 +50,11 @@ function thanhduc_tools_repair_legacy_content_links($content) {
 
 add_filter('the_content', 'thanhduc_tools_repair_legacy_content_links', 99);
 
+// Safe during FTP rollout: load the one-time repair only after its file arrives.
+if (is_file(__DIR__ . '/known-category-description-repairs.php')) {
+    require_once __DIR__ . '/known-category-description-repairs.php';
+}
+
 /** Exact replacement for the verified retired Epson L360 product permalink. */
 function thanhduc_tools_legacy_product_target($request_uri) {
     $parts = wp_parse_url($request_uri);
