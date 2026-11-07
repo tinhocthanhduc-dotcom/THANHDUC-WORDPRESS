@@ -417,6 +417,29 @@ body.single-post.tdt-single-post-v1836 #comments.comments-area:empty {
   display: none;
 }
 
+/* Give desktop articles a footprint closer to the site header and catalog. */
+@media (min-width: 1024px) {
+  body.single-post.tdt-single-post-v1836 #content > .row,
+  body.single-post.tdt-single-post-v1836 .blog-single > .row {
+    max-width: 1200px;
+  }
+
+  body.single-post.tdt-single-post-v1836 #content > .row > .col,
+  body.single-post.tdt-single-post-v1836 .blog-single > .row > .col {
+    max-width: 1140px;
+  }
+
+  body.single-post.tdt-single-post-v1836 .article-inner,
+  body.single-post.tdt-single-post-v1836 .entry-content.single-page {
+    max-width: none;
+  }
+
+  body.single-post.tdt-single-post-v1836 .entry-content.single-page {
+    font-size: 18px;
+    line-height: 1.8;
+  }
+}
+
 @media (max-width: 849px) {
   body.single-post.tdt-single-post-v1836 #content.blog-single,
   body.single-post.tdt-single-post-v1836 #content.blog-wrapper {
