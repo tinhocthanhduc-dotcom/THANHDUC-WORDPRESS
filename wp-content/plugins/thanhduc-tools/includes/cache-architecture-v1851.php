@@ -324,12 +324,19 @@ add_action('init', function () {
     update_option($option_key, $revision, false);
 }, 1);
 
-/* Conservative full purge: correctness wins over micro-invalidation. */
+/* Internal quote records do not change any public page or product inventory. */
+function tdt_v1851_purge_for_post($post_id, $post = null) {
+    $type = is_object($post) && isset($post->post_type) ? $post->post_type : get_post_type($post_id);
+    if ($type !== 'tdt_quote_request') {
+        tdt_v1851_purge_all();
+    }
+}
+foreach (['save_post', 'deleted_post', 'trashed_post', 'untrashed_post'] as $hook_name) {
+    add_action($hook_name, 'tdt_v1851_purge_for_post', 99, 2);
+}
+
+/* Conservative full purge for public content/catalog changes. */
 foreach ([
-    'save_post',
-    'deleted_post',
-    'trashed_post',
-    'untrashed_post',
     'created_term',
     'edited_term',
     'delete_term',
