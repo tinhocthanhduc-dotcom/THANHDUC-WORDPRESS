@@ -1,0 +1,60 @@
+/* Quote requests: isolated from WooCommerce cart, checkout and theme controls. */
+.tdt-quote-panel[hidden],.tdt-quote-dialog [hidden]{display:none!important}
+.tdt-quote-panel{margin:18px 0 12px}
+body.tdt-single-product .summary button.tdt-quote-trigger{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin:0;padding:12px 18px;border:1px solid #e5192b;border-radius:11px;background:#fff;color:#c91425;font-size:16px;font-weight:700;line-height:1.4;letter-spacing:0;text-transform:none;box-shadow:none}
+body.tdt-single-product .summary button.tdt-quote-trigger.is-primary{background:#e5192b;color:#fff}
+body.tdt-single-product .summary button.tdt-quote-trigger:hover{background:#fff3f5}
+body.tdt-single-product .summary button.tdt-quote-trigger.is-primary:hover{background:#bf1021}
+.tdt-quote-trigger svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.tdt-quote-panel>p{margin:8px 0 0;font-size:12px;line-height:1.6;color:#637184;text-align:center}
+dialog.tdt-quote-dialog{box-sizing:border-box;width:min(600px,calc(100% - 40px));max-width:none;max-height:calc(100dvh - 48px);margin:auto;padding:0;border:0;border-radius:22px;overflow:hidden;background:#fff;color:#172b43;box-shadow:0 24px 80px #10213736;font-family:Arial,"Noto Sans",sans-serif;font-size:15px;text-align:left}
+dialog.tdt-quote-dialog:not([open]){display:none}
+dialog.tdt-quote-dialog[open]{display:flex;flex-direction:column}
+.tdt-quote-dialog::backdrop{background:#12243899;backdrop-filter:blur(3px)}
+.tdt-quote-dialog *{box-sizing:border-box}
+.tdt-quote-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:26px 28px 20px;border-bottom:1px solid #dfe5ec;flex-shrink:0}
+.tdt-quote-head .tdt-quote-eyebrow{font-size:10px;font-weight:800;letter-spacing:1.8px;color:#e5192b;margin:0 0 8px}
+.tdt-quote-head h2{font-family:inherit;font-size:25px;line-height:1.2;font-weight:700;letter-spacing:-.6px;margin:0;color:#15324f;text-transform:none}
+.tdt-quote-head #tdt-quote-subtitle{font-size:13px;color:#637184;margin:8px 0 0;line-height:1.5}
+.tdt-quote-dialog button{font-family:inherit;cursor:pointer;text-transform:none;letter-spacing:0;box-shadow:none}
+.tdt-quote-dialog button:disabled{cursor:default;opacity:.5}
+.tdt-quote-dialog button:focus-visible,.tdt-quote-trigger:focus-visible{outline:3px solid #175cd3;outline-offset:3px}
+.tdt-quote-dialog button.tdt-quote-close{width:36px;min-width:36px;height:36px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f2f5f8;color:#596b80;font-size:26px;font-weight:400;line-height:1;flex-shrink:0}
+.tdt-quote-form,.tdt-quote-success{display:flex;flex-direction:column;min-height:0;margin:0}
+.tdt-quote-body{padding:22px 28px 24px;overflow:auto;overscroll-behavior:contain;min-height:0}
+.tdt-quote-product{display:flex;align-items:center;gap:13px;border:1px solid #dfe5ec;border-radius:11px;padding:10px 12px;margin-bottom:22px;background:#fafbfd}
+.tdt-quote-product img{width:58px;height:45px;object-fit:contain;border-radius:5px;background:#fff;flex-shrink:0}
+.tdt-quote-product span{display:block;font-size:11px;color:#637184;margin-bottom:4px}
+.tdt-quote-product strong{font-size:14px;color:#15324f;line-height:1.4}
+.tdt-quote-field{margin:0 0 18px;min-width:0}
+.tdt-quote-field label{display:block;font-size:13px;font-weight:700;color:#273c54;margin:0 0 8px;line-height:1.5;text-transform:none}
+.tdt-quote-field label>span{color:#e5192b}
+.tdt-quote-dialog .tdt-quote-field input{height:46px;min-height:0;border:1px solid #cfd8e3;border-radius:9px;background:#fff;color:#172b43;padding:0 12px;margin:0;width:100%;min-width:0;font-family:inherit;font-size:15px;box-shadow:none}
+.tdt-quote-dialog .tdt-quote-field input::placeholder{color:#8b97a6;font-size:14px}
+.tdt-quote-dialog .tdt-quote-field input:focus-visible{outline:3px solid #b8d3fa;outline-offset:1px;border-color:#175cd3}
+.tdt-quote-dialog .tdt-quote-field input[aria-invalid=true]{border-color:#e5192b;background:#fffafb}
+.tdt-quote-dialog .tdt-quote-help{font-size:11px;color:#637184;line-height:1.5;margin:6px 0 0}
+.tdt-quote-row{display:grid;grid-template-columns:125px 1fr;gap:18px}
+.tdt-quote-quantity{display:flex;height:46px;border:1px solid #cfd8e3;border-radius:9px;overflow:hidden;background:#fff}
+.tdt-quote-dialog .tdt-quote-quantity button{width:35px;min-width:35px;min-height:0;height:44px;margin:0;border:0;border-radius:0;background:#f7f9fc;color:#53677e;font-size:20px;font-weight:400;line-height:1;padding:0}
+.tdt-quote-dialog .tdt-quote-quantity input{padding:0;width:100%;text-align:center;border:0;border-radius:0;-moz-appearance:textfield}
+.tdt-quote-quantity input::-webkit-inner-spin-button,.tdt-quote-quantity input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.tdt-quote-quantity:focus-within{outline:3px solid #b8d3fa;outline-offset:1px;border-color:#175cd3}
+.tdt-quote-dialog .tdt-quote-quantity input:focus-visible{outline:0}
+.tdt-quote-error{font-size:12px;line-height:1.5;color:#bb1527;margin:6px 0 0}
+.tdt-quote-error:empty{display:none}
+.tdt-quote-shipping{background:#f2f6fb;color:#48617a;font-size:12px;line-height:1.5;padding:11px 13px;border-radius:9px;margin-top:20px}
+.tdt-quote-foot{padding:18px 28px 22px;border-top:1px solid #dfe5ec;background:#fff;flex-shrink:0}
+.tdt-quote-dialog button.tdt-quote-primary{min-height:50px;width:100%;margin:0;padding:12px 16px;border:0;border-radius:10px;background:#e5192b;color:#fff;font-size:15px;font-weight:700;line-height:1.5;text-align:center}
+.tdt-quote-dialog button.tdt-quote-primary:hover{background:#bf1021}
+.tdt-quote-foot>p{text-align:center;font-size:11px;line-height:1.5;color:#637184;margin:10px 0 0}
+.tdt-quote-notice{background:#fff5f5;border:1px solid #f6d3d7;border-radius:9px;padding:12px;margin-top:16px;color:#a31224;font-size:13px;line-height:1.5}
+.tdt-quote-notice p{margin:0}
+.tdt-quote-dialog #tdt-quote-retry{border:1px solid #d8a5ad;border-radius:6px;margin:8px 0 0;padding:6px 10px;min-height:36px;font-size:12px;background:#fff;color:#a31224}
+.tdt-quote-success-icon{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:#eaf7ef;color:#247a4b;border-radius:50%;font-size:24px;margin:0 0 16px}
+.tdt-quote-success h3{font-family:inherit;font-size:23px;line-height:1.3;color:#15324f;font-weight:700;margin:0 0 12px;text-transform:none}
+.tdt-quote-success-text{font-size:14px;line-height:1.65;color:#637184;margin:0 0 20px}
+.tdt-quote-reference{display:flex;justify-content:space-between;gap:16px;padding:15px;border:1px solid #dfe5ec;border-radius:9px;font-size:13px}
+.tdt-quote-reference strong{font-size:16px;color:#15324f}
+.tdt-quote-hp,.tdt-quote-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:600px){dialog.tdt-quote-dialog{width:100%;max-height:94dvh;margin:auto auto 0;border-radius:23px 23px 0 0}.tdt-quote-head{padding:22px 20px 17px}.tdt-quote-head h2{font-size:23px}.tdt-quote-head #tdt-quote-subtitle{font-size:12px}.tdt-quote-body{padding:18px 20px 20px}.tdt-quote-foot{padding:15px 20px max(18px,env(safe-area-inset-bottom))}.tdt-quote-product{margin-bottom:19px}.tdt-quote-row{grid-template-columns:112px 1fr;gap:12px}.tdt-quote-field label{font-size:12px}.tdt-quote-dialog .tdt-quote-field input{font-size:16px}.tdt-quote-dialog .tdt-quote-field input::placeholder{font-size:12px}.tdt-quote-dialog .tdt-quote-quantity button{width:30px;min-width:30px}.tdt-quote-shipping{font-size:11px}.tdt-quote-head .tdt-quote-eyebrow{font-size:9px}.tdt-quote-dialog button.tdt-quote-close{width:33px;min-width:33px;height:33px}}

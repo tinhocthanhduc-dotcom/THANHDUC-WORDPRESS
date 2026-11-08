@@ -33,6 +33,9 @@ $thanhduc_tools_modules = [
     // v1.8.0: cart / checkout UX and conversion baseline.
     'includes/cart-checkout-v180.php',
 
+    // Private product quote requests; independent from WooCommerce orders.
+    'includes/quote-requests.php',
+
     // v1.8.3.9: UI-only polish over the locked cart / checkout logic.
     'includes/cart-checkout-polish-v1839.php',
 
