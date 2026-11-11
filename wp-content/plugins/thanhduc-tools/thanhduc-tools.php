@@ -35,6 +35,8 @@ $thanhduc_tools_modules = [
 
     // Private product quote requests; independent from WooCommerce orders.
     'includes/quote-requests.php',
+    // Internal Zalo alerts: n8n on Z2 polls new quotes/orders with a private key.
+    'includes/internal-notify.php',
 
     // v1.8.3.9: UI-only polish over the locked cart / checkout logic.
     'includes/cart-checkout-polish-v1839.php',
