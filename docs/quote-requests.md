@@ -4,7 +4,7 @@ The store approved the quote-button design and requested production rollout. The
 
 ## Customer flow
 
-Four fields: model/cartridge (prefilled from SKU or product name, editable), quantity, delivery area and phone. A fresh signed product-scoped token is fetched when the dialog opens, so cached product HTML does not embed an expiring token. The responsive dialog validates inputs, keeps entered values on failure and shows a BG reference only after the server confirms storage. Quote requests do not create orders, reserve stock, change prices or calculate delivery. Delivery is quoted separately. There is no email, SMS or Zalo notification integration.
+Four fields: model/cartridge (prefilled from SKU or product name, editable), quantity, delivery area and phone. A fresh signed product-scoped token is fetched when the dialog opens, so cached product HTML does not embed an expiring token. The responsive dialog validates inputs, keeps entered values on failure and shows a BG reference only after the server confirms storage. Quote requests do not create orders, reserve stock, change prices or calculate delivery. Delivery is quoted separately. There is no email or SMS notification. Internal Zalo alerts come from n8n polling a private feed, see [internal-notify.md](internal-notify.md).
 
 ## Management
 

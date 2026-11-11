@@ -1,0 +1,296 @@
+{
+  "name": "Web Thành Đức - báo Zalo báo giá/đơn hàng mới",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "saveDataSuccessExecution": "none"
+  },
+  "pinData": {},
+  "nodes": [
+    {
+      "id": "5c1e9a40-7d2b-4b8e-9f10-2a6c0b110001",
+      "name": "15 phút một lần",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/15 * * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "5c1e9a40-7d2b-4b8e-9f10-2a6c0b110002",
+      "name": "Cấu hình",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5c1e9a40-7d2b-4b8e-9f10-2a6c0b110021",
+              "name": "web_url",
+              "value": "https://thanhduc.vn",
+              "type": "string"
+            },
+            {
+              "id": "5c1e9a40-7d2b-4b8e-9f10-2a6c0b110022",
+              "name": "khoa_web",
+              "value": "DAN_KHOA_O_WOOCOMMERCE_BAO_ZALO_N8N",
+              "type": "string"
+            },
+            {
+              "id": "5c1e9a40-7d2b-4b8e-9f10-2a6c0b110023",
+              "name": "zalo_token",
+              "value": "DIEN_TOKEN_BOT_ZALO",
+              "type": "string"
+            },
+            {
+              "id": "5c1e9a40-7d2b-4b8e-9f10-2a6c0b110024",
+              "name": "zalo_chat_ids",
+              "value": "MA_CHAT_1,MA_CHAT_2",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "5c1e9a40-7d2b-4b8e-9f10-2a6c0b110003",
+      "name": "Lấy tin mới",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.web_url }}/wp-json/thanhduc-tools/v1/bao-moi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-TD-Key",
+              "value": "={{ $json.khoa_web }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "5c1e9a40-7d2b-4b8e-9f10-2a6c0b110004",
+      "name": "Có tin mới không?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "5c1e9a40-7d2b-4b8e-9f10-2a6c0b110041",
+              "leftValue": "={{ $json.co_tin }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "5c1e9a40-7d2b-4b8e-9f10-2a6c0b110005",
+      "name": "Tách tin theo người nhận",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        -80
+      ],
+      "parameters": {
+        "jsCode": "const cfg = $('Cấu hình').first().json;\nconst ids = String(cfg.zalo_chat_ids || '').split(/[,\\s]+/).filter(Boolean);\nconst out = [];\nfor (const t of $('Lấy tin mới').first().json.tin || []) {\n  for (const id of ids) out.push({ json: { khoa: t.khoa, tin: t.tin, chat_id: id } });\n}\nreturn out;"
+      }
+    },
+    {
+      "id": "5c1e9a40-7d2b-4b8e-9f10-2a6c0b110006",
+      "name": "Nhắn Zalo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        -80
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://bot-api.zaloplatforms.com/bot' + $('Cấu hình').first().json.zalo_token + '/sendMessage' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chat_id: $json.chat_id, text: $json.tin }) }}",
+        "options": {
+          "timeout": 15000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1000
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "5c1e9a40-7d2b-4b8e-9f10-2a6c0b110007",
+      "name": "Gom khóa đã gửi",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        -80
+      ],
+      "parameters": {
+        "jsCode": "// Một tin coi là đã gửi khi ít nhất một người nhận được; lỗi hết thì lần sau gửi lại.\nconst src = $('Tách tin theo người nhận').all();\nconst ok = new Set();\n$input.all().forEach((r, i) => {\n  if (!r.json.error && r.json.ok !== false && src[i]) ok.add(src[i].json.khoa);\n});\nreturn ok.size ? [{ json: { khoa: [...ok] } }] : [];"
+      }
+    },
+    {
+      "id": "5c1e9a40-7d2b-4b8e-9f10-2a6c0b110008",
+      "name": "Báo web đã gửi",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        -80
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Cấu hình').first().json.web_url }}/wp-json/thanhduc-tools/v1/bao-moi/da-gui",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-TD-Key",
+              "value": "={{ $('Cấu hình').first().json.khoa_web }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ khoa: $json.khoa }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "15 phút một lần": {
+      "main": [
+        [
+          {
+            "node": "Cấu hình",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cấu hình": {
+      "main": [
+        [
+          {
+            "node": "Lấy tin mới",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy tin mới": {
+      "main": [
+        [
+          {
+            "node": "Có tin mới không?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Có tin mới không?": {
+      "main": [
+        [
+          {
+            "node": "Tách tin theo người nhận",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Tách tin theo người nhận": {
+      "main": [
+        [
+          {
+            "node": "Nhắn Zalo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nhắn Zalo": {
+      "main": [
+        [
+          {
+            "node": "Gom khóa đã gửi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gom khóa đã gửi": {
+      "main": [
+        [
+          {
+            "node": "Báo web đã gửi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
