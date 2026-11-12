@@ -471,3 +471,20 @@ jobs:
 
           print("Search v1.8.2: PASS")
           PY
+
+      - name: Conversion tracking status (GA4 tag + call/Zalo script)
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import re, time, urllib.request
+          url = "https://thanhduc.vn/?tdt_track_probe=%d" % int(time.time())
+          req = urllib.request.Request(url, headers={"User-Agent": "ThanhDuc-Track-Probe"})
+          body = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
+          ga = sorted(set(re.findall(r"\bG-[A-Z0-9]{6,12}\b", body)))
+          gtm = sorted(set(re.findall(r"\bGTM-[A-Z0-9]{4,10}\b", body)))
+          print("GA4 IDs on page:", ga or "NONE")
+          print("GTM containers:", gtm or "NONE")
+          print("Site Kit:", "YES" if "google-site-kit" in body or "Site Kit by Google" in body else "NO")
+          print("conversion-tracking.js:", "YES" if "conversion-tracking.js" in body else "NO")
+          print("tel: links:", len(re.findall(r'href="tel:', body, re.I)), "| zalo links:", len(re.findall(r'href="https?://(?:[a-z0-9-]+\.)*zalo\.me', body, re.I)))
+          PY

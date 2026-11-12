@@ -8,6 +8,8 @@ on:
       - "scripts/technical-seo-audit.py"
       - "tests/test_technical_seo_audit.py"
       - "tests/heading-integrity.php"
+      - "tests/conversion-tracking.js"
+      - "wp-content/plugins/thanhduc-tools/assets/js/conversion-tracking.js"
       - "tests/gallery-responsive-sizes.php"
       - "tests/category-description-repairs.php"
       - "tests/fixtures/category-260-stripped.html"
@@ -27,6 +29,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Test SEO parser and failure detection
         run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Test call/Zalo link detection
+        run: node tests/conversion-tracking.js
       - name: Test heading output repairs
         run: php tests/heading-integrity.php
       - name: Test gallery responsive sizes scope and preserved attributes
