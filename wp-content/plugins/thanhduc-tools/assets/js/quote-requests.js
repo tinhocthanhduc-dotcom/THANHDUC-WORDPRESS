@@ -75,6 +75,7 @@
                 document.getElementById('tdt-quote-title').textContent = 'Yêu cầu đã được tiếp nhận';
                 document.getElementById('tdt-quote-subtitle').textContent = 'Thành Đức đã lưu thông tin bạn gửi.';
                 status('Đã nhận yêu cầu ' + data.reference + '.');
+                try { document.dispatchEvent(new CustomEvent('tdt:quote-sent', {detail: {reference: data.reference, model: value.model}})); } catch (e) {}
                 if (dialog.open) document.getElementById('tdt-quote-success-title').focus();
             } catch (error) {
                 if (error.code === 'tdt_quote_token') { token = ''; expiresAt = 0; }
