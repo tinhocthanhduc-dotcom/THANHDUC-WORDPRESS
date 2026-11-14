@@ -200,3 +200,38 @@ ul.custom-horizontal-cats li.active-cat a {
     .tax-product_cat .term-description h2 { font-size: 21px; }
     .tax-product_cat .term-description h3 { font-size: 18px; }
 }
+
+/* 1.8.5.7: cỡ chữ mô tả danh mục bằng bài viết (single-post-v1836: 17px, dòng 1.78; H2 26px, H3 22px).
+   !important vì CSS khung danh mục cũ (product-category-framework-v160/v162) đặt 14px với độ ưu tiên cao hơn. */
+body.tax-product_cat .term-description,
+body.tax-product_cat .term-description p,
+body.tax-product_cat .term-description li {
+    font-size: 17px !important;
+    line-height: 1.78 !important;
+    color: #20242b;
+}
+
+body.tax-product_cat .term-description h2 { font-size: 26px !important; line-height: 1.35 !important; }
+body.tax-product_cat .term-description h3 { font-size: 22px !important; line-height: 1.35 !important; }
+body.tax-product_cat .term-description h4 { font-size: 19px !important; line-height: 1.35 !important; }
+
+@media (min-width: 1024px) {
+    body.tax-product_cat .term-description,
+    body.tax-product_cat .term-description p,
+    body.tax-product_cat .term-description li {
+        font-size: 18px !important;
+        line-height: 1.8 !important;
+    }
+}
+
+@media (max-width: 849px) {
+    body.tax-product_cat .term-description,
+    body.tax-product_cat .term-description p,
+    body.tax-product_cat .term-description li {
+        font-size: 16.5px !important;
+        line-height: 1.75 !important;
+    }
+
+    body.tax-product_cat .term-description h2 { font-size: 23px !important; }
+    body.tax-product_cat .term-description h3 { font-size: 20px !important; }
+}
