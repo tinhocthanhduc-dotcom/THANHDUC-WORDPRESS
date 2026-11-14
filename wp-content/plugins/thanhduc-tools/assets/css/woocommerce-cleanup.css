@@ -114,3 +114,89 @@ ul.custom-horizontal-cats li.active-cat a {
     color: #6c3483 !important;
     box-shadow: 0 3px 8px rgba(108, 52, 131, 0.1) !important;
 }
+
+/* 1.8.5.5: mô tả danh mục do app Dịch vụ SEO viết (tiêu đề phụ, danh sách, ảnh) hiển thị giống kiểu bài viết,
+   không bị theme đổi tiêu đề thành chữ IN HOA hay bỏ dấu đầu dòng. */
+.tax-product_cat .term-description {
+    color: #20242b;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.tax-product_cat .term-description p {
+    margin: 0 0 1em;
+}
+
+.tax-product_cat .term-description h2,
+.tax-product_cat .term-description h3,
+.tax-product_cat .term-description h4 {
+    margin: 1.6em 0 .6em;
+    padding: 0;
+    color: #111827 !important;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0;
+    text-transform: none !important;
+}
+
+.tax-product_cat .term-description h2 { font-size: 24px; }
+.tax-product_cat .term-description h3 { font-size: 20px; }
+.tax-product_cat .term-description h4 { font-size: 18px; }
+
+.tax-product_cat .term-description h2 *,
+.tax-product_cat .term-description h3 *,
+.tax-product_cat .term-description h4 * {
+    color: inherit !important;
+    text-transform: none !important;
+}
+
+.tax-product_cat .term-description ul,
+.tax-product_cat .term-description ol {
+    margin: 0 0 1.2em 1.4em !important;
+    padding: 0 !important;
+}
+
+.tax-product_cat .term-description ul { list-style: disc outside !important; }
+.tax-product_cat .term-description ol { list-style: decimal outside !important; }
+
+.tax-product_cat .term-description li {
+    display: list-item !important;
+    margin: 0 0 .4em !important;
+    padding: 0 !important;
+    list-style: inherit !important;
+}
+
+.tax-product_cat .term-description li::before {
+    content: none !important;
+}
+
+.tax-product_cat .term-description a {
+    color: #cf1f2c;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.tax-product_cat .term-description img {
+    display: block;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 20px auto !important;
+    border-radius: 12px;
+}
+
+.tax-product_cat .term-description figure {
+    margin: 22px auto;
+}
+
+.tax-product_cat .term-description figcaption {
+    color: #6b7280;
+    font-size: 14px;
+    text-align: center;
+}
+
+@media (max-width: 767px) {
+    .tax-product_cat .term-description { font-size: 15.5px; }
+    .tax-product_cat .term-description h2 { font-size: 21px; }
+    .tax-product_cat .term-description h3 { font-size: 18px; }
+}
