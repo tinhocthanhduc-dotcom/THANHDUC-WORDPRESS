@@ -18,3 +18,7 @@ php tests/app-term-description.php
 
 Sau khi cập nhật plugin: mở bài trong app, bấm Đăng lại lên web (hoặc Hoàn tác rồi duyệt lại) để ghi lại mô tả đủ
 định dạng.
+
+## Hiển thị (1.8.5.5)
+
+Theme đổi tiêu đề phụ trong mô tả danh mục thành chữ IN HOA và bỏ dấu đầu dòng của danh sách, nên trang thật khác bản xem trước trong app. `assets/css/woocommerce-cleanup.css` (tải trên mọi trang WooCommerce) thêm kiểu cho `.tax-product_cat .term-description`: tiêu đề chữ thường, đậm; danh sách có dấu chấm và thụt lề; link đỏ gạch chân; ảnh căn giữa, bo góc — giống kiểu bài viết (`single-post-v1836.css`).
