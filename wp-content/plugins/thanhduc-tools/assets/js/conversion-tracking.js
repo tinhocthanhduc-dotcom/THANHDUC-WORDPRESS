@@ -2,6 +2,9 @@
  * Đo khách liên hệ từ web: bấm gọi, bấm Zalo, gửi báo giá, đặt hàng.
  * Gửi sự kiện GA4 qua gtag nếu có, nếu không thì đẩy vào dataLayer (Google Tag Manager).
  * Không đọc hay gửi số điện thoại / thông tin cá nhân của khách.
+ *
+ * Link theo dõi chiến dịch (app Dịch vụ SEO, ?utm_source=...): ghi 5 tham số utm vào cookie tdt_utm 30 ngày
+ * (lần bấm sau cùng thắng) để đơn web / yêu cầu báo giá lưu lại nguồn. Chạy bằng JS vì trang có thể lấy từ cache.
  */
 (function () {
     'use strict';
@@ -11,6 +14,33 @@
         if (/^tel:/.test(h)) return 'bam_goi';
         if (/^zalo:/.test(h) || /^https?:\/\/(?:[a-z0-9-]+\.)*zalo\.me(?:[\/?#:]|$)/.test(h)) return 'bam_zalo';
         return null;
+    }
+
+    var UTM_KEYS = ['source', 'medium', 'campaign', 'content', 'term'];
+
+    function pickUtm(search) {
+        var out = {}, found = false;
+        String(search || '').replace(/^\?/, '').split('&').forEach(function (pair) {
+            var i = pair.indexOf('='), k = (i < 0 ? pair : pair.slice(0, i)).toLowerCase(), v = i < 0 ? '' : pair.slice(i + 1);
+            if (k.indexOf('utm_') !== 0) return;
+            k = k.slice(4);
+            if (UTM_KEYS.indexOf(k) < 0) return;
+            try { v = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) { return; }
+            v = v.trim().toLowerCase();
+            if (!/^[a-z0-9._-]{1,60}$/.test(v)) return;
+            out[k] = v; found = true;
+        });
+        return found && out.source ? out : null;
+    }
+
+    function saveUtm() {
+        var utm = pickUtm(window.location.search);
+        if (!utm) return;
+        utm.at = Math.floor(Date.now() / 1000);
+        var secure = window.location.protocol === 'https:' ? '; Secure' : '';
+        try {
+            document.cookie = 'tdt_utm=' + encodeURIComponent(JSON.stringify(utm)) + '; Max-Age=2592000; Path=/; SameSite=Lax' + secure;
+        } catch (e) {}
     }
 
     function send(name, params) {
@@ -56,11 +86,12 @@
     }
 
     if (typeof document !== 'undefined') {
+        saveUtm();
         document.addEventListener('click', onClick, true);
         document.addEventListener('tdt:quote-sent', function () { send('gui_bao_gia', {link_place: 'san_pham'}); });
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onOrderReceived, {once: true});
         else onOrderReceived();
     }
 
-    if (typeof module !== 'undefined' && module.exports) module.exports = {classify: classify};
+    if (typeof module !== 'undefined' && module.exports) module.exports = {classify: classify, pickUtm: pickUtm};
 })();

@@ -177,7 +177,7 @@ function tdt_quote_submit($request) {
                 '_tdt_quote_model' => $model, '_tdt_quote_quantity' => $quantity, '_tdt_quote_area' => $area,
                 '_tdt_quote_phone' => $phone, '_tdt_quote_source_url' => get_permalink($product_id),
                 '_tdt_quote_status' => 'new', '_tdt_quote_assignee' => 0, '_tdt_quote_notes' => '', '_tdt_quote_fingerprint' => $fingerprint,
-            ],
+            ] + (function_exists('tdt_utm_meta') ? tdt_utm_meta('_tdt_utm_') : []),
         ], true);
         if (is_wp_error($id) || !$id) { return tdt_quote_error('save', 'Chưa lưu được yêu cầu. Vui lòng thử lại hoặc gọi 0888 304 668.', 503); }
         return tdt_quote_received($id);
@@ -254,6 +254,10 @@ function tdt_quote_admin_box($post) {
     echo '<p><strong>Mã phiếu: ' . esc_html('BG-' . $post->ID) . '</strong> · Phí giao hàng báo riêng.</p><table class="form-table">';
     foreach (['product_name' => 'Sản phẩm đang xem', 'model' => 'Model / Mã mực khách cần', 'quantity' => 'Số lượng', 'area' => 'Khu vực giao hàng', 'phone' => 'Số điện thoại'] as $key => $label) {
         echo '<tr><th>' . esc_html($label) . '</th><td>' . esc_html((string) get_post_meta($post->ID, '_tdt_quote_' . $key, true)) . '</td></tr>';
+    }
+    if (function_exists('tdt_utm_label')) {
+        $utm = tdt_utm_label(function ($k) use ($post) { return get_post_meta($post->ID, $k, true); });
+        if ($utm !== '') { echo '<tr><th>Nguồn chiến dịch</th><td>' . esc_html($utm) . '</td></tr>'; }
     }
     $url = get_post_meta($post->ID, '_tdt_quote_source_url', true);
     if ($url) { echo '<tr><th>Trang sản phẩm</th><td><a href="' . esc_url($url) . '" target="_blank" rel="noopener">Xem sản phẩm</a></td></tr>'; }
