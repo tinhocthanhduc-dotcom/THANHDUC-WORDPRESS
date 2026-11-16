@@ -89,11 +89,11 @@ if (!function_exists('tdt_v1836_reading_minutes')) {
 
 if (!function_exists('tdt_v1836_meta_html')) {
     function tdt_v1836_meta_html($post_id) {
-        $published = get_the_date('d/m/Y', $post_id);
+        $updated   = get_the_modified_date('d/m/Y', $post_id);
         $minutes   = tdt_v1836_reading_minutes($post_id);
 
         return '<div class="tdt-post-meta" aria-label="Thông tin bài viết">'
-            . '<span class="tdt-post-meta__date">Cập nhật ' . esc_html($published) . '</span>'
+            . '<span class="tdt-post-meta__date">Cập nhật ' . esc_html($updated) . '</span>'
             . '<span class="tdt-post-meta__dot" aria-hidden="true">•</span>'
             . '<span class="tdt-post-meta__read">Khoảng ' . esc_html((string) $minutes) . ' phút đọc</span>'
             . '</div>';
