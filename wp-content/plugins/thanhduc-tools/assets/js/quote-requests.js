@@ -27,26 +27,31 @@
         function ensureToken(force) {
             if (!force && token && Date.now() < expiresAt) return Promise.resolve(token);
             if (tokenPromise) return tokenPromise;
-            tokenPromise = fetchJSON(config.tokenUrl + '?product_id=' + encodeURIComponent(config.productId)).then(function (data) {
+            tokenPromise = fetchJSON(config.tokenUrl + (config.landingId ? '?landing_id=' + encodeURIComponent(config.landingId) : '?product_id=' + encodeURIComponent(config.productId))).then(function (data) {
                 if (typeof data.token !== 'string' || !data.token) throw new Error('Chưa mở được biểu mẫu. Vui lòng thử lại.');
                 token = data.token; expiresAt = Date.now() + (Number(data.expires_in) || 1800) * 1000 - 10000;
                 return token;
             }).finally(function () { tokenPromise = null; busy(); });
             busy(); return tokenPromise;
         }
-        trigger.addEventListener('click', function () {
+        var opener = trigger;
+        function openDialog(event) {
+            if (event && event.currentTarget) opener = event.currentTarget;
             if (dialog.open) return;
             if (!opened) { var cartQty = document.querySelector('form.cart input.qty'); if (cartQty && Number.isInteger(Number(cartQty.value)) && Number(cartQty.value) >= 1 && Number(cartQty.value) <= 9999) fields.quantity.value = cartQty.value; opened = true; }
             previousOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden'; dialog.showModal();
             if (received) { document.getElementById('tdt-quote-success-title').focus(); return; }
             stepper(); fields.model.focus();
             ensureToken(false).then(function () { showNotice('', false); }).catch(function () { showNotice('Chưa kết nối được biểu mẫu. Bạn có thể thử lại hoặc gọi 0888 304 668.', true); });
-        });
+        }
+        // Trang chiến dịch có nhiều nút data-tdt-quote-open; trang sản phẩm có nút #tdt-quote-open.
+        if (trigger) trigger.addEventListener('click', openDialog);
+        Array.prototype.forEach.call(document.querySelectorAll('[data-tdt-quote-open]'), function (el) { el.addEventListener('click', openDialog); });
         retry.addEventListener('click', function () { showNotice('', false); ensureToken(true).catch(function () { showNotice('Chưa kết nối được biểu mẫu. Vui lòng thử lại sau hoặc gọi 0888 304 668.', true); }); });
-        function close() { if (!dialog.open) return; dialog.close(); document.body.style.overflow = previousOverflow; trigger.focus(); }
+        function close() { if (!dialog.open) return; dialog.close(); document.body.style.overflow = previousOverflow; if (opener) opener.focus(); }
         document.getElementById('tdt-quote-close').addEventListener('click', close); document.getElementById('tdt-quote-done').addEventListener('click', close);
         dialog.addEventListener('cancel', function (event) { event.preventDefault(); close(); });
-        dialog.addEventListener('close', function () { if (!dialog.open) { document.body.style.overflow = previousOverflow; trigger.focus(); } });
+        dialog.addEventListener('close', function () { if (!dialog.open) { document.body.style.overflow = previousOverflow; if (opener) opener.focus(); } });
         dialog.addEventListener('click', function (event) { if (event.target === dialog) { var r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) close(); } });
         dialog.addEventListener('keydown', function (event) {
             if (event.key !== 'Tab') return;
@@ -60,7 +65,7 @@
         form.addEventListener('submit', async function (event) {
             event.preventDefault(); if (submitting || received) return;
             var phone = fields.phone.value.trim().replace(/[\s.()\-]/g, ''); if (/^84\d{9,10}$/.test(phone)) phone = '+' + phone;
-            var value = {product_id: config.productId, model: fields.model.value.trim(), quantity: Number(fields.quantity.value), area: fields.area.value.trim(), phone: phone, website: document.getElementById('tdt-quote-website').value};
+            var value = {product_id: config.landingId ? 0 : config.productId, landing_id: config.landingId || '', model: fields.model.value.trim(), quantity: Number(fields.quantity.value), area: fields.area.value.trim(), phone: phone, website: document.getElementById('tdt-quote-website').value};
             var errors = {model: value.model.length >= 2 ? '' : 'Nhập model máy hoặc mã mực bạn cần.', quantity: Number.isInteger(value.quantity) && value.quantity >= 1 && value.quantity <= 9999 ? '' : 'Nhập số lượng từ 1 đến 9.999.', area: value.area.length >= 3 ? '' : 'Nhập khu vực giao hàng để được báo phí.', phone: /^(?:0[35789]\d{8}|02\d{9}|\+84[35789]\d{8}|\+842\d{9})$/.test(phone) ? '' : 'Kiểm tra lại số điện thoại nhận báo giá.'};
             var first;
             Object.keys(errors).forEach(function (key) { fieldError(key, errors[key]); if (errors[key] && !first) first = fields[key]; });

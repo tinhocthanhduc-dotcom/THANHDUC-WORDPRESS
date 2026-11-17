@@ -89,6 +89,15 @@ function tdt_quote_product($id) {
     return wc_get_product((int) $id);
 }
 
+/** Trang chiến dịch đang đăng (campaign-landing.php) nhận báo giá thay cho sản phẩm. Trả [WP_Post, dữ liệu] hoặc false. */
+function tdt_quote_landing($id) {
+    if (!is_numeric($id) || (string) (int) $id !== (string) $id || (int) $id < 1 || !function_exists('tdt_lp_get')) { return false; }
+    $post = get_post((int) $id);
+    if (!$post || $post->post_type !== 'page' || $post->post_status !== 'publish' || $post->post_password !== '') { return false; }
+    $data = tdt_lp_get($post->ID);
+    return $data ? [$post, $data] : false;
+}
+
 function tdt_quote_sign_token($product_id) {
     $payload = $product_id . '|' . time() . '|' . wp_generate_password(32, false, false);
     return base64_encode($payload) . '.' . hash_hmac('sha256', $payload, wp_salt('nonce'));
@@ -140,10 +149,18 @@ function tdt_quote_received($id, $status = 201) {
 function tdt_quote_submit($request) {
     $data = $request->get_json_params();
     if (!is_array($data) || strlen($request->get_body()) > 4096) { return tdt_quote_error('body', 'Thông tin yêu cầu chưa hợp lệ.'); }
-    $product_id = $data['product_id'] ?? '';
-    $product = tdt_quote_product($product_id);
-    if (!$product) { return tdt_quote_error('product', 'Sản phẩm không còn sẵn sàng nhận báo giá.', 404); }
-    $product_id = (int) $product_id;
+    $landing = null;
+    if (isset($data['landing_id']) && $data['landing_id'] !== '' && empty($data['product_id'])) {
+        $landing = tdt_quote_landing($data['landing_id']);
+        if (!$landing) { return tdt_quote_error('product', 'Chương trình không còn nhận yêu cầu báo giá.', 404); }
+        $product = null;
+        $product_id = (int) $landing[0]->ID;  // token ký theo ID trang; ID trang và sản phẩm không trùng nhau
+    } else {
+        $product_id = $data['product_id'] ?? '';
+        $product = tdt_quote_product($product_id);
+        if (!$product) { return tdt_quote_error('product', 'Sản phẩm không còn sẵn sàng nhận báo giá.', 404); }
+        $product_id = (int) $product_id;
+    }
     if (!tdt_quote_valid_token($data['token'] ?? '', $product_id)) { return tdt_quote_error('token', 'Phiên biểu mẫu đã hết hạn. Vui lòng mở lại để gửi yêu cầu.', 403); }
     if (!empty($data['website'])) { return tdt_quote_error('validation', 'Thông tin yêu cầu chưa hợp lệ.'); }
     foreach (['model' => 160, 'area' => 140, 'phone' => 24] as $key => $max) {
@@ -169,15 +186,23 @@ function tdt_quote_submit($request) {
         if ($existing) { return tdt_quote_received($existing, 200); }
         $address = sanitize_text_field($_SERVER['REMOTE_ADDR'] ?? 'unknown');
         if (!tdt_quote_rate_limit('phone', $phone, 5) || !tdt_quote_rate_limit('source', $address, 30)) { return tdt_quote_error('rate', 'Bạn đã gửi nhiều yêu cầu liên tiếp. Vui lòng thử lại sau hoặc gọi 0888 304 668.', 429); }
+        $utm_meta = function_exists('tdt_utm_meta') ? tdt_utm_meta('_tdt_utm_') : [];
+        if ($landing) {
+            // Gửi từ trang chiến dịch: luôn mang mã của trang; không có cookie nguồn thì ghi web / landing.
+            $utm_meta['_tdt_ma_chien_dich'] = $landing[1]['ma'];
+            if (empty($utm_meta['_tdt_utm_source'])) { $utm_meta += ['_tdt_utm_source' => 'web', '_tdt_utm_medium' => 'landing']; }
+            $utm_meta['_tdt_lp_trang'] = $product_id;
+        }
         $id = wp_insert_post([
             'post_type' => 'tdt_quote_request', 'post_status' => 'private', 'post_title' => 'Yêu cầu: ' . $model,
             'post_content' => '', 'comment_status' => 'closed', 'ping_status' => 'closed',
             'meta_input' => [
-                '_tdt_quote_product_id' => $product_id, '_tdt_quote_product_name' => wp_strip_all_tags($product->get_name()),
+                '_tdt_quote_product_id' => $landing ? 0 : $product_id,
+                '_tdt_quote_product_name' => $landing ? 'Trang chiến dịch: ' . wp_strip_all_tags(get_the_title($landing[0])) : wp_strip_all_tags($product->get_name()),
                 '_tdt_quote_model' => $model, '_tdt_quote_quantity' => $quantity, '_tdt_quote_area' => $area,
                 '_tdt_quote_phone' => $phone, '_tdt_quote_source_url' => get_permalink($product_id),
                 '_tdt_quote_status' => 'new', '_tdt_quote_assignee' => 0, '_tdt_quote_notes' => '', '_tdt_quote_fingerprint' => $fingerprint,
-            ] + (function_exists('tdt_utm_meta') ? tdt_utm_meta('_tdt_utm_') : []),
+            ] + $utm_meta,
         ], true);
         if (is_wp_error($id) || !$id) { return tdt_quote_error('save', 'Chưa lưu được yêu cầu. Vui lòng thử lại hoặc gọi 0888 304 668.', 503); }
         return tdt_quote_received($id);
@@ -188,6 +213,11 @@ add_action('rest_api_init', function () {
     register_rest_route('thanhduc-tools/v1', '/quote-token', [
         'methods' => 'GET', 'permission_callback' => 'tdt_quote_same_origin',
         'callback' => function ($request) {
+            $landing = $request->get_param('landing_id');
+            if ($landing !== null && $landing !== '') {
+                if (!tdt_quote_landing($landing)) { return tdt_quote_error('product', 'Chương trình không còn nhận yêu cầu báo giá.', 404); }
+                return new WP_REST_Response(['token' => tdt_quote_sign_token((int) $landing), 'expires_in' => 1800]);
+            }
             $id = $request->get_param('product_id');
             if (!tdt_quote_product($id)) { return tdt_quote_error('product', 'Sản phẩm không còn sẵn sàng nhận báo giá.', 404); }
             return new WP_REST_Response(['token' => tdt_quote_sign_token((int) $id), 'expires_in' => 1800]);
@@ -205,15 +235,20 @@ add_filter('rest_post_dispatch', function ($response, $server, $request) {
     return $response;
 }, 10, 3);
 
+function tdt_quote_landing_page() {
+    return function_exists('tdt_lp_current') && tdt_lp_current() ? (int) get_queried_object_id() : 0;
+}
+
 add_action('wp_enqueue_scripts', function () {
-    if (!function_exists('is_product') || !is_product() || post_password_required()) { return; }
+    $landing = tdt_quote_landing_page();
+    if (!$landing && (!function_exists('is_product') || !is_product() || post_password_required())) { return; }
     foreach (['css' => 'style', 'js' => 'script'] as $ext => $kind) {
         $rel = 'assets/' . $ext . '/quote-requests.' . $ext;
         if ($kind === 'style') { wp_enqueue_style('tdt-quote-requests', THANHDUC_TOOLS_URL . $rel, [], (string) filemtime(THANHDUC_TOOLS_DIR . $rel)); }
         else { wp_enqueue_script('tdt-quote-requests', THANHDUC_TOOLS_URL . $rel, [], (string) filemtime(THANHDUC_TOOLS_DIR . $rel), true); }
     }
     wp_add_inline_script('tdt-quote-requests', 'window.tdtQuoteConfig=' . wp_json_encode([
-        'productId' => get_queried_object_id(), 'tokenUrl' => rest_url('thanhduc-tools/v1/quote-token'), 'submitUrl' => rest_url('thanhduc-tools/v1/quote-requests'),
+        ($landing ? 'landingId' : 'productId') => get_queried_object_id(), 'tokenUrl' => rest_url('thanhduc-tools/v1/quote-token'), 'submitUrl' => rest_url('thanhduc-tools/v1/quote-requests'),
     ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . ';', 'before');
 }, 360);
 
@@ -228,6 +263,15 @@ add_action('woocommerce_single_product_summary', function () {
 }, 34);
 
 add_action('wp_footer', function () {
+    $landing = tdt_quote_landing_page();
+    if ($landing) {
+        $data = tdt_lp_current();
+        $tdt_quote_context = ['name' => $data['tieu_de'] !== '' ? $data['tieu_de'] : wp_strip_all_tags(get_the_title($landing)),
+            'image' => (string) get_the_post_thumbnail_url($landing, 'thumbnail')];
+        echo '<div id="tdt-quote-panel" hidden></div>';
+        require __DIR__ . '/quote-request-form.php';
+        return;
+    }
     if (!function_exists('is_product') || !is_product() || post_password_required()) { return; }
     $product = wc_get_product(get_queried_object_id());
     if (!$product) { return; }
