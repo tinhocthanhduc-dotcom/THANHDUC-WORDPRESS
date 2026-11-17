@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Thanh Duc Tools
  * Description: Custom functions and compatibility fixes for thanhduc.vn
- * Version: 1.8.5.8
+ * Version: 1.8.6.0
  * Author: Thanh Duc
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('THANHDUC_TOOLS_VERSION', '1.8.5.8');
+define('THANHDUC_TOOLS_VERSION', '1.8.6.0');
 define('THANHDUC_TOOLS_FILE', __FILE__);
 define('THANHDUC_TOOLS_DIR', plugin_dir_path(__FILE__));
 define('THANHDUC_TOOLS_URL', plugin_dir_url(__FILE__));
@@ -41,6 +41,8 @@ $thanhduc_tools_modules = [
     'includes/conversion-tracking.php',
     // Growth OS: lưu nguồn chiến dịch (utm từ link theo dõi) vào đơn web và yêu cầu báo giá.
     'includes/campaign-utm.php',
+    // Growth OS: trang chiến dịch (landing page) gắn mã chiến dịch, 4 nút liên hệ, mặc định noindex.
+    'includes/campaign-landing.php',
     // App Dịch vụ SEO ghi mô tả Google + từ khóa chính vào Yoast (REST meta, cần quyền sửa bài).
     'includes/app-seo-meta.php',
     // App Dịch vụ SEO thay mô tả danh mục sản phẩm: giữ tiêu đề phụ, danh sách, ảnh (chỉ trong request REST đó).

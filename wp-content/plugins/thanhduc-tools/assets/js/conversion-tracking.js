@@ -33,8 +33,36 @@
         return found && out.source ? out : null;
     }
 
+    // Trang chiến dịch (campaign-landing.php) có <meta name="tdt-campaign" content="c-2611-136x">.
+    function pageCampaign() {
+        try {
+            var m = document.querySelector('meta[name="tdt-campaign"]');
+            var v = m ? String(m.getAttribute('content') || '').trim().toLowerCase() : '';
+            return /^c-\d{4}-[a-z0-9]{2,12}$/.test(v) ? v : '';
+        } catch (e) { return ''; }
+    }
+
+    function readCookie() {
+        try {
+            var hit = ('; ' + document.cookie).split('; tdt_utm=')[1];
+            if (!hit) return null;
+            var data = JSON.parse(decodeURIComponent(hit.split(';')[0]));
+            return data && typeof data === 'object' ? data : null;
+        } catch (e) { return null; }
+    }
+
+    /*
+     * Khách vào thẳng trang chiến dịch (không có utm trên link): ghi nguồn web / landing + mã chiến dịch của trang.
+     * Đã có cookie cùng chiến dịch (vd. từ link Facebook) thì giữ nguyên để không mất nguồn thật.
+     */
+    function landingUtm(existing, campaign) {
+        if (!campaign) return null;
+        if (existing && existing.campaign === campaign && existing.source) return null;
+        return {source: 'web', medium: 'landing', campaign: campaign};
+    }
+
     function saveUtm() {
-        var utm = pickUtm(window.location.search);
+        var utm = pickUtm(window.location.search) || landingUtm(readCookie(), pageCampaign());
         if (!utm) return;
         utm.at = Math.floor(Date.now() / 1000);
         var secure = window.location.protocol === 'https:' ? '; Secure' : '';
@@ -46,6 +74,9 @@
     function send(name, params) {
         var data = {link_place: '', page_path: ''};
         try { data.page_path = window.location.pathname; } catch (e) {}
+        var code = pageCampaign();
+        if (!code) { var c = readCookie(); code = c && typeof c.campaign === 'string' && /^[a-z0-9._-]{1,60}$/.test(c.campaign) ? c.campaign : ''; }
+        if (code) data.ma_chien_dich = code.toUpperCase();
         params = params || {};
         Object.keys(params).forEach(function (k) { data[k] = params[k]; });
         try {
@@ -63,6 +94,8 @@
         if (!link.closest) return 'khac';
         if (link.closest('header, #header, .header-wrapper')) return 'dau_trang';
         if (link.closest('footer, #footer, .footer-wrapper')) return 'chan_trang';
+        if (link.closest('.tdt-lp-bar')) return 'landing_thanh_duoi';
+        if (link.closest('.tdt-lp')) return 'landing';
         if (link.closest('.product, .single-product, .tdt-quote-dialog')) return 'san_pham';
         if (link.closest('article, .entry-content')) return 'bai_viet';
         if (link.closest('[class*="float"], [class*="sticky"], [class*="fixed"], [id*="float"]')) return 'nut_noi';
@@ -88,10 +121,10 @@
     if (typeof document !== 'undefined') {
         saveUtm();
         document.addEventListener('click', onClick, true);
-        document.addEventListener('tdt:quote-sent', function () { send('gui_bao_gia', {link_place: 'san_pham'}); });
+        document.addEventListener('tdt:quote-sent', function () { send('gui_bao_gia', {link_place: pageCampaign() ? 'landing' : 'san_pham'}); });
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onOrderReceived, {once: true});
         else onOrderReceived();
     }
 
-    if (typeof module !== 'undefined' && module.exports) module.exports = {classify: classify, pickUtm: pickUtm};
+    if (typeof module !== 'undefined' && module.exports) module.exports = {classify: classify, pickUtm: pickUtm, landingUtm: landingUtm};
 })();

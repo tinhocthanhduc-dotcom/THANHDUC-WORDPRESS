@@ -9,6 +9,12 @@ on:
       - "tests/test_technical_seo_audit.py"
       - "tests/heading-integrity.php"
       - "tests/conversion-tracking.js"
+      - "tests/campaign-utm.php"
+      - "tests/campaign-landing.php"
+      - "wp-content/plugins/thanhduc-tools/includes/campaign-utm.php"
+      - "wp-content/plugins/thanhduc-tools/includes/campaign-landing.php"
+      - "wp-content/plugins/thanhduc-tools/includes/quote-requests.php"
+      - "wp-content/plugins/thanhduc-tools/assets/js/quote-requests.js"
       - "wp-content/plugins/thanhduc-tools/assets/js/conversion-tracking.js"
       - "tests/gallery-responsive-sizes.php"
       - "tests/category-description-repairs.php"
@@ -30,7 +36,12 @@ jobs:
       - name: Test SEO parser and failure detection
         run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Test call/Zalo link detection
-        run: node tests/conversion-tracking.js
+        run: node tests/conversion-tracking.js && node --check wp-content/plugins/thanhduc-tools/assets/js/quote-requests.js
+      - name: Test campaign source and landing page data
+        run: |
+          for f in wp-content/plugins/thanhduc-tools/includes/campaign-landing.php wp-content/plugins/thanhduc-tools/includes/quote-requests.php wp-content/plugins/thanhduc-tools/includes/quote-request-form.php; do php -l "$f"; done
+          php tests/campaign-utm.php
+          php tests/campaign-landing.php
       - name: Test heading output repairs
         run: php tests/heading-integrity.php
       - name: Test gallery responsive sizes scope and preserved attributes

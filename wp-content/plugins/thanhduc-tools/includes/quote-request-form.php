@@ -1,9 +1,18 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
-$name = wp_strip_all_tags($product->get_name());
-$model = $product->get_sku() ?: $name;
-$model = function_exists('mb_substr') ? mb_substr($model, 0, 160, 'UTF-8') : substr($model, 0, 160);
-$image = wp_get_attachment_image_url($product->get_image_id(), 'thumbnail');
+// Trang sản phẩm: $product. Trang chiến dịch: $tdt_quote_context = ['name' => tiêu đề, 'image' => url hoặc ''].
+if (!empty($tdt_quote_context)) {
+    $name = (string) $tdt_quote_context['name'];
+    $model = '';
+    $image = (string) ($tdt_quote_context['image'] ?? '');
+    $source_label = 'Chương trình';
+} else {
+    $name = wp_strip_all_tags($product->get_name());
+    $model = $product->get_sku() ?: $name;
+    $model = function_exists('mb_substr') ? mb_substr($model, 0, 160, 'UTF-8') : substr($model, 0, 160);
+    $image = wp_get_attachment_image_url($product->get_image_id(), 'thumbnail');
+    $source_label = 'Sản phẩm đang xem';
+}
 ?>
 <dialog id="tdt-quote-dialog" class="tdt-quote-dialog" aria-labelledby="tdt-quote-title" aria-describedby="tdt-quote-subtitle">
     <header class="tdt-quote-head">
@@ -14,7 +23,7 @@ $image = wp_get_attachment_image_url($product->get_image_id(), 'thumbnail');
         <div class="tdt-quote-body">
             <div class="tdt-quote-product">
                 <?php if ($image) : ?><img src="<?php echo esc_url($image); ?>" alt="" width="58" height="45"><?php endif; ?>
-                <div><span>Sản phẩm đang xem</span><strong><?php echo esc_html($name); ?></strong></div>
+                <div><span><?php echo esc_html($source_label); ?></span><strong><?php echo esc_html($name); ?></strong></div>
             </div>
             <div class="tdt-quote-field"><label for="tdt-quote-model">Model máy / mã mực <span aria-hidden="true">*</span></label><input id="tdt-quote-model" name="model" type="text" maxlength="160" value="<?php echo esc_attr($model); ?>" required aria-describedby="tdt-quote-model-help tdt-quote-model-error"><p class="tdt-quote-help" id="tdt-quote-model-help">Bạn có thể sửa thành model máy nếu chưa biết mã mực.</p><p class="tdt-quote-error" id="tdt-quote-model-error"></p></div>
             <div class="tdt-quote-row">
