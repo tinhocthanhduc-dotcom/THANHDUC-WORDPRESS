@@ -18,8 +18,9 @@ body.tdt-lp-page .page-wrapper { padding: 0 0 48px; }
 body.tdt-lp-page .page-wrapper > .row { display: block; max-width: 1180px; margin: 0 auto; }
 body.tdt-lp-page #content.col,
 body.tdt-lp-page #content.large-9,
-body.tdt-lp-page #content.large-8 { width: 100%; max-width: 100%; flex-basis: 100%; border: 0; padding: 0 16px; }
+body.tdt-lp-page #content.large-8 { width: 100%; max-width: 100%; flex-basis: 100%; border: 0; padding: 0 16px; box-sizing: border-box; }
 
+.tdt-lp, .tdt-lp *, .tdt-lp *::before, .tdt-lp *::after { box-sizing: border-box; }
 .tdt-lp { color: var(--tdt-lp-ink); font-size: 16px; line-height: 1.6; }
 .tdt-lp h1, .tdt-lp h2, .tdt-lp h3 { color: inherit; letter-spacing: 0; text-transform: none; }
 .tdt-lp svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -97,6 +98,8 @@ body.tdt-lp-page #content.large-8 { width: 100%; max-width: 100%; flex-basis: 10
   .tdt-lp-hero__inner { padding: 26px 18px; }
   .tdt-lp-lead { font-size: 16px; }
   .tdt-lp-cta--hero .tdt-lp-btn, .tdt-lp-cta--final .tdt-lp-btn { flex: 1 1 calc(50% - 10px); padding: 0 10px; font-size: 15px; }
+  .tdt-lp-cta--hero .tdt-lp-btn--goi, .tdt-lp-cta--final .tdt-lp-btn--goi { flex-basis: 100%; }
+  .tdt-lp-btn span { white-space: nowrap; }
   .tdt-lp-section, .tdt-lp-final { padding: 20px 16px; }
   .tdt-lp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .tdt-lp-card { padding: 10px; }
