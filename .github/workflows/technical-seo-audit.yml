@@ -11,6 +11,8 @@ on:
       - "tests/conversion-tracking.js"
       - "tests/campaign-utm.php"
       - "tests/campaign-landing.php"
+      - "tests/app-redirects.php"
+      - "wp-content/plugins/thanhduc-tools/includes/app-redirects.php"
       - "wp-content/plugins/thanhduc-tools/includes/campaign-utm.php"
       - "wp-content/plugins/thanhduc-tools/includes/campaign-landing.php"
       - "wp-content/plugins/thanhduc-tools/includes/quote-requests.php"
@@ -42,6 +44,8 @@ jobs:
           for f in wp-content/plugins/thanhduc-tools/includes/campaign-landing.php wp-content/plugins/thanhduc-tools/includes/quote-requests.php wp-content/plugins/thanhduc-tools/includes/quote-request-form.php; do php -l "$f"; done
           php tests/campaign-utm.php
           php tests/campaign-landing.php
+          php -l wp-content/plugins/thanhduc-tools/includes/app-redirects.php
+          php tests/app-redirects.php
       - name: Test heading output repairs
         run: php tests/heading-integrity.php
       - name: Test gallery responsive sizes scope and preserved attributes
