@@ -93,9 +93,12 @@
           ]
         },
         "options": {
-          "timeout": 30000
+          "timeout": 60000
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
     },
     {
       "id": "5c1e9a40-7d2b-4b8e-9f10-2a6c0b110004",
