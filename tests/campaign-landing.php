@@ -66,4 +66,17 @@ $plain = tdt_lp_render(null, ['ma' => 'C-2611-AB', 'ref' => '', 'tieu_de' => '',
     'hoi_dap' => [], 'ket_thuc' => '2026-11-01', 'index' => false], '', []);
 ok(strpos($plain, 'Đặt hàng') === false && strpos($plain, 'tdt-lp-ref') === false, 'không sản phẩm thì không nút Đặt hàng, không mã giới thiệu');
 ok(strpos($plain, 'Nạp mực tận nơi Bình Tân') !== false && strpos($plain, 'đã kết thúc') !== false, 'tiêu đề trang + báo kết thúc');
+// Mẫu mới (26/11): tiêu đề xuống dòng sau "/", lợi ích tách ý chính, 1 sản phẩm = thẻ ngang + ảnh lớn ở đầu trang.
+ok(tdt_lp_title_html('L1310/L1350 & co') === 'L1310/<wbr>L1350 &amp; co', 'tiêu đề cho xuống dòng sau /');
+ok(tdt_lp_benefit_split('Giao tận nơi, thợ có mặt trong ngày') === ['Giao tận nơi', 'Thợ có mặt trong ngày'], 'tách lợi ích ở dấu phẩy');
+ok(tdt_lp_benefit_split('Xuất hóa đơn VAT cho công ty') === ['Xuất hóa đơn VAT cho công ty', ''], 'không dấu phẩy giữ nguyên');
+ok(tdt_lp_benefit_icon('Xuất hóa đơn VAT cho công ty', 0) === 'hoa_don' && tdt_lp_benefit_icon('Hỗ trợ thay và kiểm tra máy in', 0) === 'sua', 'icon theo chữ');
+ok(tdt_lp_benefit_icon('Gì đó', 1) === 'khien', 'icon theo thứ tự khi không khớp');
+foreach (['tdt-lp-hero--media', 'tdt-lp-hero__media', 'Mã TD-0045', 'tdt-lp-grid--one', 'Hỏi giá qua Zalo', '<details open>', 'Đặt hàng 3 bước', '<b>Thợ có mặt trong ngày</b>'] as $want) {
+    ok(strpos($html, $want) !== false, "mẫu mới có: $want");
+}
+ok(substr_count($html, 'tdt-lp-btn--dat-hang') === 1, 'nút Đặt hàng chỉ ở khối cuối');
+$two = tdt_lp_render(null, $d, '', [new FakeProduct(), new FakeProduct()]);
+ok(strpos($two, 'tdt-lp-grid--one') === false && strpos($two, 'tdt-lp-note') !== false, 'nhiều sản phẩm: lưới + ghi chú giá');
+ok(strpos($plain, 'tdt-lp-hero__media') === false && strpos($plain, 'Liên hệ 3 bước') !== false, 'không sản phẩm: không ảnh đầu trang');
 echo "campaign-landing: passed\n";

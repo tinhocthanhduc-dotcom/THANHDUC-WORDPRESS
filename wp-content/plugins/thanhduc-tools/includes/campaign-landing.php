@@ -149,8 +149,39 @@ function tdt_lp_icon($name) {
         'bao_gia' => '<path d="M8 3h8l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3Z"/><path d="M15 3v5h5M8 12h8M8 16h5"/>',
         'dat_hang' => '<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
         'ok' => '<path d="m5 12 5 5 9-10"/>',
+        'giao' => '<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+        'khien' => '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+        'sua' => '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+        'hoa_don' => '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/>',
+        'sao' => '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
     ];
     return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . ($paths[$name] ?? '') . '</svg>';
+}
+
+/** Icon hợp với một dòng lợi ích (đoán theo chữ), không khớp thì theo thứ tự. */
+function tdt_lp_benefit_icon($text, $i) {
+    $t = function_exists('mb_strtolower') ? mb_strtolower($text, 'UTF-8') : strtolower($text);
+    $rules = ['giao' => '/giao|tận nơi|có mặt/u', 'hoa_don' => '/hóa đơn|vat|chứng từ/u', 'sua' => '/thay|sửa|lắp|kiểm tra|bảo trì/u',
+        'khien' => '/đúng mã|chính hãng|bảo hành|chuẩn|tương thích/u'];
+    foreach ($rules as $icon => $re) { if (preg_match($re, $t)) { return $icon; } }
+    $order = ['giao', 'khien', 'sua', 'hoa_don', 'sao', 'ok'];
+    return $order[$i % count($order)];
+}
+
+/** Tách dòng lợi ích thành [ý chính, phần giải thích] ở dấu phẩy / gạch / hai chấm đầu tiên. */
+function tdt_lp_benefit_split($text) {
+    $parts = preg_split('/\s*(?:,|:|\s[–-]\s)\s*/u', $text, 2);
+    if (count($parts) === 2 && $parts[0] !== '' && $parts[1] !== '' && (function_exists('mb_strlen') ? mb_strlen($parts[0], 'UTF-8') : strlen($parts[0])) <= 40) {
+        $rest = $parts[1];
+        $rest = (function_exists('mb_strtoupper') ? mb_strtoupper(mb_substr($rest, 0, 1, 'UTF-8'), 'UTF-8') . mb_substr($rest, 1, null, 'UTF-8') : ucfirst($rest));
+        return [$parts[0], $rest];
+    }
+    return [$text, ''];
+}
+
+/** Tiêu đề: cho phép xuống dòng sau dấu "/" (tên nhiều mã máy L1310/L1350/...). */
+function tdt_lp_title_html($title) {
+    return str_replace('/', '/<wbr>', esc_html($title));
 }
 
 function tdt_lp_buttons($has_products, $where) {
@@ -170,53 +201,74 @@ function tdt_lp_buttons($has_products, $where) {
 function tdt_lp_render($post, $data, $content, $products = null) {
     $products = $products === null ? tdt_lp_products($data['san_pham']) : $products;
     $title = $data['tieu_de'] !== '' ? $data['tieu_de'] : get_the_title($post);
+    $zalo = function_exists('tdt_v1747_company') ? tdt_v1747_company('zalo_url', 'https://zalo.me/0888304668') : 'https://zalo.me/0888304668';
+    $lead = $products ? $products[0] : null;
     $h = '<div class="tdt-lp" data-tdt-campaign="' . esc_attr($data['ma']) . '">';
 
-    $h .= '<section class="tdt-lp-hero"><div class="tdt-lp-hero__inner">';
-    $h .= '<p class="tdt-lp-eyebrow">THÀNH ĐỨC · MÁY IN, MỰC IN, SỬA CHỮA</p>';
-    $h .= '<h1 class="tdt-lp-title">' . esc_html($title) . '</h1>';
+    $h .= '<section class="tdt-lp-hero' . ($lead ? ' tdt-lp-hero--media' : '') . '"><div class="tdt-lp-hero__text">';
+    $h .= '<p class="tdt-lp-eyebrow"><span>Chương trình</span> Thành Đức · TP.HCM</p>';
+    $h .= '<h1 class="tdt-lp-title">' . tdt_lp_title_html($title) . '</h1>';
     if ($data['mo_ta'] !== '') { $h .= '<p class="tdt-lp-lead">' . esc_html($data['mo_ta']) . '</p>'; }
     if (tdt_lp_ended($data)) {
         $h .= '<p class="tdt-lp-ended" role="note">Chương trình này đã kết thúc. Bạn vẫn có thể gọi hoặc nhắn Zalo để được tư vấn.</p>';
     }
-    $h .= '<ul class="tdt-lp-badges"><li>' . tdt_lp_icon('ok') . 'Thợ có mặt trong ngày</li><li>' . tdt_lp_icon('ok')
-        . 'Cửa hàng tại Bình Tân, TP.HCM</li><li>' . tdt_lp_icon('ok') . 'Báo giá rõ ràng trước khi làm</li></ul>';
-    $h .= tdt_lp_buttons(!empty($products), 'hero');
+    $h .= '<ul class="tdt-lp-badges"><li>Thợ có mặt trong ngày</li><li>Cửa hàng tại Bình Tân, TP.HCM</li><li>Báo giá rõ ràng trước khi làm</li></ul>';
+    $h .= tdt_lp_buttons(false, 'hero'); // Đặt hàng nằm ở thẻ sản phẩm ngay bên dưới
     if ($data['ref'] !== '') {
         $h .= '<p class="tdt-lp-ref">Khi gọi hoặc nhắn, bạn đọc mã <strong>' . esc_html($data['ref']) . '</strong> để được hỗ trợ theo chương trình.</p>';
     }
-    $h .= '</div></section>';
+    $h .= '</div>';
+    if ($lead) {
+        $h .= '<a class="tdt-lp-hero__media" href="' . esc_url(get_permalink($lead->get_id())) . '">'
+            . $lead->get_image('woocommerce_single', ['loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '(max-width: 720px) 200px, 420px']);
+        if ($lead->get_sku()) { $h .= '<span class="tdt-lp-hero__tag">Mã ' . esc_html($lead->get_sku()) . '</span>'; }
+        $h .= '</a>';
+    }
+    $h .= '</section>';
 
     if ($data['loi_ich']) {
-        $h .= '<section class="tdt-lp-section tdt-lp-benefits" aria-label="Lợi ích"><ul>';
+        $h .= '<section class="tdt-lp-benefits" aria-label="Lợi ích"><ul>';
         foreach ($data['loi_ich'] as $i => $b) {
-            $h .= '<li><span class="tdt-lp-num" aria-hidden="true">' . ($i + 1) . '</span><p>' . esc_html($b) . '</p></li>';
+            [$main, $rest] = tdt_lp_benefit_split($b);
+            $h .= '<li><span class="tdt-lp-ic">' . tdt_lp_icon(tdt_lp_benefit_icon($b, $i)) . '</span><p><b>' . esc_html($main) . '</b>'
+                . ($rest !== '' ? esc_html($rest) : '') . '</p></li>';
         }
         $h .= '</ul></section>';
     }
 
     if ($products) {
-        $h .= '<section class="tdt-lp-section tdt-lp-products" id="tdt-lp-san-pham"><h2>Sản phẩm trong chương trình</h2><div class="tdt-lp-grid">';
+        $one = count($products) === 1;
+        $note = 'Giá báo theo số lượng và khu vực. Gọi hoặc nhắn Zalo để được báo ngay.';
+        $h .= '<section class="tdt-lp-section tdt-lp-products" id="tdt-lp-san-pham"><h2>Sản phẩm trong chương trình</h2><div class="tdt-lp-grid' . ($one ? ' tdt-lp-grid--one' : '') . '">';
         foreach ($products as $p) {
             $link = get_permalink($p->get_id());
-            $h .= '<article class="tdt-lp-card"><a class="tdt-lp-card__img" href="' . esc_url($link) . '">' . $p->get_image('woocommerce_thumbnail', ['loading' => 'lazy']) . '</a>';
+            $h .= '<article class="tdt-lp-card"><a class="tdt-lp-card__img" href="' . esc_url($link) . '">'
+                . $p->get_image('woocommerce_single', ['loading' => 'lazy', 'sizes' => '(max-width: 720px) 50vw, 300px']) . '</a><div class="tdt-lp-card__body">';
             $h .= '<h3><a href="' . esc_url($link) . '">' . esc_html(wp_strip_all_tags($p->get_name())) . '</a></h3>';
             if ($p->get_sku()) { $h .= '<p class="tdt-lp-sku">Mã: ' . esc_html($p->get_sku()) . '</p>'; }
-            $h .= '<a class="tdt-lp-card__btn" href="' . esc_url($link) . '">Xem chi tiết và đặt hàng</a></article>';
+            if ($one) { $h .= '<p class="tdt-lp-card__note">' . $note . '</p>'; }
+            $h .= '<div class="tdt-lp-card__btns"><a class="tdt-lp-card__btn" href="' . esc_url($link) . '">Xem chi tiết và đặt hàng</a>';
+            if ($one) { $h .= '<a class="tdt-lp-card__btn tdt-lp-card__btn--alt" href="' . esc_url($zalo) . '" target="_blank" rel="noopener">Hỏi giá qua Zalo</a>'; }
+            $h .= '</div></div></article>';
         }
-        $h .= '</div><p class="tdt-lp-note">Giá báo theo số lượng và khu vực. Bấm Yêu cầu báo giá hoặc gọi để được báo ngay.</p></section>';
+        $h .= '</div>' . ($one ? '' : '<p class="tdt-lp-note">' . $note . '</p>') . '</section>';
     }
 
     if (trim(wp_strip_all_tags($content)) !== '') {
         $h .= '<section class="tdt-lp-section tdt-lp-body">' . $content . '</section>';
     }
 
+    $h .= '<section class="tdt-lp-section tdt-lp-steps"><h2>' . ($products ? 'Đặt hàng 3 bước' : 'Liên hệ 3 bước') . '</h2><ol>'
+        . '<li><b>Gọi hoặc nhắn Zalo</b>Gửi tên máy in hoặc ảnh thông báo lỗi.</li>'
+        . '<li><b>Xác nhận đúng nhu cầu</b>Thành Đức kiểm tra đúng mã máy và báo giá trước.</li>'
+        . '<li><b>Giao và hỗ trợ tận nơi</b>Thợ có mặt trong ngày, kiểm tra máy in sau khi làm.</li></ol></section>';
+
     if ($data['hoi_dap']) {
-        $h .= '<section class="tdt-lp-section tdt-lp-faq"><h2>Câu hỏi thường gặp</h2>';
-        foreach ($data['hoi_dap'] as $qa) {
-            $h .= '<details><summary>' . esc_html($qa['hoi']) . '</summary><p>' . esc_html($qa['dap']) . '</p></details>';
+        $h .= '<section class="tdt-lp-section tdt-lp-faq"><h2>Câu hỏi thường gặp</h2><div>';
+        foreach ($data['hoi_dap'] as $i => $qa) {
+            $h .= '<details' . ($i === 0 ? ' open' : '') . '><summary>' . esc_html($qa['hoi']) . '</summary><p>' . esc_html($qa['dap']) . '</p></details>';
         }
-        $h .= '</section>';
+        $h .= '</div></section>';
     }
 
     $h .= '<section class="tdt-lp-final"><h2>Cần tư vấn ngay?</h2><p>Gọi, nhắn Zalo hoặc để lại yêu cầu, Thành Đức liên hệ lại sớm.</p>'
