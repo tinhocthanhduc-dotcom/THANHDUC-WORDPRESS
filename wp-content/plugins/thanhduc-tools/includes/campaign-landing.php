@@ -333,6 +333,33 @@ add_filter('wp_sitemaps_posts_query_args', function ($args, $post_type) {
     return $args;
 }, 10, 2);
 
+/* ---------- Ô tìm kiếm trên web: không hiện trang chiến dịch ---------- */
+
+/** ID mọi trang chiến dịch đang đăng (có mã chiến dịch hợp lệ). */
+function tdt_lp_all_ids() {
+    static $ids = null;
+    if ($ids !== null) { return $ids; }
+    $found = get_posts(['post_type' => 'page', 'post_status' => 'publish', 'posts_per_page' => 200, 'fields' => 'ids',
+        'meta_key' => TDT_LP_META, 'meta_compare' => '!=', 'meta_value' => '', 'no_found_rows' => true, 'suppress_filters' => true]);
+    $ids = array_values(array_filter(array_map('intval', (array) $found), function ($id) { return (bool) tdt_lp_get($id); }));
+    return $ids;
+}
+
+/** Câu tìm kiếm ngoài trang quản trị có thể trả về Trang (page): cả trang kết quả lẫn gợi ý tìm nhanh của Flatsome. */
+function tdt_lp_search_may_include_pages($query) {
+    if (!($query instanceof WP_Query) || (is_admin() && !wp_doing_ajax())) { return false; }
+    if (trim((string) $query->get('s')) === '') { return false; }
+    $type = $query->get('post_type');
+    if ($type === '' || $type === null || $type === 'any' || $type === []) { return true; }
+    return in_array('page', (array) $type, true);
+}
+
+add_action('pre_get_posts', function ($query) {
+    if (!tdt_lp_search_may_include_pages($query)) { return; }
+    $ids = tdt_lp_all_ids();
+    if ($ids) { $query->set('post__not_in', array_values(array_unique(array_merge(array_map('intval', (array) $query->get('post__not_in')), $ids)))); }
+}, 20);
+
 /* ---------- Hộp nhập tay khi sửa trang ---------- */
 
 add_action('add_meta_boxes_page', function () {
