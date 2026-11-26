@@ -79,4 +79,11 @@ ok(substr_count($html, 'tdt-lp-btn--dat-hang') === 1, 'nút Đặt hàng chỉ �
 $two = tdt_lp_render(null, $d, '', [new FakeProduct(), new FakeProduct()]);
 ok(strpos($two, 'tdt-lp-grid--one') === false && strpos($two, 'tdt-lp-note') !== false, 'nhiều sản phẩm: lưới + ghi chú giá');
 ok(strpos($plain, 'tdt-lp-hero__media') === false && strpos($plain, 'Liên hệ 3 bước') !== false, 'không sản phẩm: không ảnh đầu trang');
+// Tìm kiếm trên web không hiện trang chiến dịch.
+function is_admin() { return false; } function wp_doing_ajax() { return false; }
+class WP_Query { public $v; function __construct($v) { $this->v = $v; } function get($k) { return $this->v[$k] ?? ''; } }
+ok(tdt_lp_search_may_include_pages(new WP_Query(['s' => 'hộp mực thải'])), 'tìm chung có trang');
+ok(tdt_lp_search_may_include_pages(new WP_Query(['s' => 'c9398', 'post_type' => ['post', 'page']])), 'tìm nhanh bài + trang');
+ok(!tdt_lp_search_may_include_pages(new WP_Query(['s' => 'c9398', 'post_type' => 'product'])), 'tìm sản phẩm không đụng');
+ok(!tdt_lp_search_may_include_pages(new WP_Query(['post_type' => 'page'])), 'không phải tìm kiếm');
 echo "campaign-landing: passed\n";
