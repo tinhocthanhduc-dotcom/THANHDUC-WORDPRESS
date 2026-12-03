@@ -46,6 +46,7 @@ jobs:
           php tests/campaign-landing.php
           php -l wp-content/plugins/thanhduc-tools/includes/app-redirects.php
           php tests/app-redirects.php
+          php tests/product-permalink-refresh.php
       - name: Test heading output repairs
         run: php tests/heading-integrity.php
       - name: Test gallery responsive sizes scope and preserved attributes
