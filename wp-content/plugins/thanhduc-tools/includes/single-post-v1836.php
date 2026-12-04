@@ -68,7 +68,7 @@ add_action('wp_enqueue_scripts', function () {
             'thanhduc-single-post-v1836',
             THANHDUC_TOOLS_URL . $css_rel,
             [],
-            (string) filemtime($css_path)
+            substr(hash_file('sha256', $css_path) ?: (string) filemtime($css_path), 0, 12)
         );
     }
 }, 340);
