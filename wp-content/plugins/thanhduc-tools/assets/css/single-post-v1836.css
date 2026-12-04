@@ -107,6 +107,13 @@ body.single-post.tdt-single-post-v1836 .tdt-post-meta__dot {
   color: #c6cbd3;
 }
 
+/* Some older posts override max-width in their saved content. */
+body.single-post.tdt-single-post-v1836 .tdt-post-reading {
+  max-width: 820px !important;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
 body.single-post.tdt-single-post-v1836 .tdt-post-reading > p {
   margin: 0 0 1.08em;
 }
