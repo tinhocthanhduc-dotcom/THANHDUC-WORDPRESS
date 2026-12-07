@@ -1,0 +1,43 @@
+{
+  "old_url": "https://thanhduc.vn/camera-quan-sat/",
+  "observed_destination": "https://thanhduc.vn/wp-content/uploads/2018/04/camera-quan-sat.jpg",
+  "state": "needs_correct_destination",
+  "reason": "Không tìm thấy danh mục WooCommerce có tên chứa camera; các bài camera khác không mặc nhiên thay thế được trang đích cũ. Không tự đổi redirect hoặc thay link sang bài bất kỳ.",
+  "affected_posts": [
+    {
+      "id": 2146,
+      "title": "Có nên lắp đặt camera giám sát giá rẻ ngay hôm nay?",
+      "url": "https://thanhduc.vn/co-nen-lap-dat-camera-giam-sat-gia-re-ngay-hom-nay/"
+    },
+    {
+      "id": 2143,
+      "title": "Bạn đã lắp đặt camera quan sát ngay hôm nay chưa?",
+      "url": "https://thanhduc.vn/ban-da-lap-dat-camera-quan-sat-ngay-hom-nay-chua/"
+    },
+    {
+      "id": 2137,
+      "title": "Có nên lắp đặt camera giám sát qua điện thoại?",
+      "url": "https://thanhduc.vn/co-nen-lap-dat-camera-giam-sat-qua-dien-thoai/"
+    },
+    {
+      "id": 2097,
+      "title": "Tại sao bạn nên lắp camera chống trộm ngay hôm nay?",
+      "url": "https://thanhduc.vn/tai-sao-ban-nen-lap-camera-chong-trom-ngay-hom-nay/"
+    },
+    {
+      "id": 2052,
+      "title": "Lắp đặt camera an ninh, bạn có muốn?",
+      "url": "https://thanhduc.vn/lap-dat-camera-an-ninh-ban-co-muon/"
+    },
+    {
+      "id": 2042,
+      "title": "Nên lắp đặt camera như thế nào?",
+      "url": "https://thanhduc.vn/nen-lap-dat-camera-nhu-the-nao/"
+    },
+    {
+      "id": 2036,
+      "title": "Có nên lắp đặt camera ip?",
+      "url": "https://thanhduc.vn/co-nen-lap-dat-camera-ip/"
+    }
+  ]
+}
