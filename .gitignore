@@ -31,6 +31,8 @@ wp-config.php
 
 # Log files
 *.log
+__pycache__/
+*.pyc
 
 # htaccess
 /.htaccess
