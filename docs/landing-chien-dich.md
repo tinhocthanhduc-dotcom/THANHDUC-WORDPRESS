@@ -12,12 +12,13 @@ Một **Trang** WordPress trở thành trang chiến dịch khi có **Mã chiế
 Để trống Mã chiến dịch thì trang trở lại trang thường.
 
 ## Trang hiện gì
-Tiêu đề, câu giới thiệu, "Thợ có mặt trong ngày", lợi ích, thẻ sản phẩm (không giá, nút sang trang sản phẩm để đặt hàng),
+Tiêu đề, câu giới thiệu, "Thợ có mặt trong ngày", lợi ích, thẻ sản phẩm (giá bán trên web nếu sản phẩm có giá, từ 1.8.6.5; nút sang trang sản phẩm để đặt hàng),
 nội dung trang, hỏi đáp, và 4 nút: **Gọi**, **Zalo**, **Yêu cầu báo giá** (form báo giá có sẵn), **Đặt hàng**. Điện thoại có thanh nút dưới đáy.
 
 ## Chặn chữ không được lên web
-Khi lưu, dòng nào có giá tiền (`150.000đ`, `99k`, `giá từ 120`), hứa số phút/giờ (`30 phút`, `trong 2 giờ`, `24h`) hoặc
+Khi lưu, dòng nào hứa số phút/giờ (`30 phút`, `trong 2 giờ`, `24h`) hoặc
 so sánh tuyệt đối (`rẻ nhất`, `tốt nhất`, `số 1`, `hàng đầu`, `duy nhất`) bị bỏ và wp-admin báo lại dòng nào.
+Giá tiền được ghi từ 11/12/2026 (bỏ quy tắc giấu giá); app Dịch vụ SEO chỉ cho máy ghi giá bán thật.
 
 ## Đo chiến dịch
 - Trang in `<meta name="tdt-campaign">`. Khách vào thẳng (không có utm) thì cookie `tdt_utm` ghi `web / landing` + mã chiến dịch;
