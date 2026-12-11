@@ -1,6 +1,7 @@
 <?php
 /**
- * Plugin Name: Thanh Duc Origin Cache
+ * Thanh Duc Origin Cache (mu-plugin, chép sang mu-plugins/tdt-origin-cache.php).
+ * Không ghi "Plugin Name" ở đây: WordPress sẽ lấy nhầm file này làm file chính khi tải plugin lên.
  * Description: Early anonymous full-page cache HIT layer for thanhduc.vn.
  * Version: 1.8.5.1
  */
