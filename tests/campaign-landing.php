@@ -14,23 +14,24 @@ require __DIR__ . '/../wp-content/plugins/thanhduc-tools/includes/campaign-landi
 function ok($c, $m) { if (!$c) { fwrite(STDERR, "FAIL: $m\n"); exit(1); } }
 
 // Chặn chữ không được lên web.
-foreach (['Chỉ 150.000đ một lần nạp', 'Giá từ 99k', 'giá: 120000', 'Nạp mực 2 triệu/tháng', 'Có mặt sau 30 phút',
+foreach (['Có mặt sau 30 phút',
           'Thợ tới trong 2 giờ', 'Có mặt trong 24h', 'Rẻ nhất Bình Tân', 'Dịch vụ số 1 TP.HCM', 'Uy tín hàng đầu'] as $bad) {
     ok(tdt_lp_blocked($bad) !== '', "phải chặn: $bad");
 }
 foreach (['Thợ có mặt trong ngày', 'Hộp mực HP 107A chính hãng', '10 năm kinh nghiệm', 'Bảo hành 12 tháng',
-          'Máy in Canon 3500 trang', 'Hỗ trợ 100 đơn vị văn phòng', 'Giá báo theo số lượng'] as $good) {
+          'Máy in Canon 3500 trang', 'Hỗ trợ 100 đơn vị văn phòng', 'Giá báo theo số lượng',
+          'Chỉ 150.000đ một lần nạp', 'Giá từ 99k', 'Nạp mực 2 triệu/tháng'] as $good) { // giá được ghi từ 11/12/2026
     ok(tdt_lp_blocked($good) === '', "không được chặn: $good");
 }
 
 // Chuẩn hóa.
 [$d, $w] = tdt_lp_clean(['ma' => ' c-2611-136x ', 'ref' => 'td136x', 'tieu_de' => '<b>Nạp mực</b> tận nơi',
-    'loi_ich' => ['Thợ có mặt trong ngày', 'Chỉ 99k', '', 'Mực chuẩn'], 'san_pham' => ['td-0045', 'TD-0045', '12', '<x>'],
+    'loi_ich' => ['Thợ có mặt trong ngày', 'Rẻ nhất', '', 'Mực chuẩn'], 'san_pham' => ['td-0045', 'TD-0045', '12', '<x>'],
     'hoi_dap' => [['hoi' => 'Có xuất hóa đơn?', 'dap' => 'Có.'], ['hoi' => 'Thiếu trả lời']], 'ket_thuc' => '2026-12-31', 'index' => '1']);
 ok($d['ma'] === 'C-2611-136X' && $d['ref'] === 'TD136X', 'mã viết hoa');
 ok($d['tieu_de'] === 'Nạp mực tận nơi', 'bỏ thẻ html');
-ok($d['loi_ich'] === ['Thợ có mặt trong ngày', 'Mực chuẩn'], 'bỏ dòng có giá và dòng trống');
-ok(count($w) === 1 && strpos($w[0], 'giá tiền') !== false, 'cảnh báo dòng có giá');
+ok($d['loi_ich'] === ['Thợ có mặt trong ngày', 'Mực chuẩn'], 'bỏ dòng vi phạm và dòng trống');
+ok(count($w) === 1 && strpos($w[0], 'so sánh tuyệt đối') !== false, 'cảnh báo dòng vi phạm');
 ok($d['san_pham'] === ['TD-0045', '12'], 'sản phẩm không trùng, bỏ mã lạ');
 ok(count($d['hoi_dap']) === 1, 'hỏi đáp thiếu trả lời bị bỏ');
 ok($d['index'] === true && $d['ket_thuc'] === '2026-12-31', 'index + ngày');
@@ -51,7 +52,7 @@ ok($raw['index'] === false, 'không tick thì không index');
 // Hết hạn.
 ok(!tdt_lp_ended($d) && tdt_lp_ended(['ket_thuc' => '2026-11-16']) && !tdt_lp_ended(['ket_thuc' => '']), 'ngày kết thúc');
 
-// Hiển thị: không giá, có 4 nút, mã giới thiệu, "có mặt trong ngày", thoát ký tự.
+// Hiển thị: giá bán thật, có 4 nút, mã giới thiệu, "có mặt trong ngày", thoát ký tự.
 class FakeProduct { function get_id() { return 12; } function get_name() { return 'Hộp mực HP & Canon 107A'; } function get_sku() { return 'TD-0045'; }
     function get_image() { return '<img src="a.jpg">'; } function get_price() { return '150000'; } }
 $d['mo_ta'] = 'Nhắn "Zalo" là có';
@@ -61,7 +62,8 @@ foreach (['tel:0888304668', 'https://zalo.me/0888304668', 'data-tdt-quote-open',
           'tdt-lp-bar', 'Có xuất hóa đơn?'] as $want) {
     ok(strpos($html, $want) !== false, "trang có: $want");
 }
-ok(strpos($html, '150000') === false && strpos($html, '150.000') === false, 'không hiện giá');
+ok(strpos($html, 'Giá: <b>150.000 đ</b>') !== false, 'hiện giá bán');
+ok(tdt_lp_price(new class { function get_price() { return ''; } }) === '', 'chưa có giá thì không hiện');
 $plain = tdt_lp_render(null, ['ma' => 'C-2611-AB', 'ref' => '', 'tieu_de' => '', 'mo_ta' => '', 'loi_ich' => [], 'san_pham' => [],
     'hoi_dap' => [], 'ket_thuc' => '2026-11-01', 'index' => false], '', []);
 ok(strpos($plain, 'Đặt hàng') === false && strpos($plain, 'tdt-lp-ref') === false, 'không sản phẩm thì không nút Đặt hàng, không mã giới thiệu');

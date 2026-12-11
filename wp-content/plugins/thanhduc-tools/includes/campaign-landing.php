@@ -4,12 +4,12 @@
  *
  * - Một Trang (page) WordPress trở thành trang chiến dịch khi có meta _tdt_lp (JSON) với mã chiến dịch hợp lệ
  *   (C-2611-136X, do app Dịch vụ SEO cấp). Nhập tay ở hộp "Trang chiến dịch" khi sửa trang, hoặc app ghi qua REST.
- * - Trang hiện: tiêu đề, lợi ích, sản phẩm (không giá), "Thợ có mặt trong ngày", phần nội dung của trang, hỏi đáp,
+ * - Trang hiện: tiêu đề, lợi ích, sản phẩm (kèm giá bán trên web nếu có, từ 1.8.6.5), "Thợ có mặt trong ngày", phần nội dung của trang, hỏi đáp,
  *   4 nút Gọi / Zalo / Yêu cầu báo giá (form có sẵn) / Đặt hàng (sang trang sản phẩm).
  * - Gắn mã chiến dịch: thẻ <meta name="tdt-campaign">; conversion-tracking.js ghi cookie tdt_utm khi khách vào thẳng
  *   trang và gửi mã kèm 4 sự kiện GA4. Báo giá gửi từ trang này luôn mang mã chiến dịch.
  * - Mặc định noindex + ngoài sitemap (trang ngắn hạn, dễ trùng trang sản phẩm). Tick "Cho Google lập chỉ mục" để bật.
- * - Chặn chữ không được lên web: giá tiền, hứa số phút/giờ, "rẻ nhất/tốt nhất/số 1". Dòng vi phạm bị bỏ khi lưu.
+ * - Chặn chữ không được lên web: hứa số phút/giờ, "rẻ nhất/tốt nhất/số 1". Dòng vi phạm bị bỏ khi lưu.
  */
 if (!defined('ABSPATH')) { exit; }
 
@@ -22,11 +22,16 @@ function tdt_lp_cut($text, $max) {
     return function_exists('mb_substr') ? mb_substr($text, 0, $max, 'UTF-8') : substr($text, 0, $max);
 }
 
+/** Giá bán sản phẩm dạng "1.250.000 đ", '' nếu sản phẩm chưa có giá. */
+function tdt_lp_price($p) {
+    $v = method_exists($p, 'get_price') ? (string) $p->get_price() : '';
+    return (is_numeric($v) && (float) $v > 0) ? number_format((float) $v, 0, ',', '.') . ' đ' : '';
+}
+
 /** Lý do chữ này không được lên web, '' nếu được. */
 function tdt_lp_blocked($text) {
     $t = (string) $text;
-    if (preg_match('/\d[\d.,]*\s*(?:đ|₫|vnđ|vnd|đồng|k|nghìn|ngàn|triệu|tr)(?![\p{L}\d])/iu', $t)) { return 'có giá tiền'; }
-    if (preg_match('/\bgiá\s*(?:chỉ\s*)?(?:từ\s*)?:?\s*\d/iu', $t)) { return 'có giá tiền'; }
+    // Giá tiền được ghi từ 11/12/2026 (anh Tuấn bỏ quy tắc giấu giá); app Dịch vụ SEO chỉ cho giá bán thật.
     if (preg_match('/\d+\s*(?:-\s*\d+\s*)?phút/iu', $t)) { return 'hứa số phút'; }
     if (preg_match('/(?:trong|sau|chỉ)\s*(?:vòng\s*)?\d+\s*(?:giờ|tiếng|h)(?![\p{L}\d])/iu', $t)) { return 'hứa số giờ'; }
     if (preg_match('/rẻ nhất|tốt nhất|số\s*1\b|số một|hàng đầu|duy nhất/iu', $t)) { return 'so sánh tuyệt đối'; }
@@ -238,7 +243,7 @@ function tdt_lp_render($post, $data, $content, $products = null) {
 
     if ($products) {
         $one = count($products) === 1;
-        $note = 'Giá báo theo số lượng và khu vực. Gọi hoặc nhắn Zalo để được báo ngay.';
+        $note = 'Mua số lượng nhiều, gọi hoặc nhắn Zalo để được báo giá riêng.';
         $h .= '<section class="tdt-lp-section tdt-lp-products" id="tdt-lp-san-pham"><h2>Sản phẩm trong chương trình</h2><div class="tdt-lp-grid' . ($one ? ' tdt-lp-grid--one' : '') . '">';
         foreach ($products as $p) {
             $link = get_permalink($p->get_id());
@@ -246,6 +251,8 @@ function tdt_lp_render($post, $data, $content, $products = null) {
                 . $p->get_image('woocommerce_single', ['loading' => 'lazy', 'sizes' => '(max-width: 720px) 50vw, 300px']) . '</a><div class="tdt-lp-card__body">';
             $h .= '<h3><a href="' . esc_url($link) . '">' . esc_html(wp_strip_all_tags($p->get_name())) . '</a></h3>';
             if ($p->get_sku()) { $h .= '<p class="tdt-lp-sku">Mã: ' . esc_html($p->get_sku()) . '</p>'; }
+            $price = tdt_lp_price($p);
+            if ($price !== '') { $h .= '<p class="tdt-lp-price">Giá: <b>' . esc_html($price) . '</b></p>'; }
             if ($one) { $h .= '<p class="tdt-lp-card__note">' . $note . '</p>'; }
             $h .= '<div class="tdt-lp-card__btns"><a class="tdt-lp-card__btn" href="' . esc_url($link) . '">Xem chi tiết và đặt hàng</a>';
             if ($one) { $h .= '<a class="tdt-lp-card__btn tdt-lp-card__btn--alt" href="' . esc_url($zalo) . '" target="_blank" rel="noopener">Hỏi giá qua Zalo</a>'; }
@@ -378,13 +385,13 @@ function tdt_lp_admin_box($post) {
     $f = function ($label, $html, $help = '') {
         echo '<p><label><strong>' . esc_html($label) . '</strong><br>' . $html . '</label>' . ($help ? '<br><span class="description">' . esc_html($help) . '</span>' : '') . '</p>';
     };
-    echo '<p class="description">Điền Mã chiến dịch để trang này hiện theo mẫu trang chiến dịch. Để trống thì là trang thường. Không ghi giá, không hứa số phút; thợ ghi "có mặt trong ngày".</p>';
+    echo '<p class="description">Điền Mã chiến dịch để trang này hiện theo mẫu trang chiến dịch. Để trống thì là trang thường. Giá ghi đúng giá bán thật, không hứa số phút; thợ ghi "có mặt trong ngày".</p>';
     $f('Mã chiến dịch', '<input type="text" name="tdt_lp[ma]" value="' . esc_attr($d['ma']) . '" placeholder="C-2611-136X" class="regular-text">', 'Lấy ở app Dịch vụ SEO, trang chiến dịch.');
     $f('Mã giới thiệu', '<input type="text" name="tdt_lp[ref]" value="' . esc_attr($d['ref']) . '" placeholder="TD136X" class="regular-text">', 'Khách đọc mã này khi gọi.');
     $f('Tiêu đề lớn', '<input type="text" name="tdt_lp[tieu_de]" value="' . esc_attr($d['tieu_de']) . '" class="large-text">', 'Để trống thì dùng tên trang.');
     $f('Câu giới thiệu ngắn', '<textarea name="tdt_lp[mo_ta]" rows="2" class="large-text">' . esc_textarea($d['mo_ta']) . '</textarea>');
     $f('Lợi ích', '<textarea name="tdt_lp[loi_ich]" rows="4" class="large-text">' . esc_textarea(implode("\n", $d['loi_ich'])) . '</textarea>', 'Mỗi dòng một ý, tối đa 6.');
-    $f('Sản phẩm', '<input type="text" name="tdt_lp[san_pham]" value="' . esc_attr(implode(', ', $d['san_pham'])) . '" class="large-text" placeholder="TD-0045, 1234">', 'Mã sản phẩm (SKU) hoặc ID, cách nhau dấu phẩy, tối đa 8. Không hiện giá.');
+    $f('Sản phẩm', '<input type="text" name="tdt_lp[san_pham]" value="' . esc_attr(implode(', ', $d['san_pham'])) . '" class="large-text" placeholder="TD-0045, 1234">', 'Mã sản phẩm (SKU) hoặc ID, cách nhau dấu phẩy, tối đa 8. Thẻ sản phẩm hiện giá bán trên web.');
     $f('Hỏi đáp', '<textarea name="tdt_lp[hoi_dap]" rows="4" class="large-text">' . esc_textarea($qa) . '</textarea>', 'Mỗi dòng: Câu hỏi | Trả lời. Tối đa 8.');
     $f('Ngày kết thúc', '<input type="date" name="tdt_lp[ket_thuc]" value="' . esc_attr($d['ket_thuc']) . '">', 'Sau ngày này trang báo chương trình đã kết thúc.');
     echo '<p><label><input type="checkbox" name="tdt_lp[index]" value="1"' . checked(!empty($d['index']), true, false) . '> Cho Google lập chỉ mục trang này (mặc định tắt)</label></p>';
