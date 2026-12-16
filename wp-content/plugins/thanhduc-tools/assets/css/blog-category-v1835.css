@@ -311,3 +311,49 @@ body.tdt-blog-category-v1835 .page-numbers > li > span {
         min-height: 0 !important;
     }
 }
+
+.td-sales-policy-overview {
+  margin: 18px auto 28px;
+  padding: clamp(14px, 3vw, 28px);
+  border: 1px solid #dfe6ef;
+  border-radius: 18px;
+  background: #f4f6fa;
+  color: #102c4c;
+  font-family: "Segoe UI", Arial, sans-serif;
+  text-align: left;
+}
+
+.td-sales-policy-overview ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.td-sales-policy-overview li {
+  min-width: 0;
+  margin: 0;
+}
+
+.td-sales-policy-overview li a {
+  display: block;
+  height: 100%;
+  padding: 16px;
+  border: 1px solid #dfe6ef;
+  border-radius: 12px;
+  background: #fff;
+  color: #102c4c;
+}
+
+.td-sales-policy-overview li a:hover,
+.td-sales-policy-overview li a:focus-visible {
+  border-color: #d91c32;
+}
+
+.td-sales-policy-overview li span {
+  display: block;
+  margin-top: 6px;
+  color: #52657b;
+}

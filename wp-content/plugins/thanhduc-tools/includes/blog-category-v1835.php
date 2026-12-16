@@ -38,7 +38,32 @@ add_action('template_redirect', function () {
 
     ob_start(function ($html) {
         $pattern = '/<p([^>]*class=["\'][^"\']*\bpage-title\b[^"\']*["\'][^>]*)>(.*?)<\/p>/is';
-        return preg_replace($pattern, '<h1$1>$2</h1>', $html, 1) ?: $html;
+        $html = preg_replace($pattern, '<h1$1>$2</h1>', $html, 1) ?: $html;
+        if (!is_category('chinh-sach-ban-hang') || is_paged()) {
+            return $html;
+        }
+
+        $policies = [
+            '/chinh-sach-giao-nhan-va-lap-dat/' => ['Giao nhận và lắp đặt', 'Cách nhận hàng, kiểm hàng và xác nhận dịch vụ lắp đặt.'],
+            '/thanh-toan-van-chuyen/' => ['Thanh toán và vận chuyển', 'Hình thức thanh toán, chuyển khoản và phí giao hàng.'],
+            '/chinh-sach-bao-hanh-may-in-muc-in/' => ['Bảo hành máy in và mực in', 'Tra cứu theo hãng, model và điều kiện hỗ trợ của Thành Đức.'],
+            '/chinh-sach-doi-va-tra-hang/' => ['Đổi và trả hàng', 'Xem điều kiện và cách gửi yêu cầu đổi trả.'],
+            '/chinh-sach-bao-mat-thong-tin/' => ['Bảo mật thông tin', 'Cách Thành Đức xử lý dữ liệu khách hàng.'],
+        ];
+        $overview = '<nav class="td-sales-policy-overview" aria-label="Tra cứu chính sách bán hàng"><p>Tra cứu điều kiện mua hàng, giao nhận và hỗ trợ sau bán tại Thành Đức.</p><ul>';
+        foreach ($policies as $url => [$label, $description]) {
+            $overview .= '<li><a href="' . esc_url(home_url($url)) . '"><strong>' . esc_html($label) . '</strong><span>' . esc_html($description) . '</span></a></li>';
+        }
+        $overview .= '</ul><p><a href="tel:0888304668">Tư vấn mua hàng 0888 304 668</a></p></nav>';
+
+        return preg_replace_callback(
+            '/<h1\b[^>]*class=["\'][^"\']*\bpage-title\b[^"\']*["\'][^>]*>.*?<\/h1>/is',
+            static function ($match) use ($overview) {
+                return $match[0] . $overview;
+            },
+            $html,
+            1
+        ) ?: $html;
     });
 }, 900);
 
@@ -57,7 +82,7 @@ add_action('wp_enqueue_scripts', function () {
             'thanhduc-blog-category-v1835',
             THANHDUC_TOOLS_URL . $css_rel,
             [],
-            (string) filemtime($css_path)
+            substr(hash_file('sha256', $css_path) ?: (string) filemtime($css_path), 0, 12)
         );
     }
 
