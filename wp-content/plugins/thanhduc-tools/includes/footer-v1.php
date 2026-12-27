@@ -119,6 +119,9 @@ function thanhduc_tools_render_footer_v1() {
                         <li><span class="tdt-site-footer__info-icon"><?php echo thanhduc_tools_footer_v1_icon('phone'); ?></span><span>Hotline: <a href="tel:<?php echo esc_attr($phone_digits); ?>"><?php echo esc_html($phone_display); ?></a></span></li>
                         <li><span class="tdt-site-footer__info-icon"><?php echo thanhduc_tools_footer_v1_icon('mail'); ?></span><span>Email: <a href="mailto:<?php echo esc_attr($email); ?>"><?php echo esc_html($email); ?></a></span></li>
                     </ul>
+                    <a class="tdt-site-footer__bct-badge" href="https://online.gov.vn/nen-tang/88eded1f-f250-4130-a6e3-7ef4db65d071" target="_blank" rel="noopener noreferrer" title="Đã xác nhận với Bộ Công Thương" style="display:inline-flex;align-items:center;max-width:100%;margin-top:14px;padding:5px 8px;background:#fff;border-radius:6px;">
+                        <img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Đã thông báo Bộ Công Thương" style="display:block;height:44px;width:auto;max-width:100%;object-fit:contain;" loading="lazy">
+                    </a>
                     <div class="tdt-site-footer__slogan">Đồng hành cùng hiệu suất của bạn!</div>
                 </div>
 
