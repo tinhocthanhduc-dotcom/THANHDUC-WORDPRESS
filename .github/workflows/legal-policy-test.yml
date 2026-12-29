@@ -1,0 +1,17 @@
+name: Legal policy checks
+on:
+  pull_request:
+    paths:
+      - 'wp-content/plugins/thanhduc-tools/**'
+      - 'tests/legal-policy-2027.php'
+      - '.github/workflows/legal-policy-test.yml'
+jobs:
+  legal-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP syntax and isolated acceptance tests
+        run: |
+          php -v
+          find wp-content/plugins/thanhduc-tools -name '*.php' -print0 | xargs -0 -n1 php -l
+          php tests/legal-policy-2027.php

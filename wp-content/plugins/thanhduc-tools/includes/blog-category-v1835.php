@@ -44,11 +44,12 @@ add_action('template_redirect', function () {
         }
 
         $policies = [
-            '/chinh-sach-giao-nhan-va-lap-dat/' => ['Giao nhận và lắp đặt', 'Cách nhận hàng, kiểm hàng và xác nhận dịch vụ lắp đặt.'],
-            '/thanh-toan-van-chuyen/' => ['Thanh toán và vận chuyển', 'Hình thức thanh toán, chuyển khoản và phí giao hàng.'],
-            '/chinh-sach-bao-hanh-may-in-muc-in/' => ['Bảo hành máy in và mực in', 'Tra cứu theo hãng, model và điều kiện hỗ trợ của Thành Đức.'],
-            '/chinh-sach-doi-va-tra-hang/' => ['Đổi và trả hàng', 'Xem điều kiện và cách gửi yêu cầu đổi trả.'],
-            '/chinh-sach-bao-mat-thong-tin/' => ['Bảo mật thông tin', 'Cách Thành Đức xử lý dữ liệu khách hàng.'],
+            '/dieu-kien-giao-dich-chung/' => ['Điều kiện giao dịch chung', 'Quy trình đặt hàng, quyền và trách nhiệm các bên.'],
+            '/chinh-sach-thanh-toan/' => ['Chính sách thanh toán', 'Hình thức thanh toán và hóa đơn điện tử.'],
+            '/chinh-sach-van-chuyen/' => ['Vận chuyển và giao nhận', 'Giao hàng, đồng kiểm và công lắp đặt.'],
+            '/chinh-sach-bao-hanh-doi-tra/' => ['Bảo hành, đổi trả và hoàn tiền', 'Điều kiện, thời hạn và phương thức hoàn tiền.'],
+            '/chinh-sach-bao-ve-du-lieu-ca-nhan/' => ['Bảo vệ dữ liệu cá nhân', 'Mục đích sử dụng dữ liệu và quyền của khách hàng.'],
+            '/chinh-sach-giai-quyet-khieu-nai/' => ['Giải quyết khiếu nại', 'Kênh tiếp nhận và thời hạn xử lý.'],
         ];
         $overview = '<nav class="td-sales-policy-overview" aria-label="Tra cứu chính sách bán hàng"><p>Tra cứu điều kiện mua hàng, giao nhận và hỗ trợ sau bán tại Thành Đức.</p><ul>';
         foreach ($policies as $url => [$label, $description]) {

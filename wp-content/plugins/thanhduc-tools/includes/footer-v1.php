@@ -69,7 +69,6 @@ function thanhduc_tools_render_footer_v1() {
     $rendered = true;
 
     $logo_url = thanhduc_tools_footer_v1_logo_url();
-    $privacy_url = get_privacy_policy_url();
     $year = wp_date('Y');
 
     $company_name = function_exists('tdt_v1747_company') ? (string) tdt_v1747_company('name', 'CÔNG TY TNHH TM - DV TIN HỌC THÀNH ĐỨC') : 'CÔNG TY TNHH TM - DV TIN HỌC THÀNH ĐỨC';
@@ -115,8 +114,9 @@ function thanhduc_tools_render_footer_v1() {
                     <h2><?php echo esc_html($company_name); ?></h2>
                     <ul class="tdt-site-footer__info">
                         <li><span class="tdt-site-footer__info-icon"><?php echo thanhduc_tools_footer_v1_icon('pin'); ?></span><span><?php echo esc_html($address_line1 . ', ' . $ward); ?>,<br><?php echo esc_html($city); ?></span></li>
-                        <li><span class="tdt-site-footer__info-icon"><?php echo thanhduc_tools_footer_v1_icon('doc'); ?></span><span>MST: <?php echo esc_html($tax_id); ?></span></li>
-                        <li><span class="tdt-site-footer__info-icon"><?php echo thanhduc_tools_footer_v1_icon('phone'); ?></span><span>Hotline: <a href="tel:<?php echo esc_attr($phone_digits); ?>"><?php echo esc_html($phone_display); ?></a></span></li>
+                        <li><span class="tdt-site-footer__info-icon"><?php echo thanhduc_tools_footer_v1_icon('doc'); ?></span><span>MST: <?php echo esc_html($tax_id); ?><br>Đăng ký lần đầu 17/11/2014; thay đổi lần 3 ngày 15/12/2025 tại Phòng Đăng ký kinh doanh – Sở Tài chính TP. Hồ Chí Minh.</span></li>
+                        <li><span class="tdt-site-footer__info-icon"><?php echo thanhduc_tools_footer_v1_icon('doc'); ?></span><span>Người đại diện theo pháp luật: Ông Bùi Minh Tuấn – Giám đốc.</span></li>
+                        <li><span class="tdt-site-footer__info-icon"><?php echo thanhduc_tools_footer_v1_icon('phone'); ?></span><span>Điện thoại: <a href="tel:02862661869">028 6266 1869</a><br>Hotline/Zalo: <a href="tel:<?php echo esc_attr($phone_digits); ?>"><?php echo esc_html($phone_display); ?></a></span></li>
                         <li><span class="tdt-site-footer__info-icon"><?php echo thanhduc_tools_footer_v1_icon('mail'); ?></span><span>Email: <a href="mailto:<?php echo esc_attr($email); ?>"><?php echo esc_html($email); ?></a></span></li>
                     </ul>
                     <a class="tdt-site-footer__bct-badge" href="https://online.gov.vn/nen-tang/88eded1f-f250-4130-a6e3-7ef4db65d071" target="_blank" rel="noopener noreferrer" title="Đã xác nhận với Bộ Công Thương" style="display:inline-flex;align-items:center;max-width:100%;margin-top:14px;padding:5px 8px;background:#fff;border-radius:6px;">
@@ -196,7 +196,9 @@ function thanhduc_tools_render_footer_v1() {
                 <span>© <?php echo esc_html($year); ?> Thành Đức. All rights reserved.</span>
                 <nav aria-label="Liên kết chân trang">
                     <a href="<?php echo esc_url(home_url('/chinh-sach-ban-hang/')); ?>">Chính sách bán hàng</a>
-                    <?php if ($privacy_url) : ?><a href="<?php echo esc_url($privacy_url); ?>">Bảo mật</a><?php endif; ?>
+                    <?php foreach ((function_exists('tdt_legal_2027_links') ? tdt_legal_2027_links() : []) as $slug => $label) : ?>
+                        <a href="<?php echo esc_url(home_url('/' . $slug . '/')); ?>"><?php echo esc_html($label); ?></a>
+                    <?php endforeach; ?>
                     <a href="<?php echo esc_url(home_url('/sitemap_index.xml')); ?>">Sitemap</a>
                 </nav>
             </div>

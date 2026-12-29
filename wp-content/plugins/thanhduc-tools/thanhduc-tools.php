@@ -29,6 +29,7 @@ $thanhduc_tools_modules = [
 
     // v1.7.5.0: policy/contact integrity without changing business terms.
     'includes/policy-integrity-v1750.php',
+    'includes/legal-policy-2027.php',
 
     // v1.8.0: cart / checkout UX and conversion baseline.
     'includes/cart-checkout-v180.php',

@@ -640,3 +640,9 @@
         padding: 18px;
     }
 }
+
+/* Legal policy navigation, 2027 */
+.tdt-site-footer__bottom-inner { flex-wrap: wrap; gap: 10px; }
+.tdt-site-footer__bottom nav { flex-wrap: wrap; row-gap: 8px; min-width: 0; }
+.tdt-site-footer__bottom nav a { white-space: normal; }
+.tdt-site-footer__info li span:last-child { overflow-wrap: anywhere; }

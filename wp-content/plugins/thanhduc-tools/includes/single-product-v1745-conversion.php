@@ -99,6 +99,9 @@ add_action('woocommerce_single_product_summary', function () {
     echo '<span class="tdt-sp-stock__dot" aria-hidden="true"></span>';
     echo '<strong>' . esc_html($state['label']) . '</strong>';
     echo '</div>';
+    if (function_exists('tdt_legal_2027_product_condition')) {
+        echo '<div class="tdt-sp-condition"><strong>Tình trạng:</strong> ' . esc_html(tdt_legal_2027_product_condition($product)) . '</div>';
+    }
 }, 12);
 
 // Anchor immediately before WooCommerce cart/variation form (default priority 30).
@@ -130,6 +133,7 @@ add_action('woocommerce_single_product_summary', function () {
             <span class="tdt-sp-policy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="m9 11 2 2 4-4"/></svg></span>
             <div>
                 <strong>Giá niêm yết đã bao gồm thuế GTGT</strong>
+                <p>Thuế suất 10% từ 01/01/2027 đối với hàng hóa thuộc mức thuế này; các trường hợp khác theo quy định.</p>
                 <p>Chưa bao gồm công thợ lắp đặt tận nơi.</p>
             </div>
         </div>
@@ -150,7 +154,7 @@ add_action('woocommerce_single_product_summary', function () {
         <?php if ($warranty !== '') : ?>
             <div class="tdt-sp-policy-warranty"><strong>Bảo hành:</strong> <?php echo esc_html($warranty); ?></div>
         <?php endif; ?>
-        <a class="tdt-sp-policy-detail" href="<?php echo esc_url(home_url('/chinh-sach-giao-nhan-va-lap-dat/')); ?>">Xem chính sách giao nhận &amp; lắp đặt</a>
+        <a class="tdt-sp-policy-detail" href="<?php echo esc_url(home_url('/chinh-sach-van-chuyen/')); ?>">Xem chính sách giao nhận &amp; lắp đặt</a>
     </section>
     <?php
 }, 36);
