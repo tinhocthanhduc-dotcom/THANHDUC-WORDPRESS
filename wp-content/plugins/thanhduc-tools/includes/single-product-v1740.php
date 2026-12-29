@@ -184,11 +184,22 @@ add_filter('body_class', function($classes) {
     return array_values(array_unique($classes));
 }, 35);
 
+// Price context belongs beside the actual WooCommerce price, not in its calculation.
+add_action('woocommerce_single_product_summary', function () {
+    $product = function_exists('wc_get_product') ? wc_get_product(get_queried_object_id()) : false;
+    if (!$product || !is_a($product, 'WC_Product')) return;
+    if ((string) $product->get_price() !== '' && (float) $product->get_price() > 0) {
+        echo '<p class="tdt-sp-price-note">Đã gồm thuế GTGT · Chưa gồm công lắp đặt tận nơi</p>';
+    } else {
+        echo '<p class="tdt-sp-price-note tdt-sp-price-note--contact">Liên hệ báo giá</p>';
+    }
+}, 11);
+
 add_action('woocommerce_single_product_summary', function() {
     $data = thanhduc_single_product_v1740_collect_specs();
     if (empty($data['items'])) return;
     echo '<section class="tdt-sp-quick-specs" aria-label="Thông tin nhanh sản phẩm">';
-    echo '<div class="tdt-sp-quick-specs__heading">Thông tin nhanh</div><div class="tdt-sp-quick-specs__grid">';
+    echo '<div class="tdt-sp-quick-specs__heading">Đặc điểm nổi bật</div><div class="tdt-sp-quick-specs__grid">';
     foreach ($data['items'] as $item) {
         echo '<div class="tdt-sp-quick-spec"><span>' . esc_html($item['label']) . '</span><strong>' . esc_html($item['value']) . '</strong></div>';
     }

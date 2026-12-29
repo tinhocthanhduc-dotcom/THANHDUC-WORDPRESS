@@ -94,9 +94,59 @@
         }
     }
 
+    // Keep WooCommerce forms and gallery intact. Move only static information
+    // blocks into the gallery column on desktop, and restore them on mobile.
+    var detailLayout = null;
+
+    function arrangeProductDetails() {
+        var row = document.querySelector('.product-main .row.content-row');
+        if (!row) return;
+        var gallery = row.querySelector(':scope > .product-gallery');
+        var summary = row.querySelector(':scope > .product-info.summary, :scope > .product-summary');
+        if (!gallery || !summary) return;
+
+        if (!detailLayout || detailLayout.row !== row) {
+            var nodes = Array.prototype.slice.call(summary.children).filter(function (el) {
+                return el.matches('.product-short-description, .woocommerce-product-details__short-description, .tdt-sp-quick-specs, .tdt-sp-service-facts');
+            });
+            if (!nodes.length) return;
+            var detail = document.createElement('div');
+            detail.className = 'tdt-sp-gallery-details';
+            gallery.appendChild(detail);
+            detailLayout = {
+                row: row,
+                summary: summary,
+                detail: detail,
+                nodes: nodes,
+                media: window.matchMedia('(min-width: 850px)')
+            };
+            if (detailLayout.media.addEventListener) {
+                detailLayout.media.addEventListener('change', arrangeProductDetails);
+            } else {
+                detailLayout.media.addListener(arrangeProductDetails);
+            }
+        }
+
+        var layout = detailLayout;
+        var specs = layout.nodes.filter(function (el) { return el.matches('.tdt-sp-quick-specs'); });
+        var description = layout.nodes.filter(function (el) { return el.matches('.product-short-description, .woocommerce-product-details__short-description'); });
+        var policy = layout.nodes.filter(function (el) { return el.matches('.tdt-sp-service-facts'); });
+        var ordered = specs.concat(description, policy);
+        if (layout.media.matches) {
+            ordered.forEach(function (el) { layout.detail.appendChild(el); });
+            layout.detail.hidden = false;
+        } else {
+            // Buying/contact controls stay above static detail content on phones.
+            var before = layout.summary.querySelector(':scope > .product_meta, :scope > .social-icons');
+            ordered.forEach(function (el) { layout.summary.insertBefore(el, before || null); });
+            layout.detail.hidden = true;
+        }
+    }
+
     function run() {
         if (!document.body || !document.body.classList.contains('tdt-single-v1740')) return;
         markGalleryPriority();
+        arrangeProductDetails();
 
         var main = document.querySelector('.product-main');
         if (main) main.classList.add('tdt-single-product-ready');
