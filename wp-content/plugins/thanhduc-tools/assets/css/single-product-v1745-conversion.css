@@ -58,29 +58,100 @@ body.tdt-single-product .tdt-sp-buy-anchor {
 }
 
 body.tdt-single-product .tdt-sp-service-facts {
-    display:flex;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:6px;
-    margin:2px 0 8px;
-}
-body.tdt-single-product .tdt-sp-service-facts span {
-    min-height:27px;
-    display:inline-flex;
-    align-items:center;
-    padding:5px 8px;
-    border:1px solid #e2e7ed;
-    border-radius:7px;
+    margin:8px 0 12px;
+    padding:11px 12px;
+    border:1px solid #dce5ef;
+    border-radius:10px;
     background:#fff;
-    color:#596879;
-    font-size:9.8px;
-    font-weight:650;
-    line-height:1.25;
-}
-body.tdt-single-product .tdt-sp-service-facts strong {
-    margin-right:3px;
     color:#334155;
+    text-align:left;
+}
+body.tdt-single-product .tdt-sp-policy-heading {
+    margin:0 0 6px;
+    color:#183858;
+    font-size:13px;
     font-weight:800;
+    line-height:1.35;
+}
+body.tdt-single-product .tdt-sp-policy-row {
+    display:grid;
+    grid-template-columns:28px minmax(0,1fr);
+    gap:9px;
+    align-items:start;
+    padding:9px 0;
+    border-top:1px solid #e8edf3;
+}
+body.tdt-single-product .tdt-sp-policy-row--price {
+    background:#f0f9f4;
+    border:1px solid #d5eadd;
+    border-radius:7px;
+    padding:8px;
+    margin:0 0 2px;
+}
+body.tdt-single-product .tdt-sp-policy-icon {
+    display:grid;
+    place-items:center;
+    width:28px;
+    height:28px;
+    background:#eef4fb;
+    color:#1d568f;
+    border-radius:7px;
+}
+body.tdt-single-product .tdt-sp-policy-row--price .tdt-sp-policy-icon {
+    background:#e1f2e8;
+    color:#14783f;
+}
+body.tdt-single-product .tdt-sp-policy-icon svg {
+    width:19px;
+    height:19px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.6;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+body.tdt-single-product .tdt-sp-policy-row strong {
+    display:block;
+    color:#203a55;
+    font-size:12.5px;
+    font-weight:750;
+    line-height:1.4;
+}
+body.tdt-single-product .tdt-sp-policy-row--price strong { color:#146b38; }
+body.tdt-single-product .tdt-sp-policy-row p {
+    margin:2px 0 0;
+    color:#475569;
+    font-size:12px;
+    line-height:1.5;
+}
+body.tdt-single-product .tdt-sp-policy-links {
+    display:flex;
+    flex-wrap:wrap;
+    gap:5px 12px;
+    margin-top:4px;
+}
+body.tdt-single-product .tdt-sp-policy-links a,
+body.tdt-single-product .tdt-sp-policy-detail {
+    color:#1c5a9a;
+    font-size:12px;
+    font-weight:700;
+    line-height:1.45;
+    text-decoration:underline;
+    text-underline-offset:2px;
+}
+body.tdt-single-product .tdt-sp-policy-warranty {
+    padding:6px 0;
+    border-top:1px solid #e8edf3;
+    color:#475569;
+    font-size:12px;
+    line-height:1.4;
+}
+body.tdt-single-product .tdt-sp-policy-detail { display:inline-block; margin-top:3px; }
+@media (max-width:549px) {
+    body.tdt-single-product .tdt-sp-service-facts { padding:10px; }
+    body.tdt-single-product .tdt-sp-policy-row strong,
+    body.tdt-single-product .tdt-sp-policy-row p { font-size:13px; }
+    body.tdt-single-product .tdt-sp-policy-links a { padding:5px 0; }
 }
 
 body.tdt-single-product .tdt-sp-mobile-bar { display:none; }
@@ -88,16 +159,6 @@ body.tdt-single-product .tdt-sp-mobile-bar { display:none; }
 @media (max-width:849px) {
     body.tdt-single-product {
         padding-bottom:calc(70px + env(safe-area-inset-bottom));
-    }
-
-    body.tdt-single-product .tdt-sp-service-facts {
-        display:grid;
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:6px;
-    }
-    body.tdt-single-product .tdt-sp-service-facts span {
-        justify-content:flex-start;
-        min-width:0;
     }
 
     body.tdt-single-product .tdt-sp-mobile-bar {
@@ -152,11 +213,5 @@ body.tdt-single-product .tdt-sp-mobile-bar { display:none; }
         font-size:12px;
         font-weight:850;
         text-align:center;
-    }
-}
-
-@media (max-width:549px) {
-    body.tdt-single-product .tdt-sp-service-facts {
-        grid-template-columns:1fr;
     }
 }
