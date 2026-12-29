@@ -82,7 +82,15 @@ add_action('woocommerce_checkout_create_order', 'tdt_legal_2027_record_acceptanc
 
 // Category ancestry is authoritative only for specific groups. Do not guess condition
 // from brand/title, or treat an ambiguous printer/ink as new/genuine.
-function tdt_legal_2027_condition_from_slugs($slugs) {
+function tdt_legal_2027_condition_from_slugs($slugs, $name = '') {
+    // A legacy marketing category may also contain drums/parts. Do not call
+    // an explicitly identified spare part a cartridge or a new printer.
+    $plain = function_exists('remove_accents') ? remove_accents($name) : $name;
+    $plain = strtolower(trim($plain));
+    if (array_intersect($slugs, ['linh-kien-hop-muc', 'linh-kien-may-in', 'vat-tu-photocopy'])
+        || preg_match('/^(?:drum|cum drum|trong|cum trong|gat|chip|bao lua|rulo|linh kien)(?:[\s_-]|$)/i', $plain)) {
+        return 'Liên hệ xác nhận';
+    }
     $groups = [
         'Mực chính hãng' => ['muc-chinh-hang'],
         'Mực tương thích' => ['muc-thuong-hieu', 'muc-inkviet', 'muc-in-estar', 'muc-in-inkmax', 'muc-in-inkmax-muc-in-thuong-hieu', 'muc-jetmaster'],
@@ -112,5 +120,5 @@ function tdt_legal_2027_product_condition($product) {
             }
         }
     }
-    return tdt_legal_2027_condition_from_slugs($slugs);
+    return tdt_legal_2027_condition_from_slugs($slugs, (string) $product->get_name());
 }
