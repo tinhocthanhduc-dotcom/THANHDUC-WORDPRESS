@@ -1,0 +1,251 @@
+/* Six legal policy pages only. All copy remains in WordPress. */
+body.tdt-legal-policy-page #main {
+    background: #f4f7fa;
+}
+body.tdt-legal-policy-page #content.page-wrapper {
+    padding: 24px 0 56px;
+}
+.tdt-legal-layout, .tdt-legal-layout * {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+}
+.tdt-legal-layout {
+    --legal-blue: #194b7e;
+    --legal-ink: #182839;
+    --legal-muted: #53677a;
+    --legal-line: #e1e7ee;
+    color: var(--legal-ink);
+    max-width: 1160px;
+    margin: 0 auto;
+    font-size: 16px;
+    line-height: 1.7;
+}
+.tdt-legal-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 10px;
+    color: var(--legal-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 18px;
+}
+.tdt-legal-breadcrumb a {
+    color: var(--legal-blue);
+    text-decoration: none;
+}
+.tdt-legal-grid {
+    display: grid;
+    grid-template-areas: "sidebar document";
+    grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+    align-items: start;
+    gap: 22px;
+}
+.tdt-legal-document {
+    grid-area: document;
+    background: #fff;
+    border: 1px solid var(--legal-line);
+    border-radius: 13px;
+    box-shadow: 0 4px 18px rgba(25, 48, 76, .05);
+    min-width: 0;
+    padding: 32px 38px 40px;
+    overflow-wrap: anywhere;
+    color: var(--legal-ink);
+}
+.tdt-legal-kicker {
+    color: var(--legal-blue);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .075em;
+    line-height: 1.5;
+    margin: 0 0 15px;
+}
+.tdt-legal-kicker span {
+    font-size: 11px;
+    letter-spacing: 0;
+    border: 1px solid #c9dced;
+    background: #eef5fb;
+    border-radius: 5px;
+    padding: 2px 8px;
+}
+body.tdt-legal-policy-page .tdt-legal-document h1 {
+    color: var(--legal-ink) !important;
+    font-size: clamp(24px, 2.25vw, 32px) !important;
+    line-height: 1.27 !important;
+    font-weight: 750 !important;
+    letter-spacing: -.025em !important;
+    text-transform: none !important;
+    margin: 0 0 12px !important;
+    max-width: 100%;
+}
+body.tdt-legal-policy-page .tdt-legal-document > p:first-of-type {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    color: var(--legal-muted) !important;
+    margin: 0 0 27px !important;
+    padding: 0 0 22px;
+    border-bottom: 1px solid var(--legal-line);
+}
+.tdt-legal-document > p:first-of-type em {
+    font-style: normal;
+}
+body.tdt-legal-policy-page .tdt-legal-document h2 {
+    font-size: clamp(18px, 1.5vw, 22px) !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    color: var(--legal-blue) !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    border-left: 3px solid var(--legal-blue);
+    padding: 2px 0 2px 12px;
+    margin: 28px 0 13px !important;
+    overflow-wrap: break-word;
+}
+body.tdt-legal-policy-page .tdt-legal-document h2:first-of-type {
+    margin-top: 0 !important;
+}
+body.tdt-legal-policy-page .tdt-legal-document p,
+body.tdt-legal-policy-page .tdt-legal-document li {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+    color: var(--legal-ink);
+}
+.tdt-legal-document ul, .tdt-legal-document ol {
+    padding: 0 0 0 21px !important;
+    margin: 0 0 15px !important;
+}
+.tdt-legal-document li {
+    margin: 0 0 11px !important;
+    padding-left: 2px;
+}
+.tdt-legal-document li::marker {
+    color: #466c95;
+}
+.tdt-legal-document a {
+    color: var(--legal-blue) !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+.tdt-legal-sidebar {
+    grid-area: sidebar;
+    min-width: 0;
+}
+.tdt-legal-nav, .tdt-legal-help {
+    background: #fff;
+    border: 1px solid var(--legal-line);
+    border-radius: 12px;
+    box-shadow: 0 3px 16px rgba(25, 48, 76, .04);
+    overflow: hidden;
+}
+.tdt-legal-nav-title {
+    font-weight: 700;
+    color: var(--legal-ink);
+    font-size: 16px;
+    padding: 17px 15px 13px;
+    border-bottom: 1px solid var(--legal-line);
+}
+.tdt-legal-nav ul {
+    margin: 0 !important;
+    list-style: none !important;
+    padding: 6px !important;
+}
+.tdt-legal-nav li {
+    margin: 0 !important;
+    list-style: none !important;
+}
+.tdt-legal-nav a {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 12px;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 8px;
+    border-radius: 7px;
+    color: #30475e !important;
+    font-size: 14px !important;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+}
+.tdt-legal-nav a:hover {
+    background: #f4f7fa;
+}
+.tdt-legal-nav a.is-current {
+    background: #eaf2fa;
+    color: #154b7b !important;
+    font-weight: 700;
+}
+.tdt-legal-nav-number {
+    background: #f0f3f7;
+    color: #526b82;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 0;
+}
+.tdt-legal-nav a.is-current .tdt-legal-nav-number {
+    background: #194b7e;
+    color: #fff;
+}
+.tdt-legal-nav-arrow {
+    font-size: 19px;
+    justify-self: end;
+    color: #5a7792;
+}
+.tdt-legal-help {
+    margin-top: 16px;
+    padding: 17px 15px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.tdt-legal-help strong {
+    font-size: 15px;
+    color: var(--legal-ink);
+}
+.tdt-legal-help p {
+    margin: 5px 0 11px !important;
+    color: var(--legal-muted);
+}
+.tdt-legal-help a {
+    display: block;
+    color: var(--legal-blue) !important;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.tdt-legal-help-email { margin-top: 5px; font-size: 13px !important; }
+.tdt-legal-layout a:focus-visible { outline: 2px solid #194b7e; outline-offset: 3px; }
+@media (max-width: 850px) {
+    body.tdt-legal-policy-page #content.page-wrapper {
+        padding: 15px 0 32px;
+    }
+    .tdt-legal-grid {
+        grid-template-areas: "document" "sidebar";
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+    }
+    .tdt-legal-document {
+        padding: 24px 22px 30px;
+    }
+    .tdt-legal-breadcrumb { margin-bottom: 12px; }
+}
+@media (max-width: 480px) {
+    .tdt-legal-document { padding: 20px 16px 24px; border-radius: 10px; }
+    body.tdt-legal-policy-page .tdt-legal-document h1 { font-size: 24px !important; }
+    body.tdt-legal-policy-page .tdt-legal-document h2 { font-size: 18px !important; }
+    body.tdt-legal-policy-page .tdt-legal-document li,
+    body.tdt-legal-policy-page .tdt-legal-document p { font-size: 15px !important; }
+    .tdt-legal-nav a { min-height: 47px; }
+}
+@media print {
+    .tdt-legal-sidebar, .tdt-legal-breadcrumb { display: none !important; }
+    .tdt-legal-grid { display: block; }
+    .tdt-legal-document { border: none; box-shadow: none; padding: 0; }
+}
