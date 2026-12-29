@@ -4,6 +4,7 @@ on:
     paths:
       - 'wp-content/plugins/thanhduc-tools/**'
       - 'tests/legal-policy-2027.php'
+      - 'tests/legal-policy-layout-2027.php'
       - '.github/workflows/legal-policy-test.yml'
 jobs:
   legal-policy:
@@ -15,3 +16,4 @@ jobs:
           php -v
           find wp-content/plugins/thanhduc-tools -name '*.php' -print0 | xargs -0 -n1 php -l
           php tests/legal-policy-2027.php
+          php tests/legal-policy-layout-2027.php
