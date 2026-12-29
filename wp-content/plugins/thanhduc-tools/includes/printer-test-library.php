@@ -48,7 +48,7 @@ add_filter('the_content', function ($content) {
     $entry = '<div class="tdt-home-printer-test-link"><a href="' . esc_url($url) . '">'
         . '<span class="tdt-home-printer-test-icon" aria-hidden="true">PDF</span>'
         . '<span class="tdt-home-printer-test-copy"><strong>Tải file test máy in</strong>'
-        . '<span>4 bộ tài liệu A4, A3 · PDF miễn phí</span></span>'
+        . '<span>A4, A3, tem 100 × 150 mm · PDF miễn phí</span></span>'
         . '<span class="tdt-home-printer-test-cta">Xem &amp; tải <span aria-hidden="true">→</span></span>'
         . '</a></div>';
     return $entry . $content;
