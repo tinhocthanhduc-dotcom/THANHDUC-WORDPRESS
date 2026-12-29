@@ -215,3 +215,5 @@ body.tdt-single-product .tdt-sp-mobile-bar { display:none; }
         text-align:center;
     }
 }
+
+.tdt-sp-condition { font-size: .92em; margin: 4px 0 10px; color: #263b50; }

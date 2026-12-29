@@ -25,6 +25,9 @@ if (!function_exists('tdt_v1750_is_policy_post')) {
         }
 
         $slug = (string) $post->post_name;
+        if (function_exists('tdt_legal_2027_links') && array_key_exists($slug, tdt_legal_2027_links())) {
+            return false; // Preserve the new official policy wording verbatim.
+        }
         if (
             strpos($slug, 'chinh-sach-') === 0 ||
             strpos($slug, 'dieu-khoan-bao-hanh-') === 0 ||

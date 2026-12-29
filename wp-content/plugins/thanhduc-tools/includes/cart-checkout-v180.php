@@ -229,9 +229,9 @@ add_action('woocommerce_review_order_before_payment', function () {
 }, 5);
 
 add_action('woocommerce_review_order_after_submit', function () {
-    $payment_url = home_url('/hinh-thuc-thanh-toan/');
-    $delivery_url = home_url('/chinh-sach-giao-nhan-va-lap-dat/');
-    $returns_url = home_url('/chinh-sach-doi-va-tra-hang/');
+    $payment_url = home_url('/chinh-sach-thanh-toan/');
+    $delivery_url = home_url('/chinh-sach-van-chuyen/');
+    $returns_url = home_url('/chinh-sach-bao-hanh-doi-tra/');
 
     echo '<div class="tdt-checkout-policy-links" aria-label="Chính sách mua hàng">';
     echo '<span>Thông tin tham khảo:</span>';
