@@ -55,4 +55,6 @@ foreach ([
     [['muc-in','muc-nap-chai'],'Liên hệ xác nhận'],
     [['linh-kien-may-in'],'Liên hệ xác nhận'],
 ] as [$slugs,$expected]) check(tdt_legal_2027_condition_from_slugs($slugs)===$expected,'condition '.implode(',',$slugs));
-echo "PASS: policy links, checkout missing/accepted/unavailable, acceptance evidence, 7 condition cases\n";
+check(tdt_legal_2027_condition_from_slugs(['muc-thuong-hieu'], 'Drum-2385') === 'Liên hệ xác nhận','drum placed in toner category not mislabeled');
+check(tdt_legal_2027_condition_from_slugs(['muc-thuong-hieu'], 'Hop muc 071H co chip') === 'Mực tương thích','cartridge with chip still recognized');
+echo "PASS: policy links, checkout missing/accepted/unavailable, acceptance evidence, 9 condition cases\n";
