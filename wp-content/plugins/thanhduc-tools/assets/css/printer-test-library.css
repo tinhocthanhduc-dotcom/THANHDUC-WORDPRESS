@@ -1,0 +1,59 @@
+/* Only the homepage entry and the dedicated printer test post are styled. */
+.tdt-home-printer-test-link{max-width:1200px;margin:12px auto 14px;padding:0 15px;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.tdt-home-printer-test-link>a{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;border:1px solid #dbe4ed;border-radius:10px;background:#f4f8fc;color:#172b45!important;text-decoration:none!important;box-sizing:border-box}
+.tdt-home-printer-test-link>a:hover{border-color:#b91c24;background:#fff8f8}
+.tdt-home-printer-test-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;background:#b91c24;color:#fff;font-size:12px;font-weight:800;border-radius:8px}
+.tdt-home-printer-test-copy{display:flex;flex:1;min-width:0;flex-direction:column;line-height:1.4}
+.tdt-home-printer-test-copy strong{font-size:16px;color:#172b45}
+.tdt-home-printer-test-copy>span{font-size:12px;color:#475569}
+.tdt-home-printer-test-cta{font-weight:750;color:#b91c24;white-space:nowrap;font-size:14px}
+body.tdt-printer-test-downloads.tdt-single-post-v1836 .tdt-post-reading{max-width:1100px!important;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body.tdt-printer-test-downloads.tdt-single-post-v1836 .entry-title.tdt-post-title{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:clamp(25px,3vw,37px);line-height:1.25;letter-spacing:-.025em}
+body.tdt-printer-test-downloads .tdt-post-meta__read,body.tdt-printer-test-downloads .tdt-post-meta__dot{display:none}
+.tdt-doclib{--tdt-doc-ink:#172b45;--tdt-doc-muted:#475569;--tdt-doc-red:#b91c24;--tdt-doc-border:#dce3eb;font-size:15px;line-height:1.6;color:var(--tdt-doc-ink)}
+.tdt-doclib *{box-sizing:border-box}
+.tdt-doclib .tdt-doc-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 28px;background:#f2f6fb;border:1px solid #dbe5ee;border-radius:16px;margin:0 0 26px}
+.tdt-doclib .tdt-doc-hero-copy{max-width:680px}
+.tdt-doclib .tdt-doc-eyebrow{display:block;font-size:12px;letter-spacing:.09em;font-weight:800;color:var(--tdt-doc-red);text-transform:uppercase;margin-bottom:8px}
+.tdt-doclib .tdt-doc-hero h2{font:750 clamp(21px,2.5vw,27px)/1.25 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--tdt-doc-ink);margin:0 0 8px;padding:0;letter-spacing:-.02em}
+.tdt-doclib .tdt-doc-hero p{margin:0;color:var(--tdt-doc-muted);font-size:15px;line-height:1.6}
+.tdt-doclib .tdt-doc-summary{flex:0 0 122px;text-align:center;display:flex;flex-direction:column;padding:14px;border:1px solid var(--tdt-doc-border);border-radius:12px;background:#fff;color:var(--tdt-doc-muted);font-size:12px;line-height:1.5}
+.tdt-doclib .tdt-doc-summary strong{font-size:32px;line-height:1.1;color:var(--tdt-doc-ink)}
+.tdt-doclib .tdt-doc-section-title{font:750 22px/1.35 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--tdt-doc-ink);margin:0 0 14px;padding:0;letter-spacing:-.01em}
+.tdt-doclib .tdt-doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 0 28px}
+.tdt-doclib .tdt-doc-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--tdt-doc-border);border-radius:14px;padding:21px;background:#fff;box-shadow:0 3px 10px rgba(23,43,69,.045)}
+.tdt-doclib .tdt-doc-card-head{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.tdt-doclib .tdt-doc-mark{display:grid;place-items:center;flex:0 0 48px;height:56px;border:1px solid #f0c9cb;background:#fff4f4;border-radius:8px;color:var(--tdt-doc-red);font-size:13px;font-weight:800;letter-spacing:.05em}
+.tdt-doclib .tdt-doc-index{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;margin-bottom:2px}
+.tdt-doclib .tdt-doc-card h3{font:750 19px/1.3 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--tdt-doc-ink);margin:0;padding:0;letter-spacing:-.01em}
+.tdt-doclib .tdt-doc-badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0}
+.tdt-doclib .tdt-doc-badges span{white-space:nowrap;font-size:12px;padding:4px 8px;border-radius:6px;border:1px solid #e2e8f0;background:#f8fafc;color:#334155;font-weight:600}
+.tdt-doclib .tdt-doc-card p{margin:0 0 16px;color:var(--tdt-doc-muted);line-height:1.6;font-size:14px}
+.tdt-doclib .tdt-doc-actions{display:flex;align-items:stretch;gap:9px;margin-top:auto}
+.tdt-doclib .tdt-doc-download,.tdt-doclib .tdt-doc-preview{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:9px 13px;border-radius:8px;font:700 14px/1.3 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-decoration:none!important;transition:background-color .15s}
+.tdt-doclib .tdt-doc-download{flex:1;background:var(--tdt-doc-red);color:#fff!important;border:1px solid var(--tdt-doc-red)}
+.tdt-doclib .tdt-doc-download:hover{background:#96151c;color:#fff!important}
+.tdt-doclib .tdt-doc-preview{flex:1;background:#fff;color:#294863!important;border:1px solid #c7d3df}
+.tdt-doclib .tdt-doc-preview:hover{background:#eff4f8}
+.tdt-doclib a:focus-visible,.tdt-home-printer-test-link a:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+.tdt-doclib .tdt-doc-guide{border:1px solid var(--tdt-doc-border);border-radius:14px;background:#f8fafc;padding:24px;margin:0 0 16px}
+.tdt-doclib .tdt-doc-guide ol{margin:0 0 0 20px;padding:0;line-height:1.65}
+.tdt-doclib .tdt-doc-guide li{padding-left:4px;margin-bottom:8px;color:var(--tdt-doc-muted)}
+.tdt-doclib .tdt-doc-note{margin:0 0 24px;padding:13px 16px;border-left:3px solid #c98a24;background:#fffaf0;color:#5b4526;font-size:13px;line-height:1.6}
+.tdt-doclib .tdt-doc-help{margin:0 0 20px;color:var(--tdt-doc-muted)}
+@media(max-width:640px){
+ .tdt-home-printer-test-link{margin:9px auto;padding:0 12px}
+ .tdt-home-printer-test-link>a{padding:9px 10px;gap:9px}
+ .tdt-home-printer-test-icon{flex-basis:34px;width:34px;height:36px;font-size:11px}
+ .tdt-home-printer-test-copy strong{font-size:14px}
+ .tdt-home-printer-test-copy>span{font-size:11px}
+ .tdt-home-printer-test-cta{font-size:12px}
+ .tdt-doclib .tdt-doc-hero{padding:18px;flex-direction:column;align-items:stretch;gap:12px;margin-bottom:18px}
+ .tdt-doclib .tdt-doc-summary{flex:auto;flex-direction:row;align-items:center;gap:8px;padding:9px 12px;text-align:left}
+ .tdt-doclib .tdt-doc-summary strong{font-size:22px}
+ .tdt-doclib .tdt-doc-grid{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:18px}
+ .tdt-doclib .tdt-doc-card{padding:16px}
+ .tdt-doclib .tdt-doc-guide{padding:18px}
+ .tdt-doclib .tdt-doc-section-title{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){.tdt-doclib .tdt-doc-download,.tdt-doclib .tdt-doc-preview{transition:none}}

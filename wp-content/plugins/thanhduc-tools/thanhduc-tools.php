@@ -161,6 +161,7 @@ $thanhduc_tools_modules = [
     'includes/homepage-step6r-service-band.php',
     'includes/homepage-step6r-conversion.php',
     'includes/homepage-step6t-final.php',
+    'includes/printer-test-library.php',
 ];
 
 if (
