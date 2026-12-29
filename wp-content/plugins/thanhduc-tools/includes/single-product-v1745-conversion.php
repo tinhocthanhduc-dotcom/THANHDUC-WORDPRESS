@@ -116,6 +116,10 @@ add_action('woocommerce_single_product_summary', function () {
     }
 
     $warranty = tdt_v1745_warranty_value($product);
+    // Only fill absent warranties for confirmed ink. Keep any explicit product data.
+    if ($warranty === '' && function_exists('tdt_legal_2027_ink_warranty')) {
+        $warranty = tdt_legal_2027_ink_warranty(tdt_legal_2027_product_condition($product));
+    }
     // Warranty is already visible in the quick specifications when present.
     if ($warranty !== '' && function_exists('thanhduc_single_product_v1740_collect_specs')) {
         $specs = thanhduc_single_product_v1740_collect_specs($product);
