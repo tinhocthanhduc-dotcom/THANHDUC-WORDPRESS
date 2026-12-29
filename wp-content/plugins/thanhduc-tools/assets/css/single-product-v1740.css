@@ -556,3 +556,107 @@ body.tdt-single-product .product-footer .related-products-wrapper { padding:18px
     body.tdt-single-product .tdt-sp-quick-specs { padding:11px 12px; margin-top:12px; }
     body.tdt-single-product .product-footer .woocommerce-tabs { padding:8px 10px; }
 }
+
+/* Product feedback 2026-12-29: keep the gallery in normal flow and the
+   purchase/policy blocks together. Never resize the genuine image file. */
+body.tdt-single-product .product-main .row.content-row > .product-gallery > .is-sticky-column {
+    position:static!important;
+    height:auto!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    transform:none!important;
+}
+body.tdt-single-product .product-main .row.content-row > .product-gallery > .is-sticky-column > .is-sticky-column__inner {
+    position:relative!important;
+    inset:auto!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    margin:0!important;
+    transform:none!important;
+}
+body.tdt-single-product .product-gallery .product-gallery-default { margin:0; }
+body.tdt-single-product .product-gallery .woocommerce-product-gallery {
+    margin:0;
+    border:0;
+    overflow:visible;
+}
+body.tdt-single-product .product-gallery .woocommerce-product-gallery__wrapper {
+    border:1px solid #e4e8ef;
+    border-radius:9px;
+    background:#fff;
+}
+body.tdt-single-product .product-gallery .woocommerce-product-gallery__wrapper .woocommerce-product-gallery__image {
+    min-height:clamp(230px,28vw,390px);
+    justify-content:center;
+    align-items:center;
+}
+body.tdt-single-product .product-gallery .woocommerce-product-gallery__image > a {
+    display:flex;
+    width:100%;
+    align-items:center;
+    justify-content:center;
+}
+body.tdt-single-product .product-gallery .woocommerce-product-gallery__wrapper .woocommerce-product-gallery__image img {
+    max-width:94%;
+    max-height:clamp(210px,27vw,370px);
+    object-fit:contain;
+    object-position:center;
+}
+body.tdt-single-product .product-gallery .flex-control-thumbs {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:10px 0 0!important;
+    padding:0;
+    list-style:none;
+}
+body.tdt-single-product .product-gallery .flex-control-thumbs li {
+    float:none!important;
+    flex:0 0 66px;
+    width:66px!important;
+    margin:0!important;
+}
+body.tdt-single-product .product-gallery .flex-control-thumbs img {
+    display:block;
+    width:100%;
+    height:58px;
+    object-fit:contain;
+    padding:3px;
+    border:1px solid #e4e8ef;
+    border-radius:6px;
+    background:#fff;
+}
+body.tdt-single-product .product-gallery .flex-control-thumbs img.flex-active { border-color:var(--tdt-sp-red); }
+body.tdt-single-product .tdt-sp-gallery-details { position:relative; clear:both; margin-top:16px; }
+body.tdt-single-product .summary .tdt-sp-trust { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin:8px 0 12px; }
+body.tdt-single-product .summary .tdt-sp-trust span {
+    min-width:0;
+    min-height:36px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    padding:5px 4px;
+    font-size:clamp(9.5px,0.85vw,11px);
+    line-height:1.35;
+    text-align:center;
+    overflow-wrap:anywhere;
+}
+body.tdt-single-product .summary .tdt-sp-trust svg { flex:0 0 12px; width:12px; height:12px; }
+body.tdt-single-product .summary .tdt-sp-service-facts { margin:8px 0 9px; }
+body.tdt-single-product .summary .tdt-sp-service-facts .tdt-sp-policy-heading { font-size:14px; }
+body.tdt-single-product .summary .tdt-sp-service-facts .tdt-sp-policy-row p { font-size:12px; }
+body.tdt-single-product .tdt-sp-content-nav { justify-content:flex-end; }
+@media (min-width:850px) {
+    body.tdt-single-product .product-main .row.content-row > .product-gallery { flex:0 0 53%; max-width:53%; }
+    body.tdt-single-product .product-main .row.content-row > .product-info,
+    body.tdt-single-product .product-main .row.content-row > .product-summary { flex:0 0 47%; max-width:47%; }
+}
+@media (max-width:849px) {
+    body.tdt-single-product .product-gallery .woocommerce-product-gallery__wrapper .woocommerce-product-gallery__image { min-height:235px; }
+    body.tdt-single-product .product-gallery .woocommerce-product-gallery__wrapper .woocommerce-product-gallery__image img { max-height:225px; }
+}

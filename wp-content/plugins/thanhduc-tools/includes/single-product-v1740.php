@@ -184,14 +184,12 @@ add_filter('body_class', function($classes) {
     return array_values(array_unique($classes));
 }, 35);
 
-// Price context belongs beside the actual WooCommerce price, not in its calculation.
+// Show a price status only when no price is published; VAT/install policy is below.
 add_action('woocommerce_single_product_summary', function () {
     $product = function_exists('wc_get_product') ? wc_get_product(get_queried_object_id()) : false;
     if (!$product || !is_a($product, 'WC_Product')) return;
-    if ((string) $product->get_price() !== '' && (float) $product->get_price() > 0) {
-        echo '<p class="tdt-sp-price-note">Đã gồm thuế GTGT · Chưa gồm công lắp đặt tận nơi</p>';
-    } else {
-        echo '<p class="tdt-sp-price-note tdt-sp-price-note--contact">Liên hệ báo giá</p>';
+    if ((string) $product->get_price() === '' || (float) $product->get_price() <= 0) {
+        echo '<p class="tdt-sp-price-note tdt-sp-price-note--contact">Giá: liên hệ</p>';
     }
 }, 11);
 
@@ -245,9 +243,7 @@ add_action('woocommerce_after_single_product_summary', function() {
     $has_description = $product && is_a($product, 'WC_Product') && trim((string) $product->get_description()) !== '';
     $has_specs = $product && is_a($product, 'WC_Product') && $product->has_attributes();
     if (!$has_description && !$has_specs) return;
-    echo '<nav class="tdt-sp-content-nav" aria-label="Điều hướng nội dung sản phẩm">';
-    if ($has_description) echo '<a href="#tab-description">Mô tả</a>';
-    if ($has_specs) echo '<a href="#tab-additional_information">Thông số</a>';
+    echo '<nav class="tdt-sp-content-nav" aria-label="Sản phẩm liên quan">';
     echo '<a href="#tdt-related-products">Sản phẩm liên quan</a></nav>';
 }, 4);
 
