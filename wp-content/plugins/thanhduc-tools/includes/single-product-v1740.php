@@ -237,6 +237,18 @@ add_action('woocommerce_single_product_summary', function() {
     <?php
 }, 35);
 
+// Rename only real WooCommerce tabs; preserve keys, callbacks and existing order.
+add_filter('woocommerce_product_tabs', function ($tabs) {
+    if (!function_exists('is_product') || !is_product()) return $tabs;
+    if (isset($tabs['description'])) {
+        $tabs['description']['title'] = 'Chi tiết sản phẩm';
+    }
+    if (isset($tabs['additional_information'])) {
+        $tabs['additional_information']['title'] = 'Thông số kỹ thuật';
+    }
+    return $tabs;
+}, 99);
+
 add_action('woocommerce_after_single_product_summary', function() {
     if (!function_exists('is_product') || !is_product()) return;
     global $product;
