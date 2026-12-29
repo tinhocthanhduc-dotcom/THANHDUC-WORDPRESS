@@ -47,6 +47,46 @@ add_filter('woocommerce_get_terms_and_conditions_checkbox_text', function ($text
 }, 100);
 add_filter('woocommerce_terms_is_checked_default', '__return_false', 100);
 
+// Only the checkout disclosure: preserve the registration text and required consent.
+function tdt_legal_2027_checkout_privacy_text($text, $type) {
+    if ($type !== 'checkout' || !tdt_legal_2027_privacy_page(0)) {
+        return $text;
+    }
+    return 'Dữ liệu cá nhân của bạn sẽ được sử dụng để xử lý đơn hàng và các mục đích nêu tại <a href="' .
+        esc_url(home_url('/chinh-sach-bao-ve-du-lieu-ca-nhan/')) .
+        '" target="_blank" rel="noopener noreferrer">Chính sách bảo vệ dữ liệu cá nhân</a>.';
+}
+add_filter('woocommerce_get_privacy_policy_text', 'tdt_legal_2027_checkout_privacy_text', 100, 2);
+
+// The 2017 payment article is retained in WordPress for audit/editing but is
+// superseded by the published 2027 page. Never remove unrelated legacy policies.
+function tdt_legal_2027_is_old_payment($post) {
+    return $post && (int) $post->ID === 3059 && $post->post_type === 'post'
+        && $post->post_name === 'hinh-thuc-thanh-toan';
+}
+function tdt_legal_2027_hide_old_payment($query) {
+    if (is_admin() || !$query->is_main_query() || !$query->is_category('chinh-sach-ban-hang')
+        || !tdt_legal_2027_page_id('chinh-sach-thanh-toan')) {
+        return;
+    }
+    $post = get_post(3059);
+    if (tdt_legal_2027_is_old_payment($post)) {
+        $excluded = array_map('intval', (array) $query->get('post__not_in'));
+        $query->set('post__not_in', array_values(array_unique(array_merge($excluded, [3059]))));
+    }
+}
+add_action('pre_get_posts', 'tdt_legal_2027_hide_old_payment', 20);
+add_action('template_redirect', function () {
+    if (is_admin() || is_preview() || is_feed() || !is_singular('post')
+        || !tdt_legal_2027_is_old_payment(get_queried_object())
+        || !tdt_legal_2027_page_id('chinh-sach-thanh-toan')) {
+        return;
+    }
+    wp_safe_redirect(home_url('/chinh-sach-thanh-toan/'), 301);
+    exit;
+}, 5);
+
+
 // Use native checkbox and enforce server-side even if a crafted request omits terms-field.
 function tdt_legal_2027_validate_checkout($data, $errors) {
     if (!tdt_legal_2027_terms_page(0) || !tdt_legal_2027_privacy_page(0)) {
@@ -88,12 +128,12 @@ function tdt_legal_2027_condition_from_slugs($slugs, $name = '') {
     $plain = function_exists('remove_accents') ? remove_accents($name) : $name;
     $plain = strtolower(trim($plain));
     if (array_intersect($slugs, ['linh-kien-hop-muc', 'linh-kien-may-in', 'vat-tu-photocopy'])
-        || preg_match('/^(?:drum|cum drum|trong|cum trong|gat|chip|bao lua|rulo|linh kien)(?:[\s_-]|$)/i', $plain)) {
+        || preg_match('/^(?:drum|cum drum|bo drum|trong|cum trong|bo trong|gat|chip|bao lua|rulo|linh kien)(?:[\s_-]|$)/i', $plain)) {
         return 'Liên hệ xác nhận';
     }
     $groups = [
         'Mực chính hãng' => ['muc-chinh-hang'],
-        'Mực tương thích' => ['muc-thuong-hieu', 'muc-inkviet', 'muc-in-estar', 'muc-in-inkmax', 'muc-in-inkmax-muc-in-thuong-hieu', 'muc-jetmaster'],
+        'Mực tương thích' => ['muc-gia-re', 'muc-thuong-hieu', 'muc-inkviet', 'muc-in-estar', 'muc-in-inkmax', 'muc-in-inkmax-muc-in-thuong-hieu', 'muc-jetmaster'],
         'Máy mới' => ['may-in', 'may-scan-moi'],
         'Đã qua sử dụng' => ['may-in-cu'],
     ];
@@ -121,4 +161,16 @@ function tdt_legal_2027_product_condition($product) {
         }
     }
     return tdt_legal_2027_condition_from_slugs($slugs, (string) $product->get_name());
+}
+
+// Fallback warranty wording is limited to confirmed ink classification and follows
+// the public 2027 policy. A product-specific warranty always takes precedence.
+function tdt_legal_2027_ink_warranty($condition) {
+    if ($condition === 'Mực chính hãng') {
+        return 'Lỗi kỹ thuật theo chính sách hãng hoặc thời hạn ghi trên tem Thành Đức.';
+    }
+    if ($condition === 'Mực tương thích') {
+        return 'Lỗi kỹ thuật đến hết mực hoặc theo thời hạn ghi trên tem Thành Đức.';
+    }
+    return '';
 }
