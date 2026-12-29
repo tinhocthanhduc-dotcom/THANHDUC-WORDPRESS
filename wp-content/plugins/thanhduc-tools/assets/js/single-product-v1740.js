@@ -107,7 +107,7 @@
 
         if (!detailLayout || detailLayout.row !== row) {
             var nodes = Array.prototype.slice.call(summary.children).filter(function (el) {
-                return el.matches('.product-short-description, .woocommerce-product-details__short-description, .tdt-sp-quick-specs, .tdt-sp-service-facts');
+                return el.matches('.product-short-description, .woocommerce-product-details__short-description, .tdt-sp-quick-specs');
             });
             if (!nodes.length) return;
             var detail = document.createElement('div');
@@ -130,8 +130,7 @@
         var layout = detailLayout;
         var specs = layout.nodes.filter(function (el) { return el.matches('.tdt-sp-quick-specs'); });
         var description = layout.nodes.filter(function (el) { return el.matches('.product-short-description, .woocommerce-product-details__short-description'); });
-        var policy = layout.nodes.filter(function (el) { return el.matches('.tdt-sp-service-facts'); });
-        var ordered = specs.concat(description, policy);
+        var ordered = specs.concat(description);
         if (layout.media.matches) {
             ordered.forEach(function (el) { layout.detail.appendChild(el); });
             layout.detail.hidden = false;

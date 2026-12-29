@@ -113,8 +113,16 @@ add_action('woocommerce_single_product_summary', function () {
     }
 
     $warranty = tdt_v1745_warranty_value($product);
-    $phone = preg_replace('/\D+/', '', (string) apply_filters('thanhduc_single_product_phone', '0888304668'));
-    $zalo = (string) apply_filters('thanhduc_single_product_zalo_url', 'https://zalo.me/0888304668');
+    // Warranty is already visible in the quick specifications when present.
+    if ($warranty !== '' && function_exists('thanhduc_single_product_v1740_collect_specs')) {
+        $specs = thanhduc_single_product_v1740_collect_specs($product);
+        foreach ((array) ($specs['items'] ?? []) as $item) {
+            if (($item['label'] ?? '') === 'Bảo hành' && !empty($item['value'])) {
+                $warranty = '';
+                break;
+            }
+        }
+    }
     ?>
     <section class="tdt-sp-service-facts" aria-label="Giá, giao hàng và lắp đặt">
         <div class="tdt-sp-policy-heading">Giá &amp; chính sách giao nhận</div>
@@ -136,11 +144,7 @@ add_action('woocommerce_single_product_summary', function () {
             <span class="tdt-sp-policy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6a5 5 0 0 0-6 6L3 17l4 4 5-5a5 5 0 0 0 6-6l-4 4-4-4 4-4Z"/></svg></span>
             <div>
                 <strong>Cần thợ lắp đặt tận nơi?</strong>
-                <p>Thành Đức báo giá công lắp theo số lượng và khoảng cách đi lại.</p>
-                <div class="tdt-sp-policy-links">
-                    <a href="tel:<?php echo esc_attr($phone); ?>">Gọi báo giá lắp đặt</a>
-                    <a href="<?php echo esc_url($zalo); ?>" target="_blank" rel="noopener">Nhắn Zalo</a>
-                </div>
+                <p>Liên hệ Thành Đức để báo giá công lắp theo số lượng và khoảng cách đi lại.</p>
             </div>
         </div>
         <?php if ($warranty !== '') : ?>
