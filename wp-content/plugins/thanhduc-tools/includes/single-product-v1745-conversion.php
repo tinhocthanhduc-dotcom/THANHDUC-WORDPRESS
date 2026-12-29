@@ -113,13 +113,42 @@ add_action('woocommerce_single_product_summary', function () {
     }
 
     $warranty = tdt_v1745_warranty_value($product);
-    echo '<div class="tdt-sp-service-facts" aria-label="Dịch vụ bán hàng">';
-    if ($warranty !== '') {
-        echo '<span><strong>Bảo hành:</strong> ' . esc_html($warranty) . '</span>';
-    }
-    echo '<span>Hỗ trợ giao/lắp tại TP.HCM</span>';
-    echo '<span>Giao hàng toàn quốc</span>';
-    echo '</div>';
+    $phone = preg_replace('/\D+/', '', (string) apply_filters('thanhduc_single_product_phone', '0888304668'));
+    $zalo = (string) apply_filters('thanhduc_single_product_zalo_url', 'https://zalo.me/0888304668');
+    ?>
+    <section class="tdt-sp-service-facts" aria-label="Giá, giao hàng và lắp đặt">
+        <div class="tdt-sp-policy-heading">Giá &amp; chính sách giao nhận</div>
+        <div class="tdt-sp-policy-row tdt-sp-policy-row--price">
+            <span class="tdt-sp-policy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="m9 11 2 2 4-4"/></svg></span>
+            <div>
+                <strong>Giá niêm yết đã bao gồm thuế GTGT</strong>
+                <p>Chưa bao gồm công thợ lắp đặt tận nơi.</p>
+            </div>
+        </div>
+        <div class="tdt-sp-policy-row">
+            <span class="tdt-sp-policy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h12v12H3zM15 9h4l3 4v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
+            <div>
+                <strong>Giao hàng toàn quốc</strong>
+                <p>Qua đơn vị vận chuyển hoặc chọn gói giao 4 giờ tại nội thành TP.HCM. Phí và thời gian giao được xác nhận theo đơn hàng.</p>
+            </div>
+        </div>
+        <div class="tdt-sp-policy-row">
+            <span class="tdt-sp-policy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6a5 5 0 0 0-6 6L3 17l4 4 5-5a5 5 0 0 0 6-6l-4 4-4-4 4-4Z"/></svg></span>
+            <div>
+                <strong>Cần thợ lắp đặt tận nơi?</strong>
+                <p>Thành Đức báo giá công lắp theo số lượng và khoảng cách đi lại.</p>
+                <div class="tdt-sp-policy-links">
+                    <a href="tel:<?php echo esc_attr($phone); ?>">Gọi báo giá lắp đặt</a>
+                    <a href="<?php echo esc_url($zalo); ?>" target="_blank" rel="noopener">Nhắn Zalo</a>
+                </div>
+            </div>
+        </div>
+        <?php if ($warranty !== '') : ?>
+            <div class="tdt-sp-policy-warranty"><strong>Bảo hành:</strong> <?php echo esc_html($warranty); ?></div>
+        <?php endif; ?>
+        <a class="tdt-sp-policy-detail" href="<?php echo esc_url(home_url('/chinh-sach-giao-nhan-va-lap-dat/')); ?>">Xem chính sách giao nhận &amp; lắp đặt</a>
+    </section>
+    <?php
 }, 36);
 
 add_action('wp_footer', function () {
