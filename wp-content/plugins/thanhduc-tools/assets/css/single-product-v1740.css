@@ -660,3 +660,62 @@ body.tdt-single-product .tdt-sp-content-nav { justify-content:flex-end; }
     body.tdt-single-product .product-gallery .woocommerce-product-gallery__wrapper .woocommerce-product-gallery__image { min-height:235px; }
     body.tdt-single-product .product-gallery .woocommerce-product-gallery__wrapper .woocommerce-product-gallery__image img { max-height:225px; }
 }
+
+/* Product tab polish 2026-12-29: neutralize Flatsome's negative nav-line
+   margin and top indicator so both tabs sit inside the content card. */
+body.tdt-single-product .product-footer .woocommerce-tabs > ul.product-tabs {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:0;
+    margin:0!important;
+    padding:0!important;
+    border-bottom:1px solid #dce4ee;
+}
+body.tdt-single-product .product-footer .woocommerce-tabs > ul.product-tabs::before,
+body.tdt-single-product .product-footer .woocommerce-tabs > ul.product-tabs::after {
+    content:none!important;
+    display:none!important;
+}
+body.tdt-single-product .product-footer .woocommerce-tabs > ul.product-tabs > li {
+    display:flex;
+    align-items:stretch;
+    margin:0!important;
+    padding:0;
+}
+body.tdt-single-product .product-footer .woocommerce-tabs > ul.product-tabs > li > a {
+    min-height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px 18px 9px;
+    margin:0;
+    border:0;
+    border-bottom:3px solid transparent;
+    color:#526276;
+    font-size:14px;
+    font-weight:700;
+    line-height:1.4;
+    text-transform:none;
+    text-align:center;
+    white-space:normal;
+    transition:color .15s ease,border-color .15s ease;
+}
+body.tdt-single-product .product-footer .woocommerce-tabs > ul.product-tabs > li > a::before,
+body.tdt-single-product .product-footer .woocommerce-tabs > ul.product-tabs > li > a::after {
+    content:none!important;
+    display:none!important;
+}
+body.tdt-single-product .product-footer .woocommerce-tabs > ul.product-tabs > li.active > a,
+body.tdt-single-product .product-footer .woocommerce-tabs > ul.product-tabs > li > a[aria-selected="true"] {
+    color:#1c5a9a;
+    border-bottom-color:#1c5a9a;
+}
+body.tdt-single-product .product-footer .woocommerce-tabs > ul.product-tabs > li > a:hover { color:#1c5a9a; }
+body.tdt-single-product .product-footer .woocommerce-tabs > ul.product-tabs > li > a:focus-visible { outline:2px solid #1c5a9a; outline-offset:-3px; }
+@media (max-width:549px) {
+    body.tdt-single-product .product-footer .woocommerce-tabs > ul.product-tabs { flex-wrap:nowrap; }
+    body.tdt-single-product .product-footer .woocommerce-tabs > ul.product-tabs > li { flex:1 1 0; min-width:0; }
+    body.tdt-single-product .product-footer .woocommerce-tabs > ul.product-tabs > li > a { width:100%; padding:9px 5px; font-size:13px; }
+}
