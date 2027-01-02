@@ -1,0 +1,90 @@
+{
+  "posts": [
+    {
+      "id": 3401,
+      "content_checks": "pass",
+      "h2": 5
+    },
+    {
+      "id": 10706,
+      "content_checks": "pass",
+      "h2": 5
+    },
+    {
+      "id": 6999,
+      "content_checks": "pass",
+      "h2": 4
+    },
+    {
+      "id": 10976,
+      "content_checks": "pass",
+      "h2": 6
+    },
+    {
+      "id": 11773,
+      "content_checks": "pass",
+      "h2": 8
+    }
+  ],
+  "links": [
+    {
+      "url": "https://support.brother.com/",
+      "status": 200,
+      "final_url": "https://support.brother.com/g/b/index.aspx",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://thanhduc.vn/huong-dan-ket-noi-wifi-may-in-brother-l2701dw/",
+      "status": 200,
+      "final_url": "https://thanhduc.vn/huong-dan-ket-noi-wifi-may-in-brother-l2701dw/",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://thanhduc.vn/may-in/",
+      "status": 200,
+      "final_url": "https://thanhduc.vn/may-in/",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://thanhduc.vn/muc-in/",
+      "status": 200,
+      "final_url": "https://thanhduc.vn/muc-in/",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://thanhduc.vn/sua-may-in/",
+      "status": 200,
+      "final_url": "https://thanhduc.vn/sua-may-in/",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://thanhduc.vn/wp-content/uploads/2024/07/5668577065001.mp4",
+      "status": 200,
+      "final_url": "https://thanhduc.vn/wp-content/uploads/2024/07/5668577065001.mp4",
+      "content_type": "video/mp4"
+    },
+    {
+      "url": "https://www.epson.com.vn/Support/sl/s",
+      "status": 200,
+      "final_url": "https://www.epson.com.vn/Support/sl/s",
+      "content_type": "text/html;charset=UTF-8"
+    },
+    {
+      "url": "https://youtu.be/iKyRE61jsJ4",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "url": "https://thanhduc.vn/wp-content/uploads/2020/09/hop-muc-brother-tn-2385-600x600.jpg",
+      "status": 200,
+      "final_url": "https://thanhduc.vn/wp-content/uploads/2020/09/hop-muc-brother-tn-2385-600x600.jpg",
+      "content_type": "image/jpeg"
+    },
+    {
+      "url": "https://thanhduc.vn/wp-content/uploads/2026/06/MayinCanonMF267DW-300x300.png",
+      "status": 200,
+      "final_url": "https://thanhduc.vn/wp-content/uploads/2026/06/MayinCanonMF267DW-300x300.png",
+      "content_type": "image/png"
+    }
+  ],
+  "live_write_performed": false
+}
