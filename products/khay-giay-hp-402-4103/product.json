@@ -1,0 +1,48 @@
+{
+  "site": "https://thanhduc.vn",
+  "name": "Khay giấy máy in HP 402 / 404 / 4001 / 4003 / 406 / 426 / 428 / 4103 – Hàng tháo máy",
+  "slug": "khay-giay-hp-402-404-4001-4003-406-426-428-4103",
+  "sku": "KG-HP-402-4103-TM",
+  "category": "Linh kiện máy in",
+  "regular_price": "",
+  "short_description": null,
+  "description": null,
+  "seo": {
+    "plugin": "auto",
+    "title": null,
+    "description": null,
+    "focus_keyword": "khay giấy HP 402"
+  },
+  "images": [
+    {
+      "file": "khay-giay-hp-402-4103-nen-trang.jpg",
+      "role": "featured",
+      "alt": "Khay giấy máy in HP 402 đến 4103 hàng tháo máy trên nền trắng"
+    },
+    {
+      "file": "khay-giay-hp-402-4103-hang-thao-may.jpg",
+      "role": "banner",
+      "alt": "Khay giấy máy in HP – Hàng tháo máy"
+    },
+    {
+      "file": "khay-giay-hp-402-4103-nhom-model.jpg",
+      "role": "models",
+      "alt": "Nhóm model HP 402, 404, 4001, 4003, 406, 426, 428 và 4103"
+    },
+    {
+      "file": "khay-giay-hp-402-4103-thuc-te-1.jpg",
+      "role": "original",
+      "alt": "Khay giấy máy in HP hàng tháo máy – ảnh thực tế 1, ảnh ghép nhiều góc nhìn"
+    },
+    {
+      "file": "khay-giay-hp-402-4103-thuc-te-2.jpg",
+      "role": "original",
+      "alt": "Khay giấy máy in HP hàng tháo máy – ảnh thực tế 2, mặt trong khay trên nền trắng"
+    },
+    {
+      "file": "khay-giay-hp-402-4103-thuc-te-3.jpg",
+      "role": "original",
+      "alt": "Khay giấy máy in HP hàng tháo máy – ảnh thực tế 3, khay trên nền gạch"
+    }
+  ]
+}
